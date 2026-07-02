@@ -1,0 +1,2027 @@
+{
+  "warehouse": [
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Manikpur",
+      "WH_ID": "93776",
+      "WH_Lat": "26.409627",
+      "WH_Long": "87.129042",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Nawab Ganj",
+      "WH_ID": "93779",
+      "WH_Lat": "26.39291",
+      "WH_Long": "87.138942",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Posdaha",
+      "WH_ID": "93784",
+      "WH_Lat": "26.371247",
+      "WH_Long": "87.135827",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kuchaha",
+      "WH_ID": "93851",
+      "WH_Lat": "26.35435",
+      "WH_Long": "87.612075",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bansbari",
+      "WH_ID": "93640",
+      "WH_Lat": "26.1962824",
+      "WH_Long": "87.4466179",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Baturbari",
+      "WH_ID": "93642",
+      "WH_Lat": "26.2691712",
+      "WH_Long": "87.480052",
+      "Paddy_Arrival": "7178.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Belwa",
+      "WH_ID": "93643",
+      "WH_Lat": "26.130409",
+      "WH_Long": "87.498926",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chatar",
+      "WH_ID": "93646",
+      "WH_Lat": "25.995936",
+      "WH_Long": "87.512045",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chikani",
+      "WH_ID": "93647",
+      "WH_Lat": "26.1291816",
+      "WH_Long": "87.4707672",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Diyari",
+      "WH_ID": "93648",
+      "WH_Lat": "26.0888816",
+      "WH_Long": "87.4931382",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Gainrha",
+      "WH_ID": "93649",
+      "WH_Lat": "25.9900266",
+      "WH_Long": "87.4927383",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Gaiyari",
+      "WH_ID": "93650",
+      "WH_Lat": "26.1043822",
+      "WH_Long": "87.4778383",
+      "Paddy_Arrival": "12667.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Haria",
+      "WH_ID": "93651",
+      "WH_Lat": "26.254153",
+      "WH_Long": "87.2436406",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Jamua",
+      "WH_ID": "93653",
+      "WH_Lat": "26.29164819",
+      "WH_Long": "87.47578787",
+      "Paddy_Arrival": "6428.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kusiyar Gawon",
+      "WH_ID": "93657",
+      "WH_Lat": "26.0338883",
+      "WH_Long": "87.4884068",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Madanpur East",
+      "WH_ID": "93658",
+      "WH_Lat": "26.1979494",
+      "WH_Long": "87.5211924",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Madanpur West",
+      "WH_ID": "93659",
+      "WH_Lat": "26.2113293",
+      "WH_Long": "87.5077163",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Paiktola",
+      "WH_ID": "93660",
+      "WH_Lat": "26.2649016",
+      "WH_Long": "87.4890256",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pokharia",
+      "WH_ID": "93661",
+      "WH_Lat": "26.1875401",
+      "WH_Long": "87.5381946",
+      "Paddy_Arrival": "6756"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rampur Mohanpur East",
+      "WH_ID": "93663",
+      "WH_Lat": "26.1916091",
+      "WH_Long": "87.495832",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rampur Mohanpur West",
+      "WH_ID": "93664",
+      "WH_Lat": "26.1799295",
+      "WH_Long": "87.4819088",
+      "Paddy_Arrival": "3800.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Sahasmal",
+      "WH_ID": "93665",
+      "WH_Lat": "26.2589315",
+      "WH_Long": "87.506349",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Tarauna Bhojpur",
+      "WH_ID": "93667",
+      "WH_Lat": "26.2663032",
+      "WH_Long": "87.5060397",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Araria",
+      "WH_ID": "1116",
+      "WH_Lat": "26.06074912",
+      "WH_Long": "87.50874322",
+      "Paddy_Arrival": "8558.4"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhargama",
+      "WH_ID": "93670",
+      "WH_Lat": "26.073378",
+      "WH_Long": "87.151433",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dhaneshri",
+      "WH_ID": "93671",
+      "WH_Lat": "26.0143437",
+      "WH_Long": "87.149614",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Haripur Kala",
+      "WH_ID": "93672",
+      "WH_Lat": "25.95634",
+      "WH_Long": "87.156278",
+      "Paddy_Arrival": "3800.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Jainagar",
+      "WH_ID": "93673",
+      "WH_Lat": "26.1729364",
+      "WH_Long": "87.1265458",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khajuri",
+      "WH_ID": "93674",
+      "WH_Lat": "26.04651081",
+      "WH_Long": "87.11706317",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khutaha Baijnathpur",
+      "WH_ID": "93675",
+      "WH_Lat": "26.02559578",
+      "WH_Long": "87.13606092",
+      "Paddy_Arrival": "20475.72"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kusmaul",
+      "WH_ID": "93676",
+      "WH_Lat": "26.2064918",
+      "WH_Long": "87.1259222",
+      "Paddy_Arrival": "9093"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Mannulah Patti",
+      "WH_ID": "93677",
+      "WH_Lat": "26.0732931",
+      "WH_Long": "87.2010093",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Naya Bhargama",
+      "WH_ID": "93678",
+      "WH_Lat": "25.96669",
+      "WH_Long": "87.154427",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Paikapaar",
+      "WH_ID": "93679",
+      "WH_Lat": "26.092486",
+      "WH_Long": "87.126317",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Raghunathpur North",
+      "WH_ID": "93680",
+      "WH_Lat": "26.1143567",
+      "WH_Long": "87.128525",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Raghunathpur South",
+      "WH_ID": "93681",
+      "WH_Lat": "26.0842911",
+      "WH_Long": "87.1456501",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rampuraadi",
+      "WH_ID": "93682",
+      "WH_Lat": "26.067829",
+      "WH_Long": "87.1490795",
+      "Paddy_Arrival": "4222.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Shankar Pur",
+      "WH_ID": "93683",
+      "WH_Lat": "26.1572195",
+      "WH_Long": "87.1714249",
+      "Paddy_Arrival": "4330"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Simarbani",
+      "WH_ID": "93684",
+      "WH_Lat": "26.17591186",
+      "WH_Long": "87.17772416",
+      "Paddy_Arrival": "4714.05"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Sirsia Hanumanganj",
+      "WH_ID": "93685",
+      "WH_Lat": "26.14704479",
+      "WH_Long": "87.12929695",
+      "Paddy_Arrival": "11570.85"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Vishahariya",
+      "WH_ID": "93687",
+      "WH_Lat": "25.990934",
+      "WH_Long": "87.09737",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Bhargama",
+      "WH_ID": "1114",
+      "WH_Lat": "26.0682017",
+      "WH_Long": "87.1480556",
+      "Paddy_Arrival": "7600.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Amahara",
+      "WH_ID": "93688",
+      "WH_Lat": "26.2820022",
+      "WH_Long": "87.3123294",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Amauna",
+      "WH_ID": "93689",
+      "WH_Lat": "26.3577482",
+      "WH_Long": "87.2342526",
+      "Paddy_Arrival": "7178.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Arraha",
+      "WH_ID": "93690",
+      "WH_Lat": "26.1945477",
+      "WH_Long": "87.1954304",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Aurahi East",
+      "WH_ID": "93691",
+      "WH_Lat": "26.2055062",
+      "WH_Long": "87.3443084",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Aurahi West",
+      "WH_ID": "93692",
+      "WH_Lat": "26.3513495",
+      "WH_Long": "87.2358641",
+      "Paddy_Arrival": "6756"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhag Kohalia",
+      "WH_ID": "93693",
+      "WH_Lat": "26.3065479",
+      "WH_Long": "87.284058",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bokra",
+      "WH_ID": "93695",
+      "WH_Lat": "26.1812762",
+      "WH_Long": "87.3709926",
+      "Paddy_Arrival": "213"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Doria Sonapur",
+      "WH_ID": "93697",
+      "WH_Lat": "26.203596",
+      "WH_Long": "87.4063527",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Halhalia",
+      "WH_ID": "93699",
+      "WH_Lat": "26.2074697",
+      "WH_Long": "87.3458428",
+      "Paddy_Arrival": "5489.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Haripur",
+      "WH_ID": "93700",
+      "WH_Lat": "26.2442483",
+      "WH_Long": "87.2473367",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Jhirua Pachhiari",
+      "WH_ID": "93701",
+      "WH_Lat": "26.2241946",
+      "WH_Long": "87.2392859",
+      "Paddy_Arrival": "6756"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Jhiruwa Purwari",
+      "WH_ID": "93702",
+      "WH_Lat": "26.1776144",
+      "WH_Long": "87.2905587",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khabaspur",
+      "WH_ID": "93703",
+      "WH_Lat": "26.2416938",
+      "WH_Long": "87.3868097",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khairkhan",
+      "WH_ID": "93704",
+      "WH_Lat": "26.2736177",
+      "WH_Long": "87.3374798",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kirkachia",
+      "WH_ID": "93705",
+      "WH_Lat": "26.2416938",
+      "WH_Long": "87.270693",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kusamaha",
+      "WH_ID": "93706",
+      "WH_Lat": "26.3483216",
+      "WH_Long": "87.3202691",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Majhua",
+      "WH_ID": "93707",
+      "WH_Lat": "26.29227438",
+      "WH_Long": "87.30266066",
+      "Paddy_Arrival": "12427.65"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Mirzapur",
+      "WH_ID": "93709",
+      "WH_Lat": "26.1705984",
+      "WH_Long": "87.2336864",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Musahari",
+      "WH_ID": "93710",
+      "WH_Lat": "26.2242758",
+      "WH_Long": "87.2581716",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Parwaha",
+      "WH_ID": "93711",
+      "WH_Lat": "26.2324276",
+      "WH_Long": "87.2262193",
+      "Paddy_Arrival": "1057.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pipra",
+      "WH_ID": "93712",
+      "WH_Lat": "26.3555867",
+      "WH_Long": "87.294444",
+      "Paddy_Arrival": "12667.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pothia",
+      "WH_ID": "93713",
+      "WH_Lat": "26.214286",
+      "WH_Long": "87.3005258",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Ramay",
+      "WH_ID": "245375",
+      "WH_Lat": "26.2731885",
+      "WH_Long": "87.3542392",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rampur North",
+      "WH_ID": "93715",
+      "WH_Lat": "26.2959275",
+      "WH_Long": "87.2292477",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rampur South",
+      "WH_ID": "93716",
+      "WH_Lat": "26.284497",
+      "WH_Long": "87.233663",
+      "Paddy_Arrival": "14085.45"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Sahbazpur",
+      "WH_ID": "93717",
+      "WH_Lat": "26.3321253",
+      "WH_Long": "87.2523488",
+      "Paddy_Arrival": "6333.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Saifganj",
+      "WH_ID": "93718",
+      "WH_Lat": "26.2052196",
+      "WH_Long": "87.211593",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Tiraskund",
+      "WH_ID": "93719",
+      "WH_Lat": "26.2548317",
+      "WH_Long": "87.3458518",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Forbesganj",
+      "WH_ID": "1113",
+      "WH_Lat": "26.309489",
+      "WH_Long": "87.258738",
+      "Paddy_Arrival": "13879.93"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bagadehra",
+      "WH_ID": "93720",
+      "WH_Lat": "26.1251002",
+      "WH_Long": "87.5774302",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bagnagar",
+      "WH_ID": "93721",
+      "WH_Lat": "26.020564",
+      "WH_Long": "87.5237283",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bara Istambarar",
+      "WH_ID": "93722",
+      "WH_Lat": "26.1164473",
+      "WH_Long": "87.6801486",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhagwan Pur",
+      "WH_ID": "93723",
+      "WH_Lat": "26.1338648",
+      "WH_Long": "87.5204629",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhansia",
+      "WH_ID": "93724",
+      "WH_Lat": "26.1001948",
+      "WH_Long": "87.5449937",
+      "Paddy_Arrival": "7863.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chainpur Masuria",
+      "WH_ID": "93726",
+      "WH_Lat": "26.048572",
+      "WH_Long": "87.5614304",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chakai",
+      "WH_ID": "93727",
+      "WH_Lat": "26.08493385",
+      "WH_Long": "87.60882368",
+      "Paddy_Arrival": "9428.1"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chaukata",
+      "WH_ID": "93728",
+      "WH_Lat": "26.089784",
+      "WH_Long": "87.5854623",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chilhania",
+      "WH_ID": "93729",
+      "WH_Lat": "26.0091989",
+      "WH_Long": "87.5561174",
+      "Paddy_Arrival": "422.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dubba",
+      "WH_ID": "93732",
+      "WH_Lat": "26.1500263",
+      "WH_Long": "87.4501724",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Gerki Masuria",
+      "WH_ID": "93733",
+      "WH_Lat": "26.1321546",
+      "WH_Long": "87.5579711",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Girda",
+      "WH_ID": "93734",
+      "WH_Lat": "26.1056656",
+      "WH_Long": "87.6524097",
+      "Paddy_Arrival": "5489.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kakan",
+      "WH_ID": "93736",
+      "WH_Lat": "26.1428613",
+      "WH_Long": "87.5802095",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kesarara",
+      "WH_ID": "93737",
+      "WH_Lat": "26.1583078",
+      "WH_Long": "87.68169881",
+      "Paddy_Arrival": "8571"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kursel",
+      "WH_ID": "93738",
+      "WH_Lat": "26.0729269",
+      "WH_Long": "87.6141639",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Mahal Gaon",
+      "WH_ID": "93739",
+      "WH_Lat": "26.0486092",
+      "WH_Long": "87.572489",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Matiyari",
+      "WH_ID": "93740",
+      "WH_Lat": "26.1112773",
+      "WH_Long": "87.5825634",
+      "Paddy_Arrival": "1064.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pachhiyari Pipra",
+      "WH_ID": "93741",
+      "WH_Lat": "26.0427662",
+      "WH_Long": "87.6209518",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Parsadpur",
+      "WH_ID": "93742",
+      "WH_Lat": "26.0693128",
+      "WH_Long": "87.53564",
+      "Paddy_Arrival": "13512"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Patharabari",
+      "WH_ID": "93743",
+      "WH_Lat": "26.1452049",
+      "WH_Long": "87.6326739",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Simaria",
+      "WH_ID": "93744",
+      "WH_Lat": "26.1826831",
+      "WH_Long": "87.6228029",
+      "Paddy_Arrival": "2331.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Taran",
+      "WH_ID": "93746",
+      "WH_Lat": "26.1717739",
+      "WH_Long": "87.5461121",
+      "Paddy_Arrival": "4645"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Jokihat",
+      "WH_ID": "1120",
+      "WH_Lat": "26.1383751",
+      "WH_Long": "87.6149643",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dumaria",
+      "WH_ID": "93747",
+      "WH_Lat": "26.3850068",
+      "WH_Long": "87.3796771",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Harira",
+      "WH_ID": "93748",
+      "WH_Lat": "26.3288568",
+      "WH_Long": "87.4009068",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Jagir Parasi",
+      "WH_ID": "93749",
+      "WH_Lat": "26.3347763",
+      "WH_Long": "87.3545495",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kamaldaha",
+      "WH_ID": "93750",
+      "WH_Lat": "26.3500751",
+      "WH_Long": "87.4463082",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kuari",
+      "WH_ID": "93751",
+      "WH_Lat": "26.4170867",
+      "WH_Long": "87.4390644",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Lailokhar",
+      "WH_ID": "93753",
+      "WH_Lat": "26.4066931",
+      "WH_Long": "87.3762655",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Lakshmi Pur",
+      "WH_ID": "93754",
+      "WH_Lat": "26.32729333",
+      "WH_Long": "87.40718667",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pahusi",
+      "WH_ID": "93755",
+      "WH_Lat": "26.405203",
+      "WH_Long": "87.409578",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rahat Mina",
+      "WH_ID": "93756",
+      "WH_Lat": "26.145667",
+      "WH_Long": "87.4466179",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Shankar Pur",
+      "WH_ID": "93757",
+      "WH_Lat": "26.3411877",
+      "WH_Long": "87.4029314",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Siktia",
+      "WH_ID": "93758",
+      "WH_Lat": "26.34488",
+      "WH_Long": "87.37884",
+      "Paddy_Arrival": "8571"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Sourgaon",
+      "WH_ID": "93759",
+      "WH_Lat": "26.2620162",
+      "WH_Long": "87.4298917",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Kursakanta",
+      "WH_ID": "1117",
+      "WH_Lat": "26.363342",
+      "WH_Long": "87.444548",
+      "Paddy_Arrival": "7361"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Achara",
+      "WH_ID": "93760",
+      "WH_Lat": "26.1945477",
+      "WH_Long": "87.1954304",
+      "Paddy_Arrival": "1267"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Badahara",
+      "WH_ID": "93762",
+      "WH_Lat": "26.3190013",
+      "WH_Long": "87.0823947",
+      "Paddy_Arrival": "3800.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Badhepara",
+      "WH_ID": "93763",
+      "WH_Lat": "26.334229",
+      "WH_Long": "87.163836",
+      "Paddy_Arrival": "9428.1"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Basmatiya",
+      "WH_ID": "93764",
+      "WH_Lat": "26.51466296",
+      "WH_Long": "87.06323246",
+      "Paddy_Arrival": "13283.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Fattehpur",
+      "WH_ID": "93768",
+      "WH_Lat": "26.2696967",
+      "WH_Long": "87.0871217",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Godaraha-Vishanpur",
+      "WH_ID": "93769",
+      "WH_Lat": "26.2338853",
+      "WH_Long": "87.1683096",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Gokhula Pur",
+      "WH_ID": "93770",
+      "WH_Lat": "26.2318677",
+      "WH_Long": "87.1037783",
+      "Paddy_Arrival": "4645"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khabdah",
+      "WH_ID": "93771",
+      "WH_Lat": "26.2705269",
+      "WH_Long": "87.1770586",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khaira",
+      "WH_ID": "93772",
+      "WH_Lat": "26.3302651",
+      "WH_Long": "87.1522337",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Madhura ?North",
+      "WH_ID": "93773",
+      "WH_Lat": "26.33827939",
+      "WH_Long": "87.12744282",
+      "Paddy_Arrival": "857.1"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Madhura ?South",
+      "WH_ID": "93775",
+      "WH_Lat": "26.3607722",
+      "WH_Long": "87.0966028",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Madhura ?West",
+      "WH_ID": "93774",
+      "WH_Lat": "26.3565502",
+      "WH_Long": "87.0873032",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Mirdaul",
+      "WH_ID": "93777",
+      "WH_Lat": "26.208563",
+      "WH_Long": "87.10453",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Nathpur",
+      "WH_ID": "93778",
+      "WH_Lat": "26.3221968",
+      "WH_Long": "87.1031544",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Palasi",
+      "WH_ID": "93780",
+      "WH_Lat": "26.2988038",
+      "WH_Long": "87.2011322",
+      "Paddy_Arrival": "3778"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Patharaha",
+      "WH_ID": "93781",
+      "WH_Lat": "26.4542106",
+      "WH_Long": "87.0881779",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pharahi",
+      "WH_ID": "93782",
+      "WH_Lat": "26.2882458",
+      "WH_Long": "87.1464408",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pithoura",
+      "WH_ID": "93783",
+      "WH_Lat": "26.256708",
+      "WH_Long": "87.110329",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Ramghat Kosakapur",
+      "WH_ID": "93785",
+      "WH_Lat": "26.2789376",
+      "WH_Long": "87.1340286",
+      "Paddy_Arrival": "7178.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Rewahi",
+      "WH_ID": "93786",
+      "WH_Lat": "26.2532538",
+      "WH_Long": "87.196962",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Tamganj",
+      "WH_ID": "93788",
+      "WH_Lat": "26.2332514",
+      "WH_Long": "87.1736054",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Narpatganj",
+      "WH_ID": "1112",
+      "WH_Lat": "26.2761326",
+      "WH_Long": "87.1334839",
+      "Paddy_Arrival": "7600.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Balua Kaliyaganj",
+      "WH_ID": "93789",
+      "WH_Lat": "26.318496",
+      "WH_Long": "87.610219",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Baradbatta",
+      "WH_ID": "93790",
+      "WH_Lat": "26.26020614",
+      "WH_Long": "87.62011979",
+      "Paddy_Arrival": "11142.3"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Barahkumba",
+      "WH_ID": "93791",
+      "WH_Lat": "26.188989",
+      "WH_Long": "87.658845",
+      "Paddy_Arrival": "1688.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhikha",
+      "WH_ID": "93792",
+      "WH_Lat": "26.200986",
+      "WH_Long": "87.552648",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chahatpur",
+      "WH_ID": "93793",
+      "WH_Lat": "26.2264259",
+      "WH_Long": "87.5468479",
+      "Paddy_Arrival": "9711.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chauri",
+      "WH_ID": "93794",
+      "WH_Lat": "26.285244",
+      "WH_Long": "87.618055",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Deghli",
+      "WH_ID": "93795",
+      "WH_Lat": "26.2868287",
+      "WH_Long": "87.5851498",
+      "Paddy_Arrival": "5489.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dehti North",
+      "WH_ID": "93796",
+      "WH_Lat": "26.25885",
+      "WH_Long": "87.54977",
+      "Paddy_Arrival": "11142.3"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dharam Ganj",
+      "WH_ID": "93798",
+      "WH_Lat": "26.298439",
+      "WH_Long": "87.573724",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kankhudia",
+      "WH_ID": "93799",
+      "WH_Lat": "26.3005686",
+      "WH_Long": "87.5687827",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kujari",
+      "WH_ID": "93800",
+      "WH_Lat": "26.252065",
+      "WH_Long": "87.64934",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Majlis Pur",
+      "WH_ID": "93801",
+      "WH_Lat": "26.226134",
+      "WH_Long": "87.617558",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Miapur",
+      "WH_ID": "93802",
+      "WH_Lat": "26.2615088",
+      "WH_Long": "87.6376087",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Nakta Khurd",
+      "WH_ID": "93803",
+      "WH_Lat": "26.2167881",
+      "WH_Long": "87.6551843",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pakri",
+      "WH_ID": "93804",
+      "WH_Lat": "26.197198",
+      "WH_Long": "87.6079923",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pipra Bijwara",
+      "WH_ID": "93806",
+      "WH_Lat": "26.279133",
+      "WH_Long": "87.563918",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Ramnagar",
+      "WH_ID": "93807",
+      "WH_Lat": "26.1672717",
+      "WH_Long": "87.6203733",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Sohan Dar",
+      "WH_ID": "93808",
+      "WH_Lat": "26.1848595",
+      "WH_Long": "87.6887751",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "VM Palasi",
+      "WH_ID": "1119",
+      "WH_Lat": "26.1340568",
+      "WH_Long": "87.4650675",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bagulaha",
+      "WH_ID": "93810",
+      "WH_Lat": "26.0265433",
+      "WH_Long": "87.2286267",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Basathi",
+      "WH_ID": "93812",
+      "WH_Lat": "26.0274001",
+      "WH_Long": "87.3287193",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Belsara",
+      "WH_ID": "93813",
+      "WH_Lat": "26.0034802",
+      "WH_Long": "87.2068815",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhorha",
+      "WH_ID": "93814",
+      "WH_Lat": "26.0881134",
+      "WH_Long": "87.2338008",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bishanpur",
+      "WH_ID": "93815",
+      "WH_Lat": "26.161209",
+      "WH_Long": "87.264333",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bistoria",
+      "WH_ID": "93816",
+      "WH_Lat": "26.1378383",
+      "WH_Long": "87.2184399",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bousi",
+      "WH_ID": "93817",
+      "WH_Lat": "26.0096047",
+      "WH_Long": "87.2184399",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Chatiauna",
+      "WH_ID": "93818",
+      "WH_Lat": "26.1202767",
+      "WH_Long": "87.3849491",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dhama",
+      "WH_ID": "93819",
+      "WH_Lat": "26.15494249",
+      "WH_Long": "87.38962837",
+      "Paddy_Arrival": "17320"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dhobinia",
+      "WH_ID": "93820",
+      "WH_Lat": "26.016012",
+      "WH_Long": "87.3953399",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Farakia",
+      "WH_ID": "93821",
+      "WH_Lat": "25.9823479",
+      "WH_Long": "87.3920808",
+      "Paddy_Arrival": "1689"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Ghaghri",
+      "WH_ID": "93822",
+      "WH_Lat": "25.99490745",
+      "WH_Long": "87.40479765",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Gunwanti",
+      "WH_ID": "93823",
+      "WH_Lat": "26.0671318",
+      "WH_Long": "87.3161842",
+      "Paddy_Arrival": "1210.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Hansa",
+      "WH_ID": "93824",
+      "WH_Lat": "26.089988",
+      "WH_Long": "87.312078",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Hasanpur",
+      "WH_ID": "93825",
+      "WH_Lat": "26.08053244",
+      "WH_Long": "87.22632757",
+      "Paddy_Arrival": "17320"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kalabalua",
+      "WH_ID": "93826",
+      "WH_Lat": "25.9876",
+      "WH_Long": "87.257919",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kharhat",
+      "WH_ID": "93827",
+      "WH_Lat": "26.1006796",
+      "WH_Long": "87.322267",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kharsahi",
+      "WH_ID": "93828",
+      "WH_Lat": "26.133468",
+      "WH_Long": "87.4627578",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Koskapur North",
+      "WH_ID": "93829",
+      "WH_Lat": "25.993492",
+      "WH_Long": "87.221798",
+      "Paddy_Arrival": "422.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kupari",
+      "WH_ID": "93831",
+      "WH_Lat": "26.1278023",
+      "WH_Long": "87.3322024",
+      "Paddy_Arrival": "8867.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Majhua (East)",
+      "WH_ID": "93832",
+      "WH_Lat": "25.9725188",
+      "WH_Long": "87.289287",
+      "Paddy_Arrival": "2111.25"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Majhua (West)",
+      "WH_ID": "93833",
+      "WH_Lat": "26.0880802",
+      "WH_Long": "87.2338313",
+      "Paddy_Arrival": "1477.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Mohni",
+      "WH_ID": "93835",
+      "WH_Lat": "26.07049386",
+      "WH_Long": "87.36662323",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Nandanpur",
+      "WH_ID": "93836",
+      "WH_Lat": "26.054258",
+      "WH_Long": "87.40421",
+      "Paddy_Arrival": "1179.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pachira",
+      "WH_ID": "93837",
+      "WH_Lat": "26.0828598",
+      "WH_Long": "87.2360422",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pahunsra",
+      "WH_ID": "93838",
+      "WH_Lat": "26.0219336",
+      "WH_Long": "87.295555",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Parihari",
+      "WH_ID": "93839",
+      "WH_Lat": "25.968366",
+      "WH_Long": "87.191612",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Parmanandpur",
+      "WH_ID": "93840",
+      "WH_Lat": "26.1394983",
+      "WH_Long": "87.3143693",
+      "Paddy_Arrival": "5911.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Amgachhi",
+      "WH_ID": "93842",
+      "WH_Lat": "26.4006599",
+      "WH_Long": "87.5240665",
+      "Paddy_Arrival": "4644.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Benga",
+      "WH_ID": "93844",
+      "WH_Lat": "26.2858404",
+      "WH_Long": "87.5054211",
+      "Paddy_Arrival": "4222.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bhirbhiri",
+      "WH_ID": "93845",
+      "WH_Lat": "26.3763399",
+      "WH_Long": "87.5018348",
+      "Paddy_Arrival": "844.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Bokantri",
+      "WH_ID": "93846",
+      "WH_Lat": "26.3727579",
+      "WH_Long": "87.520574",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Dedhua",
+      "WH_ID": "93848",
+      "WH_Lat": "26.2983101",
+      "WH_Long": "87.5014001",
+      "Paddy_Arrival": "3378"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Kauakoh",
+      "WH_ID": "93849",
+      "WH_Lat": "26.3548957",
+      "WH_Long": "87.4478566",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Khoragachh",
+      "WH_ID": "93850",
+      "WH_Lat": "26.3371688",
+      "WH_Long": "87.5524098",
+      "Paddy_Arrival": "2955.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Majarakh",
+      "WH_ID": "93852",
+      "WH_Lat": "26.394785",
+      "WH_Long": "87.47323",
+      "Paddy_Arrival": "5067"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Murari Pur",
+      "WH_ID": "93853",
+      "WH_Lat": "26.4000788",
+      "WH_Long": "87.5239052",
+      "Paddy_Arrival": "2533.5"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Pararia",
+      "WH_ID": "93854",
+      "WH_Lat": "26.3349197",
+      "WH_Long": "87.5072768",
+      "Paddy_Arrival": "1266.75"
+    },
+    {
+      "State Name": "",
+      "WH_District": "Araria",
+      "WH_Name": "Thengapur Pipara",
+      "WH_ID": "93855",
+      "WH_Lat": "26.3539915",
+      "WH_Long": "87.5014001",
+      "Paddy_Arrival": "2955.75"
+    }
+  ],
+  "fps": [
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "MAA SITA RICE INDUSTRIES",
+      "FPS_ID": "6762",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.023746",
+      "FPS_Long": "87.138616",
+      "Incomming_paddy": "56096.6",
+      "Raw Rice Inventory": "31068.60916",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "112320"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "CONSAM IDUSTRIES PVT LTD",
+      "FPS_ID": "6677",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.239301",
+      "FPS_Long": "87.282591",
+      "Incomming_paddy": "37242.45",
+      "Raw Rice Inventory": "20626.40379",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "84240"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "GOLCHHA UDYOG",
+      "FPS_ID": "6585",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.309975",
+      "FPS_Long": "87.251538",
+      "Incomming_paddy": "98722.05",
+      "Raw Rice Inventory": "54676.34022",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "336960"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "SHEW VIJAY UDYOG",
+      "FPS_ID": "6608",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.300119",
+      "FPS_Long": "87.247685",
+      "Incomming_paddy": "44336.25",
+      "Raw Rice Inventory": "24555.24262",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "84240"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "M/S Rampur Rice Mill & Trading Co.",
+      "FPS_ID": "7275",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.28446",
+      "FPS_Long": "87.233296",
+      "Incomming_paddy": "6659.45",
+      "Raw Rice Inventory": "3688.277886",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "56160"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "Vijay Rice Mill",
+      "FPS_ID": "7424",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.356862",
+      "FPS_Long": "87.374557",
+      "Incomming_paddy": "23478.35",
+      "Raw Rice Inventory": "13003.27791",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "112320"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "NITISH ENTERPRISES",
+      "FPS_ID": "6757",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.275922",
+      "FPS_Long": "87.13453",
+      "Incomming_paddy": "26897.85",
+      "Raw Rice Inventory": "14897.13795",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "70200"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "SHREE HARI FOOD INDUSTRIES",
+      "FPS_ID": "6820",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.094981",
+      "FPS_Long": "87.238436",
+      "Incomming_paddy": "37443.7",
+      "Raw Rice Inventory": "20737.86434",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "70200"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "RAMPUR FOOD PRODUCT AND TRADING CO.",
+      "FPS_ID": "6752",
+      "Type": "paraboiled",
+      "FPS_Lat": "26.281197",
+      "FPS_Long": "87.235454",
+      "Incomming_paddy": "82891.676",
+      "Raw Rice Inventory": "45908.82663",
+      "Parboiled Rice Inventory": "0",
+      "Milling Capacity": "118416"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "ARARIA VYAPAR MANDAL SAHYOG SAMITI LTD.",
+      "FPS_ID": "6880",
+      "Type": "raw",
+      "FPS_Lat": "26.060811",
+      "FPS_Long": "87.508798",
+      "Incomming_paddy": "5399.73",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "3177.505094",
+      "Milling Capacity": "18720"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "JAMUA PACS RICE MILL",
+      "FPS_ID": "6833",
+      "Type": "raw",
+      "FPS_Lat": "26.291926",
+      "FPS_Long": "87.475618",
+      "Incomming_paddy": "4499.775",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "2647.920911",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "KHUTAHA BAIJNATHPUR PACS RICE MILL",
+      "FPS_ID": "6805",
+      "Type": "raw",
+      "FPS_Lat": "26.025818",
+      "FPS_Long": "87.136008",
+      "Incomming_paddy": "9899.554",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "5825.45484",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "Simarbani Pacs Rice Mill",
+      "FPS_ID": "7380",
+      "Type": "raw",
+      "FPS_Lat": "26.17622",
+      "FPS_Long": "87.17781",
+      "Incomming_paddy": "3299.835",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "1941.808668",
+      "Milling Capacity": "56160"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "M/S SIRSIA HANUMANGANJ PACS RICE",
+      "FPS_ID": "6668",
+      "Type": "raw",
+      "FPS_Lat": "26.14717",
+      "FPS_Long": "87.129592",
+      "Incomming_paddy": "8099.595",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "4766.257641",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "MAJHUA PACS RICE MILL",
+      "FPS_ID": "7059",
+      "Type": "raw",
+      "FPS_Lat": "26.292134",
+      "FPS_Long": "87.302582",
+      "Incomming_paddy": "8699.355",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "5119.190187",
+      "Milling Capacity": "18720"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "RAMPUR DAKSHIN PACS RICE MILL",
+      "FPS_ID": "6769",
+      "Type": "raw",
+      "FPS_Lat": "26.284867",
+      "FPS_Long": "87.233734",
+      "Incomming_paddy": "7199.64",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "4236.673458",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "CHAKAI PACS RICE MILL",
+      "FPS_ID": "6875",
+      "Type": "raw",
+      "FPS_Lat": "26.084958",
+      "FPS_Long": "87.608711",
+      "Incomming_paddy": "6599.67",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "3883.617336",
+      "Milling Capacity": "18720"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "KESARRA PACS RICE MILL",
+      "FPS_ID": "6863",
+      "Type": "raw",
+      "FPS_Lat": "26.158375",
+      "FPS_Long": "87.681668",
+      "Incomming_paddy": "5999.7",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "3530.561216",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "SIKTIYA PACS RICE MILL",
+      "FPS_ID": "6999",
+      "Type": "raw",
+      "FPS_Lat": "26.34484",
+      "FPS_Long": "87.378976",
+      "Incomming_paddy": "5999.7",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "3530.561216",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "Badhepara Pacs Rice Mill",
+      "FPS_ID": "6761",
+      "Type": "raw",
+      "FPS_Lat": "26.334229",
+      "FPS_Long": "87.163981",
+      "Incomming_paddy": "6599.67",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "3883.617336",
+      "Milling Capacity": "18720"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "BASMATIA PACS RICE MILL",
+      "FPS_ID": "6801",
+      "Type": "raw",
+      "FPS_Lat": "26.514488",
+      "FPS_Long": "87.063286",
+      "Incomming_paddy": "9298.45",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "5471.731409",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "M/S MADHURA UTTAR PACS RICE MILL",
+      "FPS_ID": "6870",
+      "Type": "raw",
+      "FPS_Lat": "26.338544",
+      "FPS_Long": "87.127475",
+      "Incomming_paddy": "599.97",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "353.0561216",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "BARADBATTA PACS RICE MILL",
+      "FPS_ID": "6861",
+      "Type": "raw",
+      "FPS_Lat": "26.260474",
+      "FPS_Long": "87.620145",
+      "Incomming_paddy": "7799.61",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "4589.729579",
+      "Milling Capacity": "18720"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "DEHTI UTTAR PACS RICE MILL",
+      "FPS_ID": "6697",
+      "Type": "raw",
+      "FPS_Lat": "26.258588",
+      "FPS_Long": "87.549874",
+      "Incomming_paddy": "7799.61",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "4589.729579",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "Dhama Pacs Rice Mill",
+      "FPS_ID": "6722",
+      "Type": "raw",
+      "FPS_Lat": "26.154892",
+      "FPS_Long": "87.389725",
+      "Incomming_paddy": "12124",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "7134.444084",
+      "Milling Capacity": "37440"
+    },
+    {
+      "State Name": "",
+      "FPS_District": "Araria",
+      "FPS_Name": "Hasanpur Pacs Rice Mill",
+      "FPS_ID": "6667",
+      "Type": "raw",
+      "FPS_Lat": "26.080532",
+      "FPS_Long": "87.225993",
+      "Incomming_paddy": "12124",
+      "Raw Rice Inventory": "0",
+      "Parboiled Rice Inventory": "7134.444084",
+      "Milling Capacity": "18720"
+    }
+  ]
+}
