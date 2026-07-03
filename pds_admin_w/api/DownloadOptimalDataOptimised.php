@@ -78,8 +78,8 @@ if (isset($_GET['format'])) {
             $row["commodity"] = $display_commodity;
             $row["from"] = $displayFrom;
             $row["to"] = $displayTo;
-            $row["from_state"] = "Haryana";
-            $row["to_state"] = "Haryana";
+            $row["from_state"] = "Uttar Pradesh";
+            $row["to_state"] = "Uttar Pradesh";
 
             $temp = array();
             for ($i = 0; $i < count($columns); $i++) {

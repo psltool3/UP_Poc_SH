@@ -141,7 +141,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 				var tableName = '<?php echo $tablename ?>';
 				const csvResponse = await fetch('api/DownloadOptimalDataMill.php?format=csv&tableName='+tableName);
 				const csvBlob = await csvResponse.blob();
-				downloadFile(csvBlob, 'Haryana_Mill_' + getDateString() + '.csv');
+				downloadFile(csvBlob, 'UP_Mill_' + getDateString() + '.csv');
 			} catch (error) {
 				console.error('Error downloading CSV file:', error);
 			}
@@ -153,7 +153,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 				var tableName = '<?php echo $tablename ?>';
 				const excelResponse = await fetch('api/DownloadOptimalDataMill.php?format=xlsx&tableName='+tableName);
 				const excelBlob = await excelResponse.blob();
-				downloadFile(excelBlob, 'Haryana_Mill_' + getDateString() + '.xlsx');
+				downloadFile(excelBlob, 'UP_Mill_' + getDateString() + '.xlsx');
 			} catch (error) {
 				console.error('Error downloading XLSX file:', error);
 			}
@@ -169,7 +169,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 				const url = window.URL.createObjectURL(pdfBlob);
 				const link = document.createElement('a');
 				link.href = url;
-				link.download = 'Haryana_Mill_' + getDateString() + '.pdf';
+				link.download = 'UP_Mill_' + getDateString() + '.pdf';
 				link.click();
 				window.URL.revokeObjectURL(url);
 			} catch (error) {

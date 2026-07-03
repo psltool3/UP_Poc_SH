@@ -37,7 +37,7 @@ if (isset($_GET['format'])) {
     }
 	
     // Filename for the downloaded file
-    $filename = 'Haryana_Mill_Data';
+    $filename = 'UP_Mill_Data';
 
     // Set headers for the chosen format
     switch ($format) {

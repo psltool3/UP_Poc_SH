@@ -81,7 +81,11 @@ if (
 $errors = [];
 
 if (!is_numeric($_POST["milling_capacity"])) {
-    $errors[] = "Error : Milling Capacity must be numeric";
+    $errors[] = "Error : Milling Process must be numeric";
+}
+
+if (!is_numeric($_POST["revenue_district"])) {
+    $errors[] = "Error : Minimum Milling Capacity must be numeric";
 }
 
 
@@ -113,7 +117,7 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     $latitude = $_POST["latitude"];
     $longitude = $_POST["longitude"];
     $milling_capacity = $_POST["milling_capacity"];
-    $revenue_district = formatName($_POST["revenue_district"]);
+    $revenue_district = $_POST["revenue_district"];
     
     $uniqueid = uniqid("MILL_",);
 

@@ -26,8 +26,23 @@ if (isset($_GET['format'])) {
         while($row = mysqli_fetch_array($result)){
             $temp = array();
             for($i=0;$i<count($columns);$i++){
-                $val = $row[$columns[$i]];
-                if($columns[$i] == "active"){
+                $col = $columns[$i];
+                if ($col == "district") {
+                    $val = isset($row['PC_district']) ? $row['PC_district'] : (isset($row['PC_District']) ? $row['PC_District'] : (isset($row['district']) ? $row['district'] : ''));
+                } elseif ($col == "name") {
+                    $val = isset($row['PC_Name']) ? $row['PC_Name'] : (isset($row['name']) ? $row['name'] : '');
+                } elseif ($col == "id") {
+                    $val = isset($row['PC_ID']) ? $row['PC_ID'] : (isset($row['id']) ? $row['id'] : '');
+                } elseif ($col == "latitude") {
+                    $val = isset($row['PC_Lat']) ? $row['PC_Lat'] : (isset($row['latitude']) ? $row['latitude'] : '');
+                } elseif ($col == "longitude") {
+                    $val = isset($row['PC_Long']) ? $row['PC_Long'] : (isset($row['longitude']) ? $row['longitude'] : '');
+                } elseif ($col == "paddy") {
+                    $val = isset($row['PC_Paddy']) ? $row['PC_Paddy'] : (isset($row['paddy']) ? $row['paddy'] : '');
+                } else {
+                    $val = isset($row[$col]) ? $row[$col] : '';
+                }
+                if($col == "active"){
                     $val = ($val == "1" || $val == "Active") ? "Active" : "Inactive";
                 }
                 array_push($temp,$val);

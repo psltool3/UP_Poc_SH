@@ -69,12 +69,18 @@ $tablename = "pc_" . $id;
 								$numrows = mysqli_num_rows($result);
 								while ($row = mysqli_fetch_array($result)) {
 									$active_status = ($row['active'] == '1' || $row['active'] == 'Active') ? "Active" : "Inactive";
-									echo "<tr><td>{$row['district']}</td>" .
-										"<td>{$row['name']}</td>" .
-										"<td>{$row['id']}</td>" .
-										"<td>{$row['latitude']}</td>" .
-										"<td>{$row['longitude']}</td>" .
-										"<td>{$row['paddy']}</td>" .
+									$district = isset($row['PC_district']) ? $row['PC_district'] : (isset($row['PC_District']) ? $row['PC_District'] : (isset($row['district']) ? $row['district'] : ''));
+									$name = isset($row['PC_Name']) ? $row['PC_Name'] : (isset($row['name']) ? $row['name'] : '');
+									$id_val = isset($row['PC_ID']) ? $row['PC_ID'] : (isset($row['id']) ? $row['id'] : '');
+									$lat = isset($row['PC_Lat']) ? $row['PC_Lat'] : (isset($row['latitude']) ? $row['latitude'] : '');
+									$long = isset($row['PC_Long']) ? $row['PC_Long'] : (isset($row['longitude']) ? $row['longitude'] : '');
+									$paddy = isset($row['PC_Paddy']) ? $row['PC_Paddy'] : (isset($row['paddy']) ? $row['paddy'] : '');
+									echo "<tr><td>{$district}</td>" .
+										"<td>{$name}</td>" .
+										"<td>{$id_val}</td>" .
+										"<td>{$lat}</td>" .
+										"<td>{$long}</td>" .
+										"<td>{$paddy}</td>" .
 										"<td>{$active_status}</td></tr>";
 								}
 
@@ -140,7 +146,7 @@ $tablename = "pc_" . $id;
 			var tableName = '<?php echo $tablename ?>';
 			const csvResponse = await fetch('api/DownloadOptimalDataPC.php?format=csv&tableName=' + tableName);
 			const csvBlob = await csvResponse.blob();
-			downloadFile(csvBlob, 'Haryana_PC_' + getDateString() + '.csv');
+			downloadFile(csvBlob, 'UP_PC_' + getDateString() + '.csv');
 		} catch (error) {
 			console.error('Error downloading CSV file:', error);
 		}
@@ -152,7 +158,7 @@ $tablename = "pc_" . $id;
 			var tableName = '<?php echo $tablename ?>';
 			const excelResponse = await fetch('api/DownloadOptimalDataPC.php?format=xlsx&tableName=' + tableName);
 			const excelBlob = await excelResponse.blob();
-			downloadFile(excelBlob, 'Haryana_PC_' + getDateString() + '.xlsx');
+			downloadFile(excelBlob, 'UP_PC_' + getDateString() + '.xlsx');
 		} catch (error) {
 			console.error('Error downloading XLSX file:', error);
 		}
@@ -168,7 +174,7 @@ $tablename = "pc_" . $id;
 			const url = window.URL.createObjectURL(pdfBlob);
 			const link = document.createElement('a');
 			link.href = url;
-			link.download = 'Haryana_PC_' + getDateString() + '.pdf';
+			link.download = 'UP_PC_' + getDateString() + '.pdf';
 			link.click();
 			window.URL.revokeObjectURL(url);
 		} catch (error) {

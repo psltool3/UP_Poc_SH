@@ -7,7 +7,7 @@ require('api/fpdf/fpdf.php');
 
 $columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
 
-$filename = 'Haryana_data';
+$filename = 'Uttar_Pradesh_data';
 
 $id = $_POST['id'];
 $tablename = "optimiseddata_".$id;
@@ -139,7 +139,7 @@ function addRow($pdf, $row, $colWidth, $isHeader = false) {
 // Add to lines
 $fontSize = 12;
 $pdf->SetFont('Arial', 'B', $fontSize);
-$text = "PDS report generated for state Haryana and applicable month ".ucfirst($month)." and Date ".$date;
+$text = "PDS report generated for state Uttar Pradesh and applicable month ".ucfirst($month)." and Date ".$date;
 $pdf->Cell(0, 10, $text, 0, 1);
 
 $text = "Cost saving for L1";
@@ -179,7 +179,7 @@ if($data!=null){
 			if (strtolower($displayFrom) == "depot") $displayFrom = "PC";
 			$temp["from"] = $displayFrom;
 			
-			$temp["from_state"] = "Haryana";
+			$temp["from_state"] = "Uttar Pradesh";
 			$temp["from_id"] = $data[$i]["from_id"];
 			$temp["from_name"] = $data[$i]["from_name"];
 			$temp["from_district"] = $data[$i]["from_district"];
@@ -190,7 +190,7 @@ if($data!=null){
 			if (strtolower($displayTo) == "fps") $displayTo = "Mill";
 			$temp["to"] = $displayTo;
 			
-			$temp["to_state"] = "Haryana";
+			$temp["to_state"] = "Uttar Pradesh";
 			$temp["to_id"] = $data[$i]["to_id"];
 			$temp["to_name"] = $data[$i]["to_name"];
 			$temp["to_district"] = $data[$i]["to_district"];

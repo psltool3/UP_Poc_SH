@@ -12,7 +12,7 @@ if (isset($_GET['format'])) {
     $format = $_GET['format'];
     
     $columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
-	$columns_pdf = ["scenario","from","from_id","from_name","from_district","from_lat","from_long","to","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
+	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
 
     $month = $_GET['month'];
 	$district = $_GET['district'];
@@ -210,7 +210,7 @@ if (isset($_GET['format'])) {
 				$i = 0;
 				foreach ($row as $col) {
 					$i = $i + 1;
-					if($i==10){
+					if($i==12){
 						$colWidth = $colWidth*3;
 					}else{
 						$colWidth = $originalColWidth;
