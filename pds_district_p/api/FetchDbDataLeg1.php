@@ -1,4 +1,6 @@
 <?php
+$data = array();
+
 require('../util/Connection.php');
 require('../util/SessionFunction.php');
 require('../structures/Login.php');
@@ -115,17 +117,12 @@ while($row = mysqli_fetch_array($result))
 	$data[] = $row;
 }
 
-$query_warehouse = "SELECT * from warehouse WHERE district='$district' ";
-$result_warehouse = mysqli_query($con,$query_warehouse);
-while($row_warehouse = mysqli_fetch_array($result_warehouse)){
-	$warehouse[] = $row_warehouse;
-}
 $resultarray = [];
 if($data==null){
 	$data = array();
 }
 $resultarray["data"] = $data;
-$resultarray["warehouse"] = $warehouse;
+//$resultarray["warehouse"] = $warehouse;
 echo json_encode($resultarray);
 
 ?>

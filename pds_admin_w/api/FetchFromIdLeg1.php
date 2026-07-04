@@ -7,7 +7,14 @@ if(!SessionCheck()){
 	return;
 }
 
-$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
+$month = $_POST['month'];
+$district = $_POST['district'];
+$parts = explode('_', $month);
+
+$year = $parts[0]; 
+$month = $parts[1];
+$day = $parts[2]; 
+$query = "SELECT * FROM optimised_table_leg1 WHERE year='$year' AND month='$month' AND day='$day'";
 $result = mysqli_query($con,$query);
 $numrow = mysqli_num_rows($result);
 $id = "";
@@ -17,13 +24,19 @@ if($numrow>0){
 }
 
 $tablename = "optimiseddata_leg1_".$id;
-$result = $con->query("SELECT DISTINCT from_id from $tablename WHERE 1");
+$where = "1";
+if ($district != "" && $district != "all") {
+    $where = "to_district='$district'";
+}
+$result = $con->query("SELECT DISTINCT from_id,from_name from $tablename WHERE $where");
 
-if ($result->num_rows > 0) {
+if ($result && $result->num_rows > 0) {
     $rows = array();
     while ($row = $result->fetch_assoc()) {
         $rows[] = $row;
     }
     echo json_encode($rows);
+} else {
+    echo json_encode(array());
 }
 ?>

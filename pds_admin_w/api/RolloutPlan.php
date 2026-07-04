@@ -4,7 +4,7 @@ require('../util/SessionCheck.php');
 
 require('Header.php');
 
-$query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
+$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
 $result = mysqli_query($con,$query);
 $response = array();
 $id = "";
@@ -37,7 +37,7 @@ if($numrows>0){
 	}
 }*/
 
-$query = "UPDATE optimised_table SET rolled_out='1' WHERE id='$id'";
+$query = "UPDATE optimised_table_leg1 SET rolled_out='1' WHERE id='$id'";
 mysqli_query($con,$query);
 mysqli_close($con);
 //echo "Sent to the district for verification";
