@@ -78,7 +78,7 @@ if ($result && $result->num_rows > 0) {
 		}
 		$row["from"] = (strtolower($row["from"]) == "depot" || strtolower($row["from"]) == "mill") ? "Mill" : $row["from"];
 		$row["to"] = (strtolower($row["to"]) == "fps" || strtolower($row["to"]) == "warehouse") ? "Warehouse" : $row["to"];
-		$row["commodity"] = "Rice";
+		$row["commodity"] = "Wheat";
 		$data[] = $row;			
 	}
 	$resultarray["data"] = $data;

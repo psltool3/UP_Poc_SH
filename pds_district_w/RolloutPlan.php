@@ -4,7 +4,7 @@ require('util/SessionCheck.php');
 require('Header.php');
 $district = $_SESSION['district_district'];
 
-$query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
+$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
 $result = mysqli_query($con, $query);
 $response = array();
 $id = "";
@@ -13,7 +13,7 @@ while ($row = mysqli_fetch_array($result)) {
 }
 
 
-$tablename = "optimiseddata_" . $id;
+$tablename = "optimiseddata_leg1_" . $id;
 
 $query = "SELECT from_district FROM " . $tablename . " WHERE 1";
 $result = mysqli_query($con, $query);
@@ -272,7 +272,7 @@ $totalidsapproved = mysqli_num_rows($result);
 	document.getElementById('downloadCSV').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const csvResponse = await fetch('api/DownloadOptimalData.php?format=csv&month=' + month);
+			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month);
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Rollout_Plan_.csv');
 		} catch (error) {
@@ -284,7 +284,7 @@ $totalidsapproved = mysqli_num_rows($result);
 	document.getElementById('downloadXLSX').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalData.php?format=xlsx&month=' + month);
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month);
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.xlsx');
 		} catch (error) {
@@ -296,7 +296,7 @@ $totalidsapproved = mysqli_num_rows($result);
 	document.getElementById('downloadPDF').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalData.php?format=pdf&month=' + month);
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month);
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.pdf');
 		} catch (error) {
@@ -327,7 +327,7 @@ $totalidsapproved = mysqli_num_rows($result);
 	}
 
 	function sendData() {
-		post(modifiedIdData, "api/SaveDataRolloutPlan.php");
+		post(modifiedIdData, "api/SaveDataRolloutPlanLeg1.php");
 	}
 
 	var uniqueid_bool_array = [];
@@ -350,7 +350,7 @@ $totalidsapproved = mysqli_num_rows($result);
 			$("#filter_button").attr("disabled", true);
 			$.ajax({
 				type: "POST",
-				url: "api/FetchRolloutPlan.php",
+				url: "api/FetchRolloutPlanLeg1.php",
 				data: dataString,
 				cache: false,
 				error: function () {
@@ -399,7 +399,7 @@ $totalidsapproved = mysqli_num_rows($result);
 	var dataString = "";
 	$.ajax({
 		type: "POST",
-		url: "api/fetchTableData.php",
+		url: "api/fetchTableDataLeg1.php",
 		data: dataString,
 		cache: false,
 		error: function () {
