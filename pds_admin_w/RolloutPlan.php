@@ -163,7 +163,7 @@ require('Header.php');
 												<th style="font-size:16px">Commodity</th>
 												<th style="font-size:16px">Quantity(Qtl)</th>
 												<th style="font-size:16px">Distance(Km)</th>
-												<th style="font-size:16px">Status</th>
+												<th style="font-size:16px">Status</th> -->
                                             </tr>
                                         </thead>
 										 <tbody id="table_body">
