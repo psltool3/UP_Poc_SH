@@ -47,6 +47,10 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
 		mysqli_close($con);
 		echo "<script>window.location.href = '../Home.php';</script>";
     }
+	else{
+		echo "DFPD are not allowed to log in here.";
+		exit();
+	}
 } 
 else{
     recordLoginAttempt($con);
