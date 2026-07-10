@@ -9,10 +9,15 @@ require('Header.php');
 <script>
 	function verifyCaptcha() {
 		var readableString = document.getElementById("password").value;
+		var readableNewPassword = document.getElementById("newpassword").value;
 		var nonceValue = "nonce_value";
 		let encryption = new Encryption();
+		
 		var encrypted = encryption.encrypt(readableString, nonceValue);
 		document.getElementById("password").value = encrypted;
+
+		var encryptedNew = encryption.encrypt(readableNewPassword, nonceValue);
+		document.getElementById("newpassword").value = encryptedNew;
 	}
 </script>
 
@@ -62,7 +67,6 @@ require('Header.php');
 												   <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                                     <select class="form-control" id="district" name="district">
 														<option value="admin">Admin</option>
-                                                        <option value="dfpd">DFPD</option>
                                                     </select>
 													</div>
                                                     <span class="help-block">District Name/Admin Role</span>

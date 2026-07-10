@@ -9,8 +9,13 @@ if(!SessionCheck()){
     return;
 }
 
-
+require('Header.php');
 $nonceValue = 'nonce_value';
+
+if (!isset($_POST["username"], $_POST["password"], $_POST["newusername"], $_POST["newpassword"], $_POST["district"])) {
+    echo "Error : Missing required fields";
+    return;
+}
 
 // Get the username and password from the POST data
 $person = new Login;
@@ -24,14 +29,19 @@ if($_SESSION['user']!=$person->getUsername()){
 }
 
 // Validate password length
-if (strlen($_POST["newpassword"]) < '8' || strlen($_POST["newusername"]) < '8') {
-    echo "Username & Password must be at least 8 characters long";
+if (strlen($_POST["newusername"]) < '4') {
+    echo "Username must be at least 4 characters long";
     return;
 }
 
 $Encryption = new Encryption();
 $person->setPassword($Encryption->decrypt($_POST["password"], $nonceValue));
 
+$decryptedNewPassword = $Encryption->decrypt($_POST["newpassword"], $nonceValue);
+if (!preg_match('/^.{5,}$/', $decryptedNewPassword)) {
+    echo "Error : Password must contain at least 5 characters.";
+    return;
+}
 
 $newusername = htmlspecialchars($_POST["newusername"], ENT_QUOTES, 'UTF-8');
 
@@ -51,7 +61,7 @@ $row = mysqli_fetch_assoc($result);
     if (password_verify($person->getPassword(), $row['password'])) {
         $person = new Login;
         $person->setUsername($_POST["newusername"]);
-        $person->setPassword($_POST["newpassword"]);
+        $person->setPassword($decryptedNewPassword);
         $person->setRole($_POST["district"]);
         $uid = uniqid();
 		
@@ -73,8 +83,8 @@ $row = mysqli_fetch_assoc($result);
             echo "Error : Username already exists";
         } else {
             // Insert the new user with the hashed password
-            $query1 = "INSERT INTO login (username, password, uid, role, verified, token, lastlogin) 
-                       VALUES ('".$person->getUsername()."', '".$hashedPassword."', '$uid', '".strtolower($person->getRole())."', '1', '', '')";
+            $query1 = "INSERT INTO login (username, password, uid, role, verified) 
+                       VALUES ('".$person->getUsername()."', '".$hashedPassword."', '$uid', '".strtolower($person->getRole())."', '1')";
             mysqli_query($con, $query1);
             mysqli_close($con);
 			$filteredPost = $_POST;
@@ -84,7 +94,7 @@ $row = mysqli_fetch_assoc($result);
         }
 
     } else {
-        // Password is incorrect
+        
         echo "Error : Username or Password is incorrect";
         return;
     }
