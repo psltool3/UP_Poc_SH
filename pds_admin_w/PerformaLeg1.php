@@ -103,7 +103,7 @@ require('Header.php');
 											
 											if($cost==null or $cost==""){
 												$temp = "cost_".$id;
-												$cost = "<input type='text' id='".$temp."' name='".$temp."' />";
+												$cost = "<input type='number' step='any' min='0' id='".$temp."' name='".$temp."' />";
 												$reset = "";
 											}											
 											
@@ -236,6 +236,24 @@ require('Header.php');
 			
 		}
 		
+		$("form[action='api/saveCostLeg1.php']").submit(function(e) {
+			var valid = true;
+			$("input[name^='cost_']").each(function() {
+				var val = $(this).val();
+				if (val !== "") {
+					var num = Number(val);
+					if (isNaN(num) || num < 0) {
+						alert("Value should be a number equal to or above zero");
+						$(this).focus();
+						valid = false;
+						return false;
+					}
+				}
+			});
+			if (!valid) {
+				e.preventDefault();
+			}
+		});
 
 		</script>
     </body>

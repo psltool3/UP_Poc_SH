@@ -11,7 +11,7 @@ require('Header.php');
 
 foreach ($_POST as $key => $value) {
     // Check if the parameter starts with 'cost_' and is not empty
-    if (substr($key, 0, 5) === 'cost_' && !empty($value)) {
+    if (substr($key, 0, 5) === 'cost_' && ($value !== '' && $value !== null)) {
         // Extract the ID from the parameter name
         $id = substr($key, 5);
 		$value_temp = $value;

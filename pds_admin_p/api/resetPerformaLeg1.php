@@ -7,7 +7,7 @@ if(!SessionCheck()){
 	return;
 }
 
-$log_query = "select id from optimised_table_leg1 WHERE id='$uid'";
+$log_query = "select id from optimised_table WHERE id='$uid'";
 $log_result = mysqli_query($con,$log_query);
 if ($log_result && $row = $log_result->fetch_assoc()) {
 	$user_id =  $row['id'];
@@ -22,7 +22,7 @@ if ($log_result && $row = $log_result->fetch_assoc()) {
 $id = $_POST["id"];
 
 // Update the optimised table where id equals the extracted ID
-$sql = "UPDATE optimised_table_leg1 SET cost = '' WHERE id = '$id'";
+$sql = "UPDATE optimised_table SET cost = '' WHERE id = '$id'";
 $filteredPost = $_POST;
 unset($filteredPost['username'], $filteredPost['password']);
 writeLog("User ->" ." Cost for leg1 Reset ->". $_SESSION['user'] . "| Requested JSON -> " . json_encode($filteredPost). " | " . $log_name);

@@ -57,7 +57,7 @@ require('Header.php');
                                         </thead>
                                         <tbody>
 										<?php
-										$query_table = "SELECT * FROM optimised_table_leg1 WHERE 1";
+										$query_table = "SELECT * FROM optimised_table WHERE 1";
 										$result_table = mysqli_query($con, $query_table);
 										while($row_table = mysqli_fetch_assoc($result_table)){
 											$year = $row_table['year'];
@@ -73,7 +73,7 @@ require('Header.php');
 											
 											
 											
-											$tablename = "optimiseddata_leg1_".$id;
+											$tablename = "optimiseddata_".$id;
 
 											$check_query = "SHOW TABLES LIKE '".$tablename."'";
 											$check_result = mysqli_query($con, $check_query);
@@ -103,7 +103,7 @@ require('Header.php');
 											
 											if($cost==null or $cost==""){
 												$temp = "cost_".$id;
-												$cost = "<input type='text' id='".$temp."' name='".$temp."' />";
+												$cost = "<input type='number' step='any' min='0' id='".$temp."' name='".$temp."' />";
 												$reset = "";
 											}											
 											
@@ -236,6 +236,24 @@ require('Header.php');
 			
 		}
 		
+		$("form[action='api/saveCostLeg1.php']").submit(function(e) {
+			var valid = true;
+			$("input[name^='cost_']").each(function() {
+				var val = $(this).val();
+				if (val !== "") {
+					var num = Number(val);
+					if (isNaN(num) || num < 0) {
+						alert("Value should be a number equal to or above zero");
+						$(this).focus();
+						valid = false;
+						return false;
+					}
+				}
+			});
+			if (!valid) {
+				e.preventDefault();
+			}
+		});
 
 		</script>
     </body>
