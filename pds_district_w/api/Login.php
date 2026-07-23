@@ -12,7 +12,10 @@ if (empty($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_toke
         die("Something went wrong. Request denied.");
 }
 
-if (empty($_POST['captchainput'])||$_SESSION['captcha'] !=  $_POST['captchainput']){
+$sessionCaptcha = $_SESSION['captcha'] ?? '';
+unset($_SESSION['captcha']);
+
+if (empty($_POST['captchainput']) || empty($sessionCaptcha) || $sessionCaptcha !== $_POST['captchainput']) {
 	die("Please Check Captcha");
 }
 
