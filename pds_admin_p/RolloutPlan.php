@@ -499,20 +499,7 @@ require('Header.php');
 						cell5.innerHTML = formatNumberWithCommas(obj["Total_QKM"]);
 						cell6.innerHTML = formatNumberWithCommas(obj["Average_Distance"]);
 						
-						var newRow = table.insertRow();
-						var cell1 = newRow.insertCell(0);
-						var cell2 = newRow.insertCell(1);
-						var cell3 = newRow.insertCell(2);
-						var cell4 = newRow.insertCell(3);
-						var cell5 = newRow.insertCell(4);
-						var cell6 = newRow.insertCell(5);
-
-						cell1.innerHTML = obj["Scenario_Baseline"];
-						cell2.innerHTML = obj["WH_Used_Baseline"];
-						cell3.innerHTML = obj["FPS_Used_Baseline"];
-						cell4.innerHTML = obj["Demand_Baseline"];
-						cell5.innerHTML = obj["Total_QKM_Baseline"];
-						cell6.innerHTML = obj["Average_Distance_Baseline"];
+						
 						
 						table.style.padding = "20px";
 						table.style.marginBottom = "50px";
