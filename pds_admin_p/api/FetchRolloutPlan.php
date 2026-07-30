@@ -49,9 +49,9 @@ $result = $con->query($query);
 if ($result && $result->num_rows > 0) {
 	$data = array();
 	if ($district != "" && strtolower($district) != "all") {
-		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND (approve_district='yes' OR status='implemented')";
+		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status='implemented'";
 	} else {
-		$query = "SELECT * FROM ".$tablename." WHERE (approve_district='yes' OR status='implemented')";
+		$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
 	}
 	$result = mysqli_query($con,$query);
 	$numrows = mysqli_num_rows($result);

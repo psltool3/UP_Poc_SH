@@ -12,9 +12,17 @@ $query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
 $result = mysqli_query($con,$query);
 $response = array();
 $id = "";
+$rolled_out = "0";
 while($row = mysqli_fetch_array($result))
 {
-	$id= $row["id"];
+	$id = $row["id"];
+	$rolled_out = isset($row["rolled_out"]) ? $row["rolled_out"] : "0";
+}
+
+if ($rolled_out != '1' || empty($id)) {
+	$resultarray = array("data" => array(), "implemented" => 0, "notimplemented" => 0);
+	echo json_encode($resultarray);
+	return;
 }
 
 $tablename = "optimiseddata_".$id;
@@ -31,16 +39,16 @@ if ($result && $result->num_rows > 0) {
 	$result_implemented = mysqli_query($con,$query_implemented);
 	$count_implemented = mysqli_num_rows($result_implemented);
 	
-	$query_notimplemented = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status IS NULL";
+	$query_notimplemented = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
 	$result_notimplemented = mysqli_query($con,$query_notimplemented);
 	$count_notimplemented = mysqli_num_rows($result_notimplemented);
 	
-	$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district')";
+	$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND (approve_district='yes' OR status='implemented')";
 	if($status=="implemented"){
 		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status='implemented'";
 	}
 	else if($status=="not implemented"){
-		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status IS NULL";
+		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
 	}
 	
 	$result = mysqli_query($con,$query);
