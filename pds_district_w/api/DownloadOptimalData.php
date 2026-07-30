@@ -28,19 +28,26 @@ if (isset($_GET['format'])) {
 	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
 
 	
-	$query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
+	$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
 	$result = mysqli_query($con,$query);
 	$numrow = mysqli_num_rows($result);
 	$id = "";
+	$rolled_out = "0";
 	if($numrow>0){
 		$row = mysqli_fetch_assoc($result);
 		$id = $row['id'];
+		$rolled_out = isset($row['rolled_out']) ? $row['rolled_out'] : "0";
 	}
 
-	$tablename = "optimiseddata_".$id;
-    $query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
-    $result = mysqli_query($con,$query);
-    $numrows = mysqli_num_rows($result);
+	$tablename = "optimiseddata_leg1_".$id;
+
+	if ($rolled_out == '1' && !empty($id)) {
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND (approve_district='yes' OR status='implemented')";
+		$result = mysqli_query($con,$query);
+		$numrows = mysqli_num_rows($result);
+	} else {
+		$numrows = 0;
+	}
     $tableData = array();
     $tableData_pdf = array();
     array_push($tableData,$columns);

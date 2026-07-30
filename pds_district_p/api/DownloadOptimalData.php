@@ -32,15 +32,21 @@ if (isset($_GET['format'])) {
 	$result = mysqli_query($con,$query);
 	$numrow = mysqli_num_rows($result);
 	$id = "";
+	$rolled_out = "0";
 	if($numrow>0){
 		$row = mysqli_fetch_assoc($result);
 		$id = $row['id'];
+		$rolled_out = isset($row['rolled_out']) ? $row['rolled_out'] : "0";
 	}
 
 	$tablename = "optimiseddata_".$id;
-    $query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
-    $result = mysqli_query($con,$query);
-    $numrows = mysqli_num_rows($result);
+	if ($rolled_out == '1' && !empty($id)) {
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND (approve_district='yes' OR status='implemented')";
+		$result = mysqli_query($con,$query);
+		$numrows = mysqli_num_rows($result);
+	} else {
+		$numrows = 0;
+	}
     $tableData = array();
     $tableData_pdf = array();
     array_push($tableData,$columns);

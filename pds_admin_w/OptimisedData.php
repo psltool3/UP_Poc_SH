@@ -576,7 +576,7 @@ while ($row = mysqli_fetch_array($result)) {
 	}
 
 	function rolloutPlan() {
-		post({}, "api/RollOutPlan.php");
+		post({}, "api/RolloutPlan.php");
 	}
 
 	function handleNewIdChange(selectedId) {

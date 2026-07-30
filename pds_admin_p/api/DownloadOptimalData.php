@@ -33,9 +33,10 @@ if (isset($_GET['format'])) {
 	}
 
 	$tablename = "optimiseddata_".$id;
-	$query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
-	if($district=="" OR $district=="all"){
-		$query = "SELECT * FROM ".$tablename;
+	if ($district != "" && strtolower($district) != "all") {
+		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND (approve_district='yes' OR status='implemented')";
+	} else {
+		$query = "SELECT * FROM ".$tablename." WHERE (approve_district='yes' OR status='implemented')";
 	}
 	
     $result = mysqli_query($con,$query);

@@ -29,10 +29,10 @@ if (isset($_GET['format'])) {
 	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
 
 	$tablename = "optimiseddata_leg1_".$id;
-	$query = "SELECT * FROM ".$tablename." WHERE 1";
+	$query = "SELECT * FROM ".$tablename." WHERE (approve_district='yes' OR status='implemented')";
 	
-	if($district!="" and $district!="all"){
-		$query = "SELECT * FROM ".$tablename." WHERE from_district='$district'";
+	if($district!="" and strtolower($district)!="all"){
+		$query = "SELECT * FROM ".$tablename." WHERE (from_district='$district' OR to_district='$district') AND (approve_district='yes' OR status='implemented')";
 	}
     $result = mysqli_query($con,$query);
     $numrows = mysqli_num_rows($result);

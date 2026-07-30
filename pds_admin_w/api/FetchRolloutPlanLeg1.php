@@ -47,7 +47,12 @@ $query = "SHOW TABLES LIKE '$tablename'";
 $result = $con->query($query);
 
 if ($result && $result->num_rows > 0) {
-	$query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
+	$data = array();
+	if ($district != "" && strtolower($district) != "all") {
+		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND (approve_district='yes' OR status='implemented')";
+	} else {
+		$query = "SELECT * FROM ".$tablename." WHERE (approve_district='yes' OR status='implemented')";
+	}
 	$result = mysqli_query($con,$query);
 	$numrows = mysqli_num_rows($result);
 	while($row = mysqli_fetch_assoc($result))
@@ -84,9 +89,6 @@ if ($result && $result->num_rows > 0) {
 		}
 		$row["to"] = (strtolower($row["to"]) == "depot") ? "Warehouse" : $row["to"];
 		$data[] = $row;			
-	}
-	if($numrows==0){
-		$data = "";
 	}
 	$query = "SELECT * FROM ".$tablename;
 	$result = mysqli_query($con,$query);
