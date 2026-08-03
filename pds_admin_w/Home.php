@@ -649,7 +649,7 @@ require('Header.php');
 		<table class="table" id="optimisedtable" style="display: none; width: 100%; text-align: center;">
 			<thead>
 				<tr>
-					<th>Scenario</th>
+					<!-- <th>Scenario</th> -->
 					<th>PC_Used</th>
 					<th>Warehouse_Used</th>
 					<th>Total_Allocation</th>
@@ -1027,7 +1027,7 @@ require('Header.php');
 
 		var thead = document.createElement("thead");
 		var headerRow = document.createElement("tr");
-		var headers = ["Scenario", "PC_Used", "Warehouse_Used", "Total_Allocation", "Total_QKM", "Average Distance"];
+		var headers = [/* "Scenario", */ "PC_Used", "Warehouse_Used", "Total_Allocation", "Total_QKM", "Average Distance"];
 		headers.forEach(function (headerText) {
 			var th = document.createElement("th");
 			th.textContent = headerText;
@@ -1042,14 +1042,13 @@ require('Header.php');
 		var cell1_3 = newRow1.insertCell(2);
 		var cell1_4 = newRow1.insertCell(3);
 		var cell1_5 = newRow1.insertCell(4);
-		var cell1_6 = newRow1.insertCell(5);
 
-		cell1_1.innerHTML = data["Scenario"];
-		cell1_2.innerHTML = data["WH_Used"];
-		cell1_3.innerHTML = formatNumberWithCommas(data["FPS_Used"]);
-		cell1_4.innerHTML = formatNumberWithCommas(data["Demand"]);
-		cell1_5.innerHTML = formatNumberWithCommas(data["Total_QKM"]);
-		cell1_6.innerHTML = formatNumberWithCommas(data["Average_Distance"]);
+		// cell1_1.innerHTML = data["Scenario"];
+		cell1_1.innerHTML = data["WH_Used"];
+		cell1_2.innerHTML = formatNumberWithCommas(data["FPS_Used"]);
+		cell1_3.innerHTML = formatNumberWithCommas(data["Demand"]);
+		cell1_4.innerHTML = formatNumberWithCommas(data["Total_QKM"]);
+		cell1_5.innerHTML = formatNumberWithCommas(data["Average_Distance"]);
 
 		
 

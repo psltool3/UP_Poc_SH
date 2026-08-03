@@ -952,33 +952,33 @@ while ($row = mysqli_fetch_array($result)) {
 		}
 		else {
 			$("#filter_button").attr("disabled", true);
-			$.ajax({
-				type: "POST",
-				url: "api/getCardData.php",
-				data: dataString,
-				cache: false,
-				error: function () {
+		$.ajax({
+			type: "POST",
+			url: "api/getCardData.php",
+			data: dataString,
+			cache: false,
+			error: function () {
 					alert("timeout");
 					$("#filter_button").attr("disabled", false);
-				},
-				timeout: 59000,
-				success: function (result) {
-					try {
-						var resultarray = JSON.parse(result);
+			},
+			timeout: 59000,
+			success: function (result) {
+				try {
+					var resultarray = JSON.parse(result);
 						var totalids = resultarray['totalids'];
 						var totalidsreviewed = resultarray['totalidsreviewed'];
 						var totalidsrequested = resultarray['totalidsrequested'];
 						var totalidsapproved = resultarray['totalidsapproved'];
-						document.getElementById('totalids').innerHTML = totalids;
-						document.getElementById('totalidsreviewed').innerHTML = totalidsreviewed;
-						document.getElementById('totalidsrequested').innerHTML = totalidsrequested;
-						document.getElementById('totalidsapproved').innerHTML = totalidsapproved;
-					}
-					catch (error) {
-					}
+					document.getElementById('totalids').innerHTML = totalids;
+					document.getElementById('totalidsreviewed').innerHTML = totalidsreviewed;
+					document.getElementById('totalidsrequested').innerHTML = totalidsrequested;
+					document.getElementById('totalidsapproved').innerHTML = totalidsapproved;
 				}
-			});
-		}
+				catch (error) {
+				}
+			}
+		});
+	}
 	}
 
 	var dataString = "";

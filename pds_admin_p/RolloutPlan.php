@@ -112,7 +112,7 @@ if ($id != "") {
 							<table class="table" id="optimisedtable" style="width: 100%; text-align: center;">
 								<thead>
 									<tr>
-										<th>Scenario</th>
+										<!-- <th>Scenario</th> -->
 										<th>PC_Used</th>
 										<th>Mill_Used</th>
 										<th>Total_Allocation</th>
@@ -169,7 +169,7 @@ if ($id != "") {
                                     <table id="export_table" class="table" >
                                         <thead>
                                             <tr>												
-												<th style="font-size:16px">Scenario</th>
+												<!-- <th style="font-size:16px">Scenario</th> -->
 												<th style="font-size:16px">From</th>
 												<th style="font-size:16px">From_State</th>
 												<th style="font-size:16px">From_ID</th>
@@ -481,14 +481,15 @@ if ($id != "") {
 							var display_to = obj[dataField]["to"];
 							if(display_to.toLowerCase() == "fps" || display_to.toLowerCase() == "mill") display_to = "Mill";
 
-							var subpart1 = "<tr><td>" +  obj[dataField]["scenario"] +  "</td><td>"  + display_from +  "</td><td>"  + obj[dataField]["from_state"] +  "</td><td>"  + obj[dataField]["from_id"] +  "</td><td>"  + obj[dataField]["from_name"] +  "</td><td>"  + obj[dataField]["from_district"] +  "</td><td>"  + obj[dataField]["from_lat"] +  "</td><td>"  + obj[dataField]["from_long"] +  "</td><td>"  + display_to +  "</td><td>"  + obj[dataField]["to_state"] +  "</td><td>"  + obj[dataField]["to_id"] +  "</td><td>"  + obj[dataField]["to_name"] +  "</td><td>"  + obj[dataField]["to_district"] +  "</td><td>"  + obj[dataField]["to_lat"] +  "</td><td>"  + obj[dataField]["to_long"] +  "</td><td>"  + display_commodity +  "</td><td>"  + obj[dataField]["quantity"] +  "</td><td>"  + obj[dataField]["distance"] +  "</td><td>"  + status + "</td></tr>";
+							// var subpart1 = "<tr><td>" +  obj[dataField]["scenario"] +  "</td><td>"  + display_from + ...
+							var subpart1 = "<tr><td>"  + display_from +  "</td><td>"  + obj[dataField]["from_state"] +  "</td><td>"  + obj[dataField]["from_id"] +  "</td><td>"  + obj[dataField]["from_name"] +  "</td><td>"  + obj[dataField]["from_district"] +  "</td><td>"  + obj[dataField]["from_lat"] +  "</td><td>"  + obj[dataField]["from_long"] +  "</td><td>"  + display_to +  "</td><td>"  + obj[dataField]["to_state"] +  "</td><td>"  + obj[dataField]["to_id"] +  "</td><td>"  + obj[dataField]["to_name"] +  "</td><td>"  + obj[dataField]["to_district"] +  "</td><td>"  + obj[dataField]["to_lat"] +  "</td><td>"  + obj[dataField]["to_long"] +  "</td><td>"  + display_commodity +  "</td><td>"  + obj[dataField]["quantity"] +  "</td><td>"  + obj[dataField]["distance"] +  "</td><td>"  + status + "</td></tr>";
 							$('#table_body').append(subpart1);
 						}
 						
 						var obj = resultarray["table"];
 						var thead = document.createElement("thead");
 						var headerRow = document.createElement("tr");
-						var headers = ["Scenario", "PC_Used", "Mill_Used", "Total_Allocation", "Total_QKM", "Average Distance"];
+						var headers = [/* "Scenario", */ "PC_Used", "Mill_Used", "Total_Allocation", "Total_QKM", "Average Distance"];
 						headers.forEach(function(headerText) {
 							var th = document.createElement("th");
 							th.textContent = headerText;
@@ -505,15 +506,15 @@ if ($id != "") {
 						var cell3 = newRow.insertCell(2);
 						var cell4 = newRow.insertCell(3);
 						var cell5 = newRow.insertCell(4);
-						var cell6 = newRow.insertCell(5);
 						
-						cell1.innerHTML = obj["Scenario_optimised"];
-						cell2.innerHTML = obj["WH_Used_Optimised"];
-						cell3.innerHTML = obj["FPS_Used"];
-						cell4.innerHTML = formatNumberWithCommas(obj["Demand"]);
-						cell5.innerHTML = formatNumberWithCommas(obj["Total_QKM_Optimised"]);
-						cell6.innerHTML = formatNumberWithCommas(obj["Average_Distance_Optimised"]);
+						// cell1.innerHTML = obj["Scenario_optimised"];
+						cell1.innerHTML = obj["WH_Used_Optimised"];
+						cell2.innerHTML = obj["FPS_Used"];
+						cell3.innerHTML = formatNumberWithCommas(obj["Demand"]);
+						cell4.innerHTML = formatNumberWithCommas(obj["Total_QKM_Optimised"]);
+						cell5.innerHTML = formatNumberWithCommas(obj["Average_Distance_Optimised"]);
 
+						/*
 						var newRow = table.insertRow();
 						var cell1 = newRow.insertCell(0);
 						var cell2 = newRow.insertCell(1);
@@ -528,6 +529,7 @@ if ($id != "") {
 						cell4.innerHTML = formatNumberWithCommas(obj["Demand"]);
 						cell5.innerHTML = formatNumberWithCommas(obj["Total_QKM"]);
 						cell6.innerHTML = formatNumberWithCommas(obj["Average_Distance"]);
+						*/
 						
 						
 						

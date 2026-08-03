@@ -7,20 +7,20 @@ if(!SessionCheck()){
 	return;
 }
 
-$month_full = $_POST['month'];
-$parts = explode('_', $month_full);
+	$month_full = $_POST['month'];
+	$parts = explode('_', $month_full);
 
-$year = $parts[0]; 
-$month = $parts[1];
-$day = $parts[2];
-$query = "SELECT * FROM optimised_table WHERE month='$month' AND year='$year' AND day='$day'";
+		$year = $parts[0]; 
+		$month = $parts[1];
+		$day = $parts[2];
+		$query = "SELECT * FROM optimised_table WHERE month='$month' AND year='$year' AND day='$day'";
 $result = mysqli_query($con,$query);
 $numrow = mysqli_num_rows($result);
 $id = "";
 if($numrow>0){
-	$row = mysqli_fetch_assoc($result);
-	$id = $row['id'];
-}
+		$row = mysqli_fetch_assoc($result);
+		$id = $row['id'];
+	}
 
 $tablename = "optimiseddata_".$id;
 
@@ -33,7 +33,7 @@ if ($result->num_rows == 0) {
 	$resultarray["totalidsrequested"] = 0;
 	$resultarray["totalidsapproved"] = 0;
 	echo json_encode($resultarray);
-    exit();
+	exit();
 } 
 
 $query = "SELECT from_district FROM " . $tablename . " WHERE 1";

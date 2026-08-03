@@ -50,7 +50,7 @@ if (isset($_POST['fromid']) && !empty($_POST['fromid'])) {
 
 if (isset($_POST['toid']) && !empty($_POST['toid'])) {
     $toid = $_POST['toid'];
-    $query .= " AND `to` = '$toid'";
+    $query .= " AND to_id = '$toid'";
 }
 
 if ($reviewed == "reviewed") {

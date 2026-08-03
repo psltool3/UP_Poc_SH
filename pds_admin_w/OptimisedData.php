@@ -251,7 +251,7 @@ while ($row = mysqli_fetch_array($result)) {
 									<option value=''>Select</option>
 								</select>
 							</div>
-							<span class="help-block">Select Mill</span>
+							<span class="help-block">Select Warehouse</span>
 						</div>
 					</div>
 				</div>
@@ -820,6 +820,7 @@ while ($row = mysqli_fetch_array($result)) {
 	}
 
 	function fetchDataFromServer() {
+		fetchCardDataFromServer();
 		var approved = document.getElementById("approved").value;
 		var reviewed = document.getElementById("reviewed").value;
 		var district = document.getElementById("district").value;
@@ -931,59 +932,35 @@ while ($row = mysqli_fetch_array($result)) {
 	}
 
 	function fetchCardDataFromServer() {
-		var district = document.getElementById("district").value;
 		var month = document.getElementById("month").value;
 
-		if (district == "") {
-			district = "";
-			var dropdown = document.getElementById("district");
-			for (var i = 0; i < dropdown.options.length; i++) {
-				var option = dropdown.options[i];
-				if (option.value.trim() !== "" && option.value.trim().toLowerCase() !== "all") {
-					dropdown.selectedIndex = i;
-					district = option.value;
-					break;
+		var dataString = 'month=' + month;
+		$.ajax({
+			type: "POST",
+			url: "api/getCardData.php",
+			data: dataString,
+			cache: false,
+			error: function () {
+				console.log("Error fetching card data");
+			},
+			timeout: 59000,
+			success: function (result) {
+				try {
+					var resultarray = JSON.parse(result);
+					var totalids = resultarray['totalids'] !== undefined ? resultarray['totalids'] : 0;
+					var totalidsreviewed = resultarray['totalidsreviewed'] !== undefined ? resultarray['totalidsreviewed'] : 0;
+					var totalidsrequested = resultarray['totalidsrequested'] !== undefined ? resultarray['totalidsrequested'] : 0;
+					var totalidsapproved = resultarray['totalidsapproved'] !== undefined ? resultarray['totalidsapproved'] : 0;
+					document.getElementById('totalids').innerHTML = totalids;
+					document.getElementById('totalidsreviewed').innerHTML = totalidsreviewed;
+					document.getElementById('totalidsrequested').innerHTML = totalidsrequested;
+					document.getElementById('totalidsapproved').innerHTML = totalidsapproved;
+				}
+				catch (error) {
+					console.log(error);
 				}
 			}
-		}
-
-		if (district == "all") {
-			district = "";
-		}
-
-		var dataString = 'month=' + month + '&district=' + district;
-		if (dataString == '') {
-			alert("Please Fill All Fields");
-		}
-		else {
-			$("#filter_button").attr("disabled", true);
-			$.ajax({
-				type: "POST",
-				url: "api/getCardData.php",
-				data: dataString,
-				cache: false,
-				error: function () {
-					alert("timeout");
-					$("#filter_button").attr("disabled", false);
-				},
-				timeout: 59000,
-				success: function (result) {
-					try {
-						var resultarray = JSON.parse(result);
-						var totalids = resultarray['totalids'];
-						var totalidsreviewed = resultarray['totalidsreviewed'];
-						var totalidsrequested = resultarray['totalidsrequested'];
-						var totalidsapproved = resultarray['totalidsapproved'];
-						document.getElementById('totalids').innerHTML = totalids;
-						document.getElementById('totalidsreviewed').innerHTML = totalidsreviewed;
-						document.getElementById('totalidsrequested').innerHTML = totalidsrequested;
-						document.getElementById('totalidsapproved').innerHTML = totalidsapproved;
-					}
-					catch (error) {
-					}
-				}
-			});
-		}
+		});
 	}
 
 	var dataString = "";
