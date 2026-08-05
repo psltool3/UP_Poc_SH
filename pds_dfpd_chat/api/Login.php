@@ -50,6 +50,9 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
 		mysqli_close($con);
 		echo "<script>window.location.href = '../OptimisedDataAll.php';</script>";
     }
+	else{
+		echo "Only DFPD is Allowed to Login";
+	}
 } 
 else{
     recordLoginAttempt($con);
