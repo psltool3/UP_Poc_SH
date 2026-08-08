@@ -29,10 +29,10 @@ if (isset($_GET['format'])) {
 	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
 
 	$tablename = "optimiseddata_leg1_".$id;
-	$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
+	$query = "SELECT * FROM ".$tablename." WHERE 1";
 	
 	if($district!="" and strtolower($district)!="all"){
-		$query = "SELECT * FROM ".$tablename." WHERE (from_district='$district' OR to_district='$district') AND status='implemented'";
+		$query = "SELECT * FROM ".$tablename." WHERE (from_district='$district' OR to_district='$district')";
 	}
     $result = mysqli_query($con,$query);
     $numrows = mysqli_num_rows($result);
@@ -44,11 +44,10 @@ if (isset($_GET['format'])) {
     if($numrows>0){
         while($row = mysqli_fetch_array($result)){
 			if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
-				$id = $row['new_id_admin'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$id'";
+				$new_id = $row['new_id_admin'];
+				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$new_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);
-				$numrows_warehouse = mysqli_num_rows($result_warehouse);
-				if($numrows_warehouse!=0){
+				if($result_warehouse && mysqli_num_rows($result_warehouse)!=0){
 					$row_warehouse = mysqli_fetch_assoc($result_warehouse);
 					$row["from_lat"] = $row_warehouse['latitude'];
 					$row["from_long"] = $row_warehouse['longitude'];
@@ -59,11 +58,10 @@ if (isset($_GET['format'])) {
 				$row["distance"] = $row['new_distance_admin'];
 			}
 			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
-				$id = $row['new_id_district'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$id'";
+				$new_id = $row['new_id_district'];
+				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse_leg1_".$id." WHERE id='$new_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);
-				$numrows_warehouse = mysqli_num_rows($result_warehouse);
-				if($numrows_warehouse!=0){
+				if($result_warehouse && mysqli_num_rows($result_warehouse)!=0){
 					$row_warehouse = mysqli_fetch_assoc($result_warehouse);
 					$row["from_lat"] = $row_warehouse['latitude'];
 					$row["from_long"] = $row_warehouse['longitude'];

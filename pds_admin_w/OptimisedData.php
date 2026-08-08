@@ -648,7 +648,9 @@ while ($row = mysqli_fetch_array($result)) {
 			}
 		}
 		if (district == "all") {
-			district = "";
+			$('#table_body').empty();
+			uniqueid_array = [];
+			return;
 		}
 		var dataString = 'approved=' + approved + '&reviewed=' + reviewed + '&month=' + month + '&district=' + district + '&fromid=' + from_id + '&toid=' + to_id;
 		if (dataString == '') {
@@ -839,7 +841,27 @@ while ($row = mysqli_fetch_array($result)) {
 			}
 		}
 		if (district == "all") {
-			district = "";
+			var selectInputFrom = document.getElementById("from_id");
+			if (selectInputFrom) {
+				while (selectInputFrom.options.length > 0) selectInputFrom.remove(0);
+				var optionFrom = document.createElement("option");
+				optionFrom.text = "Select";
+				optionFrom.value = "";
+				selectInputFrom.appendChild(optionFrom);
+			}
+
+			var selectInputTo = document.getElementById("to_id");
+			if (selectInputTo) {
+				while (selectInputTo.options.length > 0) selectInputTo.remove(0);
+				var optionTo = document.createElement("option");
+				optionTo.text = "Select";
+				optionTo.value = "";
+				selectInputTo.appendChild(optionTo);
+			}
+
+			$('#table_body').empty();
+			uniqueid_array = [];
+			return;
 		}
 
 		var dataStringFromId = 'month=' + month + '&district=' + district;
