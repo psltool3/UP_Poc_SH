@@ -682,7 +682,7 @@ if($currentTimestamp >= $targetTimestamp) {
 								var newname_admin = obj[datafield]["new_name_admin"] !== null ? obj[datafield]["new_name_admin"] : "";
 								var reason_district = obj[datafield]["reason_district"] !== null ? obj[datafield]["reason_district"] : "";
 								
-								var display_commodity = "Rice";
+								// var display_commodity = "Rice";
 								
 								var display_from = obj[datafield]["from"];
 								if(display_from.toLowerCase() == "depot" || display_from.toLowerCase() == "mill") display_from = "Mill";
@@ -690,7 +690,7 @@ if($currentTimestamp >= $targetTimestamp) {
 								var display_to = obj[datafield]["to"];
 								if(display_to.toLowerCase() == "fps" || display_to.toLowerCase() == "warehouse" || display_to.toLowerCase() == "depot") display_to = "Warehouse";
 
-								var subpart1 = "<tr><td>" +  obj[datafield]["scenario"] +  "</td><td>"  + display_from +  "</td><td>Uttar Pradesh</td><td>"  + obj[datafield]["from_id"] +  "</td><td>"  + obj[datafield]["from_name"] +  "</td><td>"  + obj[datafield]["from_district"] +  "</td><td>"  + obj[datafield]["from_lat"] +  "</td><td>"  + obj[datafield]["from_long"] +  "</td><td>"  + display_to +  "</td><td>Uttar Pradesh</td><td>"  + obj[datafield]["to_id"] +  "</td><td>"  + obj[datafield]["to_name"] +  "</td><td>"  + obj[datafield]["to_district"] +  "</td><td>"  + obj[datafield]["to_lat"] +  "</td><td>"  + obj[datafield]["to_long"] +  "</td><td>"  + display_commodity +  "</td><td>"  + obj[datafield]["quantity"] +  "</td><td>"  + obj[datafield]["distance"] + "</td>";
+								var subpart1 = "<tr><td>" +  obj[datafield]["scenario"] +  "</td><td>"  + display_from +  "</td><td>Uttar Pradesh</td><td>"  + obj[datafield]["from_id"] +  "</td><td>"  + obj[datafield]["from_name"] +  "</td><td>"  + obj[datafield]["from_district"] +  "</td><td>"  + obj[datafield]["from_lat"] +  "</td><td>"  + obj[datafield]["from_long"] +  "</td><td>"  + display_to +  "</td><td>Uttar Pradesh</td><td>"  + obj[datafield]["to_id"] +  "</td><td>"  + obj[datafield]["to_name"] +  "</td><td>"  + obj[datafield]["to_district"] +  "</td><td>"  + obj[datafield]["to_lat"] +  "</td><td>"  + obj[datafield]["to_long"] +  "</td><td>"  + obj[datafield]["commodity"] +  "</td><td>"  + obj[datafield]["quantity"] +  "</td><td>"  + obj[datafield]["distance"] + "</td>";
 
 								if(approve_district=="yes"){
 									var approve_district_part = "<td><button class='btn btn-info'>Implemented</button></td>";

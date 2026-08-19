@@ -89,7 +89,7 @@ if ($result && $result->num_rows > 0) {
 		}
 		$row["from"] = (strtolower($row["from"]) == "depot" || strtolower($row["from"]) == "warehouse") ? "PC" : $row["from"];
 		$row["to"] = (strtolower($row["to"]) == "fps" || strtolower($row["to"]) == "mill") ? "Mill" : $row["to"];
-		$row["commodity"] = "Paddy";
+		// $row["commodity"] = "Paddy";
 		$data[] = $row;			
 	}
 	$query = "SELECT * FROM ".$tablename;

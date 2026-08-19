@@ -731,14 +731,14 @@ if ($currentTimestamp >= $targetTimestamp) {
 								var district_change_approve = obj[datafield]["district_change_approve"] !== null ? obj[datafield]["district_change_approve"] : "";
 
 
-								var displayCommodity = "Paddy";
+								// var displayCommodity = "Paddy"; done by mistake - therefore commented out.
 
 								var displayFrom = obj[datafield]["from"];
 								if (displayFrom == "Depot") displayFrom = "PC";
 								var displayTo = obj[datafield]["to"];
 								if (displayTo == "FPS") displayTo = "Mill";
 
-								var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + displayFrom + "</td><td>" + obj[datafield]["from_state"] + "</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + displayTo + "</td><td>" + obj[datafield]["to_state"] + "</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + displayCommodity + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
+								var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + displayFrom + "</td><td>" + obj[datafield]["from_state"] + "</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + displayTo + "</td><td>" + obj[datafield]["to_state"] + "</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + obj[datafield]["commodity"] + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
 
 								if (obj[datafield]["new_id"] == null) {
 									obj[datafield]["new_id"] = "";

@@ -701,7 +701,7 @@ while ($row = mysqli_fetch_array($result)) {
 							var distance_district = obj[datafield]["new_distance_district"] !== null ? obj[datafield]["new_distance_district"] : "";
 							var district_change_approve = obj[datafield]["district_change_approve"] !== null ? obj[datafield]["district_change_approve"] : "";
 
-							var display_commodity = "Paddy";
+							// var display_commodity = "Paddy"; done by mistake - therefore commented out.
 
 							var display_from = obj[datafield]["from"];
 							if (display_from.toLowerCase() == "depot" || display_from.toLowerCase() == "warehouse") display_from = "PC";
@@ -709,7 +709,7 @@ while ($row = mysqli_fetch_array($result)) {
 							var display_to = obj[datafield]["to"];
 							if (display_to.toLowerCase() == "fps" || display_to.toLowerCase() == "mill") display_to = "Mill";
 
-							var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + display_from + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + display_to + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + display_commodity + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
+							var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + display_from + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + display_to + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + obj[datafield]["commodity"] + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
 
 
 							if (approve_district == "yes") {

@@ -5,7 +5,7 @@ require('Header.php');
 
 function getYearMonth(){
 	global $con;
-	$query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
+	$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
 	$result = mysqli_query($con,$query);
 	$response = array();
 	while($row = mysqli_fetch_array($result))
@@ -40,7 +40,7 @@ function getYearMonth(){
                 <!-- START BREADCRUMB -->
                 <ul class="breadcrumb">
                     <li><a href="#">Home</a></li>
-                    <li class="active">District Performance PC to Mill</li>
+                    <li class="active">District Performance PC to Warehouse</li>
                 </ul>
                 <!-- END BREADCRUMB -->
 
@@ -54,7 +54,7 @@ function getYearMonth(){
                             <!-- START SIMPLE DATATABLE -->
                             <div class="panel panel-default">
 							<div class="panel-heading">
-                                    <h3 class="panel-title">District Performance PC to Mill</h3>
+                                    <h3 class="panel-title">District Performance PC to Warehouse</h3>
                                 </div>
 								<div class="panel-body">
 								<div class="row">
@@ -102,11 +102,11 @@ function getYearMonth(){
 										<?php
 										$month_year = getYearMonth();
 										list($month, $year) = explode("_", $month_year);
-										$query = "SELECT id FROM optimised_table WHERE month='$month' AND  year='$year'";
+										$query = "SELECT id FROM optimised_table_leg1 WHERE month='$month' AND  year='$year'";
 										$result = mysqli_query($con, $query);
 										if($result!=NULL or $result!=false){
 											$row = mysqli_fetch_assoc($result);
-											$query = "SELECT to_district, SUM(CASE WHEN status = 'implemented' THEN 1 ELSE 0 END) AS implemented_count, SUM(CASE WHEN status = 'implemented' THEN 0 ELSE 1 END) AS notimplemented_count, SUM(CASE WHEN approve_district = 'yes' THEN 1 ELSE 0 END) AS district_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notdistrict_approved_count, SUM(CASE WHEN approve_admin = 'yes' THEN 1 ELSE 0 END) AS admin_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notadmin_approved_count, COUNT(*) AS total_tags FROM optimiseddata_".$row['id']." GROUP BY to_district;";
+											$query = "SELECT to_district, SUM(CASE WHEN status = 'implemented' THEN 1 ELSE 0 END) AS implemented_count, SUM(CASE WHEN status = 'implemented' THEN 0 ELSE 1 END) AS notimplemented_count, SUM(CASE WHEN approve_district = 'yes' THEN 1 ELSE 0 END) AS district_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notdistrict_approved_count, SUM(CASE WHEN approve_admin = 'yes' THEN 1 ELSE 0 END) AS admin_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notadmin_approved_count, COUNT(*) AS total_tags FROM optimiseddata_leg1_".$row['id']." GROUP BY to_district;";
 											$result = mysqli_query($con,$query);
 											if($result!=NULL or $result!=false){
 												$numrows = mysqli_num_rows($result);

@@ -733,7 +733,7 @@ if ($currentTimestamp >= $targetTimestamp) {
 								var district_change_approve = obj[datafield]["district_change_approve"] !== null ? obj[datafield]["district_change_approve"] : "";
 
 
-								var displayCommodity = obj[datafield]["commodity"] || "Wheat";
+								// var displayCommodity = obj[datafield]["commodity"] || "Wheat"; done by mistake - therefore commented out.
 
 								var displayFrom = obj[datafield]["from"];
 								if (displayFrom.toLowerCase() == "depot" || displayFrom.toLowerCase() == "warehouse") displayFrom = "PC";
@@ -744,7 +744,7 @@ if ($currentTimestamp >= $targetTimestamp) {
 								var from_revenue_district = obj[datafield]["from_revenue_district"] || obj[datafield]["From_Revenue_District"] || obj[datafield]["From_revenue_district"] || obj[datafield]["from_Revenue_District"] || "";
 								var to_revenue_district = obj[datafield]["to_revenue_district"] || obj[datafield]["To_Revenue_District"] || obj[datafield]["To_revenue_district"] || obj[datafield]["to_Revenue_District"] || "";
 
-								var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + displayFrom + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + from_revenue_district + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + displayTo + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + to_revenue_district + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + displayCommodity + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
+								var subpart1 = "<tr><td>" + obj[datafield]["scenario"] + "</td><td>" + displayFrom + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["from_id"] + "</td><td>" + obj[datafield]["from_name"] + "</td><td>" + obj[datafield]["from_district"] + "</td><td>" + from_revenue_district + "</td><td>" + obj[datafield]["from_lat"] + "</td><td>" + obj[datafield]["from_long"] + "</td><td>" + displayTo + "</td><td>Uttar Pradesh</td><td>" + obj[datafield]["to_id"] + "</td><td>" + obj[datafield]["to_name"] + "</td><td>" + obj[datafield]["to_district"] + "</td><td>" + to_revenue_district + "</td><td>" + obj[datafield]["to_lat"] + "</td><td>" + obj[datafield]["to_long"] + "</td><td>" + obj[datafield]["commodity"] + "</td><td>" + obj[datafield]["quantity"] + "</td><td>" + obj[datafield]["distance"] + "</td>";
 
 								if (obj[datafield]["new_id"] == null) {
 									obj[datafield]["new_id"] = "";

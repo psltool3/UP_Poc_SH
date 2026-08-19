@@ -76,7 +76,7 @@ if (isset($_GET['format'])) {
 			}
 			$row["from"] = (strtolower($row["from"]) == "depot" || strtolower($row["from"]) == "warehouse") ? "PC" : $row["from"];
 			$row["to"] = (strtolower($row["to"]) == "fps" || strtolower($row["to"]) == "mill") ? "Mill" : $row["to"];
-			$row["commodity"] = "Paddy";
+			// $row["commodity"] = "Paddy";
 			$row["from_state"] = "Uttar Pradesh";
 			$row["to_state"] = "Uttar Pradesh";
 
@@ -140,7 +140,7 @@ if (isset($_GET['format'])) {
 			
 			$row["from"] = (strtolower($row["from"]) == "depot" || strtolower($row["from"]) == "mill") ? "Mill" : $row["from"];
 			$row["to"] = (strtolower($row["to"]) == "fps" || strtolower($row["to"]) == "warehouse" || strtolower($row["to"]) == "depot") ? "Warehouse" : $row["to"];
-			$row["commodity"] = "Rice";
+			// $row["commodity"] = "Rice";
 			$row["from_state"] = "Uttar Pradesh";
 			$row["to_state"] = "Uttar Pradesh";
 			

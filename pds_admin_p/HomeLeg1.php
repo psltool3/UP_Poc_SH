@@ -422,7 +422,7 @@ require('Header.php');
 			<div class="panel panel-default">
 				<div class="panel-heading" style="text-align: center;">
 					<h1 style="font-weight: bold; color: #335566;">Uttar Pradesh PDS Movement Optimisation</h1>
-					<h1 style="font-weight: bold; color: #ff7066;">Kindly Optimised the Leg2-Mill to Warehouse</h1>
+					<h1 style="font-weight: bold; color: #ff7066;">Kindly Optimise the Leg2-Mill to Warehouse</h1>
 
 				</div>
 			</div>
@@ -450,8 +450,8 @@ require('Header.php');
 						<div class="col-md-2"></div>
 						<div class="col-md-9">
 							<div class="input-group" style="width:100%;">
-								<input type="date" class="form-control" id="today_date" name="today_date"
-									style="border-radius:5px;font-weight:bold" value="<?php echo date('Y-m-d'); ?>">
+								<input type="text" class="form-control" id="today_date" name="today_date"
+									style="border-radius:5px;font-weight:bold" value="<?php echo date('Y-m-d'); ?>" readonly>
 							</div>
 							<span class="help-block">Selected Date</span>
 						</div>

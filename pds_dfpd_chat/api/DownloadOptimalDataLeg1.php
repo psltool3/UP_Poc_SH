@@ -25,8 +25,8 @@ if (isset($_GET['format'])) {
 	$district = $_GET['district'];
     
     #$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","new_id_district","reason_district","new_distance_district","approve_district","approve_admin","reason_admin","new_id_admin","new_distance_admin"];
-	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
-	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","status"];
+	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","status"];
+	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","status"];
 
 	$tablename = "optimiseddata_leg1_".$id;
 	$query = "SELECT * FROM ".$tablename." WHERE 1";
@@ -57,6 +57,7 @@ if (isset($_GET['format'])) {
 				$row["from_id"] = $row['new_id_admin'];
 				$row["from_name"] = $row['new_name_admin'];
 				$row["distance"] = $row['new_distance_admin'];
+				$row["from_revenue_district"] = "";
 			}
 			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['approve_admin']=="yes"){
 				$id = $row['new_id_district'];
@@ -72,6 +73,61 @@ if (isset($_GET['format'])) {
 				$row["from_id"] = $row['new_id_district'];
 				$row["from_name"] = $row['new_name_district'];
 				$row["distance"] = $row['new_distance_district'];
+				$row["from_revenue_district"] = "";
+			}
+
+			if (!isset($row['from_revenue_district']) || $row['from_revenue_district'] === null || $row['from_revenue_district'] === '') {
+				$from_rev = '';
+				if (isset($row['From_Revenue_District']) && !empty($row['From_Revenue_District'])) {
+					$from_rev = $row['From_Revenue_District'];
+				} else if (isset($row['from_Revenue_District']) && !empty($row['from_Revenue_District'])) {
+					$from_rev = $row['from_Revenue_District'];
+				}
+				$row['from_revenue_district'] = $from_rev;
+			}
+			if (empty($row['from_revenue_district'])) {
+				$from_id_val = $row['from_id'];
+				$from_type = strtolower($row['from']);
+				if ($from_type == 'pc') {
+					$q1 = "SELECT Agency_Name FROM pc1 WHERE PC_ID='$from_id_val'";
+					$r1 = mysqli_query($con, $q1);
+					if ($r1 && ($row1 = mysqli_fetch_assoc($r1)) && !empty($row1['Agency_Name'])) {
+						$row['from_revenue_district'] = $row1['Agency_Name'];
+					} else {
+						$q1_fallback = "SELECT PC_District FROM pc WHERE PC_ID='$from_id_val'";
+						$r1_fallback = mysqli_query($con, $q1_fallback);
+						if ($r1_fallback && ($row1_fallback = mysqli_fetch_assoc($r1_fallback))) {
+							$row['from_revenue_district'] = $row1_fallback['PC_District'];
+						}
+					}
+				} else if ($from_type == 'warehouse' || $from_type == 'depot') {
+					$q1 = "SELECT agency_name FROM warehouse WHERE id='$from_id_val'";
+					$r1 = mysqli_query($con, $q1);
+					if ($r1 && ($row1 = mysqli_fetch_assoc($r1)) && !empty($row1['agency_name'])) {
+						$row['from_revenue_district'] = $row1['agency_name'];
+					}
+				}
+			}
+
+			if (!isset($row['to_revenue_district']) || $row['to_revenue_district'] === null || $row['to_revenue_district'] === '') {
+				$to_rev = '';
+				if (isset($row['To_Revenue_District']) && !empty($row['To_Revenue_District'])) {
+					$to_rev = $row['To_Revenue_District'];
+				} else if (isset($row['to_Revenue_District']) && !empty($row['to_Revenue_District'])) {
+					$to_rev = $row['to_Revenue_District'];
+				}
+				$row['to_revenue_district'] = $to_rev;
+			}
+			if (empty($row['to_revenue_district'])) {
+				$to_id_val = $row['to_id'];
+				$to_type = strtolower($row['to']);
+				if ($to_type == 'warehouse' || $to_type == 'depot') {
+					$q2 = "SELECT agency_name FROM warehouse WHERE id='$to_id_val'";
+					$r2 = mysqli_query($con, $q2);
+					if ($r2 && ($row2 = mysqli_fetch_assoc($r2)) && !empty($row2['agency_name'])) {
+						$row['to_revenue_district'] = $row2['agency_name'];
+					}
+				}
 			}
 			
             $temp = array();
@@ -151,7 +207,7 @@ if (isset($_GET['format'])) {
 				$i = 0;
 				foreach ($row as $col) {
 					$i = $i + 1;
-					if($i==12){
+					if($i==13){
 						$colWidth = $colWidth*3;
 					}else{
 						$colWidth = $originalColWidth;
