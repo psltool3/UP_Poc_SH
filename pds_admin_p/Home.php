@@ -507,7 +507,7 @@ require('Header.php');
 						&nbsp
 						<div class="row">
 							<div
-								style="font-size: 20px; font-weight: 700; margin-top: 0px; padding: 5px; margin-bottom: 20px;">
+								style="font-size: 20px; font-weight: 700; margin-top: 0px; padding: 5px; margin-bottom: 20px; color:black">
 								<i class="fa fa-info-circle" aria-hidden="true"></i> Pre-Analysis
 							</div>
 						</div>
@@ -738,32 +738,26 @@ require('Header.php');
 	setInterval(checkServerStatus, 10000);
 
 	function formatNumberWithCommas(value) {
-		const formattedNumber = Number(value).toFixed(2);
+		const num = Number(value);
 
-		// Separate the integer and decimal parts
-		const parts = formattedNumber.split('.');
-		let integerPart = parts[0];
-		const decimalPart = parts[1] || '';
+		if (Number.isInteger(num)) {
+			return num.toLocaleString('en-IN');
+		}
 
-		// Add commas every two digits from the right in the integer part
-		integerPart = integerPart.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
-
-		// Combine the integer and decimal parts and return the formatted number
-		return integerPart + '.' + decimalPart;
+		return num.toLocaleString('en-IN', {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2
+		});
 	}
-
+	
 	function formatNumberWithCommasWithoutDecimal(value) {
-		const roundedNumber = Math.round(value);
+		const num = Number(value);
 
-		// Separate the integer and decimal parts
-		const parts = roundedNumber.toString().split('.');
-		let integerPart = parts[0];
+		const roundedNumber = Math.round(num * 100) / 100;
 
-		// Add commas every three digits from the right in the integer part
-		integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-
-		// Return the formatted number
-		return integerPart;
+		return roundedNumber.toLocaleString('en-IN', {
+			maximumFractionDigits: 0
+		});
 	}
 
 
@@ -1320,13 +1314,13 @@ require('Header.php');
 					var today_date = document.getElementById("today_date").value;
 
 					// Format the total demand and total capacity values with commas
-					var formattedTotalDemand = totalDemandPaddy.toLocaleString();
-					var formattedTotalCapacity = totalCapacity.toLocaleString();
-					var formattedTotalDemand1 = totalDemandRice.toLocaleString();
-					var formattedTotalCapacity1 = totalCapacity1.toLocaleString();
-					var formattedTotalDemand2 = totalDemandTotal.toLocaleString();
-					var formattedTotalCapacity2 = totalCapacity2.toLocaleString();
-					var formattedTotalIncoming = totalIncomingPaddy.toLocaleString();
+					var formattedTotalDemand = formatNumberWithCommas(totalDemandPaddy);
+					var formattedTotalCapacity = formatNumberWithCommas(totalCapacity);
+					var formattedTotalDemand1 = formatNumberWithCommas(totalDemandRice);
+					var formattedTotalCapacity1 = formatNumberWithCommas(totalCapacity1);
+					var formattedTotalDemand2 = formatNumberWithCommas(totalDemandTotal);
+					var formattedTotalCapacity2 = formatNumberWithCommas(totalCapacity2);
+					var formattedTotalIncoming = formatNumberWithCommas(totalIncomingPaddy);
 
 					document.getElementById("totalFciSupply").innerHTML = "<span style='color: white; font-size: 14px;'>" + "Total PC Paddy: " + formattedTotalCapacity + " (Qtl)</span>";
 					document.getElementById("totalFciDemand").innerHTML = "<span style='color: white; font-size: 14px;'>" + "Milling Capacity: " + formattedTotalDemand + " (Qtl)</span>";

@@ -57,6 +57,37 @@ require('Header.php');
                                         </thead>
                                         <tbody>
 										<?php
+										if (!function_exists('formatIndianNumber')) {
+											function formatIndianNumber($value, $decimals = null) {
+												if ($value === null || $value === '' || !is_numeric($value)) {
+													return $value;
+												}
+												$num = (float)$value;
+												$isNegative = $num < 0;
+												$num = abs($num);
+												
+												if ($decimals !== null) {
+													$formatted = number_format($num, $decimals, '.', '');
+												} else {
+													if (floor($num) == $num) {
+														$formatted = number_format($num, 0, '.', '');
+													} else {
+														$formatted = number_format($num, 2, '.', '');
+													}
+												}
+												$parts = explode('.', $formatted);
+												$int = $parts[0];
+												$dec = isset($parts[1]) && $parts[1] !== '' ? '.' . $parts[1] : '';
+												if (strlen($int) > 3) {
+													$last3 = substr($int, -3);
+													$rest = substr($int, 0, -3);
+													$rest = preg_replace('/(?<=\d)(?=(\d{2})+$)/', ',', $rest);
+													$int = $rest . ',' . $last3;
+												}
+												return ($isNegative ? '-' : '') . $int . $dec;
+											}
+										}
+
 										$query_table = "SELECT * FROM optimised_table_leg1 WHERE 1";
 										$result_table = mysqli_query($con, $query_table);
 										while($row_table = mysqli_fetch_assoc($result_table)){
@@ -96,18 +127,21 @@ require('Header.php');
 												$allocation = $allocation + (float)$row["quantity"];
 												$qkm = $qkm + (float)$row["quantity"] * (float)$row["distance"];
 											}
-											$averagedistanceoptimised = round($qkm_optimised/$allocation,2);
+											$averagedistanceoptimised = ($allocation > 0) ? round($qkm_optimised/$allocation,2) : 0;
 											$qkm = round($qkm,2);
 
 											$reset = "<input class='btn btn-info btn-block' style='width:50%' onclick='resetFunction(\"".$id."\")' value='Reset'></input>";
 											
+											$cost_display = $cost;
 											if($cost==null or $cost==""){
 												$temp = "cost_".$id;
-												$cost = "<input type='number' step='any' min='0' id='".$temp."' name='".$temp."' />";
+												$cost_display = "<input type='number' step='any' min='0' id='".$temp."' name='".$temp."' />";
 												$reset = "";
-											}											
+											} else {
+												$cost_display = formatIndianNumber($cost);
+											}
 											
-											echo "<tr><td>".$year."</td><td>".$month."</td><td>".$day."</td><td>".$allocation."</td><td>".$qkm."</td><td>".$averagedistanceoptimised."</td><td>".$cost."</td><td>".$reset."</td></tr>";
+											echo "<tr><td>".$year."</td><td>".$month."</td><td>".$day."</td><td>".formatIndianNumber($allocation)."</td><td>".formatIndianNumber($qkm)."</td><td>".formatIndianNumber($averagedistanceoptimised)."</td><td>".$cost_display."</td><td>".$reset."</td></tr>";
 									
 											}
 										?>

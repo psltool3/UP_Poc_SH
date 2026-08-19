@@ -97,7 +97,7 @@ require('Header.php');
 												$temp = "cost_".$id;
 												$cost = "<input type='text' id='".$temp."' name='".$temp."' />";
 												$reset = "";
-											}											
+											}
 											
 											echo "<tr><td>".$year."</td><td>".$month."</td><td>".$day."</td><td>".$allocation."</td><td>".$qkm."</td><td>".$averagedistanceoptimised."</td><td>".$cost."</td><td>".$reset."</td></tr>";
 									
