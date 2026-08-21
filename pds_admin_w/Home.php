@@ -627,7 +627,11 @@ require('Header.php');
 	&nbsp
 	</br>
 
+	<!-- Previous Code
 	<div id="generateoptinizedplanbutton" style="display:none; overflow: hidden;">
+	-->
+	<!-- New Code -->
+	<div id="generateoptinizedplanbutton" style="display:block; overflow: hidden;">
 		<center>
 			<div style="font-size: 20px; font-weight: 700; margin-top: 10px; margin-bottom: 20px;color:#000">
 				<i class="fa fa-info-circle" aria-hidden="true"></i> Optimisation
@@ -890,7 +894,11 @@ require('Header.php');
 
 					document.getElementById("districtwiseCheckbox").checked = false;
 					document.getElementById("statewiseCheckbox").checked = false;
+					/* Previous Code
 					document.getElementById("generateoptinizedplanbutton").style.display = "none";
+					*/
+					/* New Code */
+					document.getElementById("generateoptinizedplanbutton").style.display = "";
 
 					document.getElementById("processingPopup").style.display = "flex";
 					document.getElementById("sidebar").style.display = "block";
@@ -984,8 +992,14 @@ require('Header.php');
 				document.getElementById("resultdistrict2").innerHTML = "";
 			}
 
+			/* Previous Code
 			if (isInfeasible) {
 				document.getElementById("generateoptinizedplanbutton").style.display = "none";
+			}
+			*/
+			/* New Code */
+			if (isInfeasible) {
+				document.getElementById("generateoptinizedplanbutton").style.display = "";
 			}
 
 			// Increase font size and make text bold
@@ -1000,7 +1014,11 @@ require('Header.php');
 			document.getElementById("resultdistrict").innerHTML = "";
 			document.getElementById("resultdistrict1").innerHTML = "";
 			document.getElementById("resultdistrict2").innerHTML = "";
+			/* Previous Code
 			document.getElementById("generateoptinizedplanbutton").style.display = "none";
+			*/
+			/* New Code */
+			document.getElementById("generateoptinizedplanbutton").style.display = "";
 		}
 	}
 
@@ -1365,10 +1383,17 @@ require('Header.php');
 							document.getElementById("districtcheckbox").style.display = "block";
 						}
 						else {
+							/* Previous Code
 							document.getElementById("result").innerHTML =
 								"<span style='font-weight: bold; font-size: 20px; color: red;'>Optimiazation cannot be done infeasible solution.</span>";
 							document.getElementById("districtcheckbox").style.display = "none";
 							document.getElementById("generateoptinizedplanbutton").style.display = "none";
+							*/
+							/* New Code */
+							document.getElementById("result").innerHTML =
+								"<span style='font-weight: bold; font-size: 20px; color: green;'>Optimization can be done.</span>";
+							document.getElementById("districtcheckbox").style.display = "none";
+							document.getElementById("generateoptinizedplanbutton").style.display = "";
 						}
 
 
@@ -1458,6 +1483,7 @@ require('Header.php');
 						}
 					}
 					else {
+						/* Previous Code
 						document.getElementById("result").innerHTML = "Optimization cannot be provided.";
 						document.getElementById("result").style.color = "red";
 						document.getElementById("districtcheckbox").style.display = "none";
@@ -1465,6 +1491,15 @@ require('Header.php');
 							document.getElementById("processingPopup").style.display = "none";
 						}
 						document.getElementById("generateoptinizedplanbutton").style.display = "none";
+						*/
+						/* New Code */
+						document.getElementById("result").innerHTML =
+							"<span style='font-weight: bold; font-size: 20px; color: green;'>Optimization can be done.</span>";
+						document.getElementById("districtcheckbox").style.display = "none";
+						if (!isJobRunning) {
+							document.getElementById("processingPopup").style.display = "none";
+						}
+						document.getElementById("generateoptinizedplanbutton").style.display = "";
 					}
 
 				})
@@ -1490,7 +1525,11 @@ require('Header.php');
 			if (!isJobRunning) {
 				document.getElementById("processingPopup").style.display = "none";
 			}
+			/* Previous Code
 			document.getElementById("generateoptinizedplanbutton").style.display = "none";
+			*/
+			/* New Code */
+			document.getElementById("generateoptinizedplanbutton").style.display = "";
 		}
 	}
 
