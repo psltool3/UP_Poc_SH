@@ -299,6 +299,10 @@ else{
                 alert('Please enter all fields');
                 return false;
             }
+            if (parseFloat(revenue_district) > parseFloat(milling_capacity)) {
+                alert('Minimum Milling Capacity must be less than or equal to Milling Process');
+                return false;
+            }
 			
             document.getElementById('popup').style.display = 'block';
         }

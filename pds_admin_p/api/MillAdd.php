@@ -1,3 +1,4 @@
+
 <?php
 
 require('../util/Connection.php');
@@ -86,8 +87,8 @@ if (!is_numeric($_POST["milling_capacity"])) {
     $errors[] = "Error : Milling Process must be numeric";
 }
 
-if (!is_numeric($_POST["revenue_district"])) {
-    $errors[] = "Error : Minimum Milling Capacity must be numeric";
+if ((float)$_POST["revenue_district"] > (float)$_POST["milling_capacity"]) {
+    $errors[] = "Error : Minimum Milling Capacity must be less than or equal to Milling Process";
 }
 
 

@@ -22,7 +22,7 @@ $mapData = [
 
 	"Milling Process" => "milling_capacity",
 	"Active/Not-Active" => "active",
-	"Mimimum_Milling" => "revenue_district"
+	"Minimum Milling Capacity" => "revenue_district"
 ];
 
 // Reverse mapping
@@ -154,7 +154,13 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
 
 
 					if (!is_numeric($column[$milling_capacity])) {
-						echo "Error : Milling Capacity must be numeric. Given: " . $column[$milling_capacity];
+						echo "Error : Milling Process must be numeric. Given: " . $column[$milling_capacity];
+						echo "</br>";
+						$redirect = 0;
+					}
+
+					if ((float)$column[$revenue_district] > (float)$column[$milling_capacity]) {
+						echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process. Given Minimum Milling Capacity: " . $column[$revenue_district] . ", Milling Process: " . $column[$milling_capacity];
 						echo "</br>";
 						$redirect = 0;
 					}

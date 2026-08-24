@@ -114,19 +114,15 @@ require('Header.php');
                                                 </div>
                                             </div>
                                             <div class="form-group">
-                                                <label class="col-md-3 control-label">Revenue District*</label>
+                                                <label class="col-md-3 control-label">Minimum Milling Capacity*</label>
                                                 <div class="col-md-9">
                                                     <div class="input-group">
                                                         <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                                         <input type="text" class="form-control" id="revenue_district" name="revenue_district" required />
                                                     </div>
-                                                    <span class="help-block">Revenue District</span>
+                                                    <span class="help-block">Minimum Milling Capacity</span>
                                                 </div>
                                             </div>
-                                                     </div>
-                                                     <span class="help-block">Longitude</span>
-                                                 </div>
-                                             </div>
 
                                          </div>
 
@@ -229,6 +225,10 @@ require('Header.php');
             var revenue_district = document.getElementById('revenue_district').value;
             if (name === '' || latitude === '' || longitude === '' || id === '' || district === '' || milling_capacity === '' || revenue_district === '') {
                 alert('Please enter all fields');
+                return false;
+            }
+            if (parseFloat(revenue_district) > parseFloat(milling_capacity)) {
+                alert('Minimum Milling Capacity must be less than or equal to Milling Process');
                 return false;
             }
 			

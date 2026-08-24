@@ -20,7 +20,7 @@ $mapData = [
     "Longitude" => "longitude",
     "Milling Process" => "milling_capacity",
 	"Active/Not-Active" => "active",
-	"Mimimum_Milling" => "Revenue_District"
+	"Minimum Milling Capacity" => "Revenue_District"
 ];
 
 // Reverse mapping

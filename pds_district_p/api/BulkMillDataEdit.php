@@ -98,6 +98,7 @@ try{
 		$longitude = -1;
         $milling_capacity = -1;
 		$active = -1;
+		$revenue_district = -1;
 		while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
 			if($i>0){
 				if($district<0 or $name<0 or $id<0 or $latitude<0 or $longitude<0 or $milling_capacity<0 or $active<0){
@@ -144,6 +145,13 @@ try{
 					echo "<br>";
 					$redirect = 0;
 				}
+
+				if ($revenue_district >= 0 && isset($column[$revenue_district]) && (float)$column[$revenue_district] > (float)$column[$milling_capacity]) {
+					echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process. Given Minimum Milling Capacity: " . $column[$revenue_district] . ", Milling Process: " . $column[$milling_capacity];
+					echo "</br>";
+					$redirect = 0;
+				}
+
 				if(!($column[$active]==0 || $column[$active]==1)){
 					echo "Error : Check value of active/inactive column: ".$column[$active];
 					echo "</br>";
@@ -173,6 +181,9 @@ try{
                             break;
 						case "Active/Not-Active":
 							$active = $j;
+							break;
+						case "Minimum Milling Capacity":
+							$revenue_district = $j;
 							break;
 					}
 				}
