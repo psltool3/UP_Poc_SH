@@ -63,8 +63,8 @@ function isValidCoordinate($value, $type) {
     if (!is_numeric($value)) return false;
     $value = floatval($value);
     return $type === 'latitude'
-        ? ($value >= -90 && $value <= 90)
-        : ($value >= -180 && $value <= 180);
+        ? ($value > 0 && $value < 45)
+        : ($value > 65);
 }
 
 function isNumber($value) {
@@ -123,14 +123,18 @@ try {
         }
         /* DATA ROW */
         else {
-            if (!isValidCoordinate($column[$latitude], 'latitude') ||
-                !isValidCoordinate($column[$longitude], 'longitude')) {
-                echo "Error : Invalid Latitude/Longitude<br>";
+            if (!is_numeric($column[$latitude]) || $column[$latitude] <= 0 || $column[$latitude] >= 45) {
+                echo "Error : Latitude must be greater than 0 and less than 45<br>";
                 $redirect = 0;
             }
 
-            if (!isNumber($column[$paddy])) {
-                echo "Error : Paddy must be numeric<br>";
+            if (!is_numeric($column[$longitude]) || $column[$longitude] <= 65) {
+                echo "Error : Longitude must be more than 65<br>";
+                $redirect = 0;
+            }
+
+            if (!isNumber($column[$paddy]) || floatval($column[$paddy]) < 0) {
+                echo "Error : Check Paddy Value (Paddy procurement must not be negative)<br>";
                 $redirect = 0;
             }
 
@@ -138,35 +142,14 @@ try {
                 echo "Error : Invalid District - ".$column[$district]."<br>";
                 $redirect = 0;
             }
-			if (!is_numeric($column[$latitude]) || $column[$latitude] >= 40) {
-				echo "Error : Latitude must be less than 40. Given: " . $column[$latitude];
-				echo "</br>";
-				$redirect = 0;
-			}
 
-			// Longitude check (must be more than 65)
-			if (!is_numeric($column[$longitude]) || $column[$longitude] <= 65) {
-				echo "Error : Longitude must be more than 65. Given: " . $column[$longitude];
-				echo "</br>";
-				$redirect = 0;
-			}
-			if (
-				!isset($column[$id]) ||
-				!preg_match('/^[A-Za-z0-9]+$/', $column[$id])
-			) {
-				echo "Error: PC ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing');
-				echo "<br>";
-				$redirect = 0;
-			}	
-
-			if (
-				!isset($column[$name]) ||
-				!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $column[$name])
-			) {
-				echo "Error : PC Name should only contain letters, numbers, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets. Given: " . ($column[$name] ?? 'Missing');
-				echo "<br>";
-				$redirect = 0;
-			}
+            if (
+                !isset($column[$id]) ||
+                !preg_match('/^[A-Za-z0-9]+$/', $column[$id])
+            ) {
+                echo "Error: PC ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing') . "<br>";
+                $redirect = 0;
+            }
 
 			if (
 				!isset($column[$agency_name]) ||

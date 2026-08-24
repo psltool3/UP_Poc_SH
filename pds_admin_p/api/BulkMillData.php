@@ -56,27 +56,20 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
 
 	function formatName($name)
 	{
-		$name = preg_replace('/[^a-zA-Z0-9_ ]/', '', $name);
-		$name = ucwords(strtolower($name));
 		return trim($name);
 	}
 
 	function isValidCoordinate($value, $coordinateType)
 	{
-		// Check if the value is a number and not a string
 		if (!is_numeric($value)) {
 			return false;
 		}
-
-		// Convert the value to a float
 		$coordinate = floatval($value);
-
-		// Check if it's latitude or longitude and validate within the range
 		switch ($coordinateType) {
 			case 'latitude':
-				return ($coordinate >= -90 && $coordinate <= 90);
+				return ($coordinate > 0 && $coordinate < 45);
 			case 'longitude':
-				return ($coordinate >= -180 && $coordinate <= 180);
+				return ($coordinate > 65);
 			default:
 				return false;
 		}
@@ -84,8 +77,7 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
 
 	function isStringNumber($stringValue)
 	{
-		//return is_numeric($stringValue);
-		return true; // Relaxed validation as these might not be purely numeric or need strict number check for now
+		return is_numeric($stringValue);
 	}
 
 	$redirect = 1;
@@ -110,58 +102,36 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
 						echo "Error : You have modified Template Header, please check";
 						exit();
 					}
-					if (!isValidCoordinate($column[$latitude], 'latitude') or !isValidCoordinate($column[$longitude], 'longitude')) {
-						echo "Error : Check Latitude and Longitude Value Latitude: " . $column[$latitude] . " Longitude: " . $column[$longitude];
-						echo "</br>";
+					if (!is_numeric($column[$latitude]) || $column[$latitude] <= 0 || $column[$latitude] >= 45) {
+						echo "Error : Latitude must be greater than 0 and less than 45<br>";
+						$redirect = 0;
+					}
+
+					if (!is_numeric($column[$longitude]) || $column[$longitude] <= 65) {
+						echo "Error : Longitude must be more than 65<br>";
 						$redirect = 0;
 					}
 
 					if (!in_array($column[$district], $districts)) {
-						echo "Error : Check District Name: " . $column[$district];
-						echo "</br>";
-						$redirect = 0;
-					}
-					if (!is_numeric($column[$latitude]) || $column[$latitude] >= 40) {
-						echo "Error : Latitude must be less than 40. Given: " . $column[$latitude];
-						echo "</br>";
+						echo "Error : Check District Name: " . $column[$district] . "<br>";
 						$redirect = 0;
 					}
 
-					// Longitude check (must be more than 65)
-					if (!is_numeric($column[$longitude]) || $column[$longitude] <= 65) {
-						echo "Error : Longitude must be more than 65. Given: " . $column[$longitude];
-						echo "</br>";
-						$redirect = 0;
-					}
 					if (
 						!isset($column[$id]) ||
 						!preg_match('/^[A-Za-z0-9]+$/', $column[$id])
 					) {
-						echo "Error: Mill ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing');
-						echo "<br>";
+						echo "Error: Mill ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing') . "<br>";
 						$redirect = 0;
 					}
 
-					if (
-						!isset($column[$name]) ||
-						!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $column[$name])
-					) {
-						echo "Error : Mill Name should only contain letters, numbers, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets. Given: " . ($column[$name] ?? 'Missing');
-						echo "<br>";
-						$redirect = 0;
-					}
-
-
-
-					if (!is_numeric($column[$milling_capacity])) {
-						echo "Error : Milling Process must be numeric. Given: " . $column[$milling_capacity];
-						echo "</br>";
+					if (!is_numeric($column[$milling_capacity]) || (float)$column[$milling_capacity] < 0) {
+						echo "Error : Milling Process must be numeric and non-negative<br>";
 						$redirect = 0;
 					}
 
 					if ((float)$column[$revenue_district] > (float)$column[$milling_capacity]) {
-						echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process. Given Minimum Milling Capacity: " . $column[$revenue_district] . ", Milling Process: " . $column[$milling_capacity];
-						echo "</br>";
+						echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process<br>";
 						$redirect = 0;
 					}
 

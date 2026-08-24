@@ -56,26 +56,19 @@ if($numrows>0){
 }
 
 function formatName($name) {
-	$name = preg_replace('/[^a-zA-Z0-9_ ]/', '', $name);
-    $name = ucwords(strtolower($name));
     return trim($name);
 }
 
 function isValidCoordinate($value, $coordinateType) {
-    // Check if the value is a number and not a string
     if (!is_numeric($value)) {
         return false;
     }
-	
-    // Convert the value to a float
     $coordinate = floatval($value);
-
-    // Check if it's latitude or longitude and validate within the range
     switch ($coordinateType) {
         case 'latitude':
-            return ($coordinate >= -90 && $coordinate <= 90);
+            return ($coordinate > 0 && $coordinate < 45);
         case 'longitude':
-            return ($coordinate >= -180 && $coordinate <= 180);
+            return ($coordinate > 65);
         default:
             return false;
     }
@@ -114,27 +107,28 @@ try{
 						echo "Error : You have modified Template Header, please check";
 						exit();
 					}
-					if(!isValidCoordinate($column[$latitude],'latitude') or !isValidCoordinate($column[$longitude],'longitude')){
-						echo "Error : Check Latitude and Longitude Value Latitude: ".$column[$latitude]." Longitude: ".$column[$longitude];
-						echo "</br>";
+					if (!is_numeric($column[$latitude]) || $column[$latitude] <= 0 || $column[$latitude] >= 45) {
+						echo "Error : Latitude must be greater than 0 and less than 45<br>";
+						$redirect = 0;
+					}
+
+					if (!is_numeric($column[$longitude]) || $column[$longitude] <= 65) {
+						echo "Error : Longitude must be more than 65<br>";
 						$redirect = 0;
 					}
                     
-                    if(!isStringNumber($column[$Warehouse_Capacity_Available])){
-						echo "Error : Check Warehouse Capacity Value: ".$column[$Warehouse_Capacity_Available];
-						echo "</br>";
+                    if(!isStringNumber($column[$Warehouse_Capacity_Available]) || floatval($column[$Warehouse_Capacity_Available]) < 0){
+						echo "Error : Warehouse Capacity must be numeric and non-negative<br>";
 						$redirect = 0;
 					}
- 
+
 					if(!in_array($column[$district], $districts)){
-						echo "Error : Check District Name: ".$column[$district];
-						echo "</br>";
+						echo "Error : Check District Name: ".$column[$district]."<br>";
 						$redirect = 0;
 					}
 					
 					if(!($column[$active]==0 || $column[$active]==1)){
-						echo "Error : Check value of active/inactive column: ".$column[$active];
-						echo "</br>";
+						echo "Error : Check value of active/inactive column: ".$column[$active]."<br>";
 						$redirect = 0;
 					}
 
@@ -142,26 +136,7 @@ try{
 						!isset($column[$id]) ||
 						!preg_match('/^[A-Za-z0-9]+$/', $column[$id])
 					) {
-						echo "Error: Warehouse ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing');
-						echo "<br>";
-						$redirect = 0;
-					}
-
-					if (
-						!isset($column[$name]) ||
-						!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $column[$name])
-					) {
-						echo "Error : Warehouse Name should only contain letters, numbers, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets. Given: " . ($column[$name] ?? 'Missing');
-						echo "<br>";
-						$redirect = 0;
-					}
-
-					if (
-						!isset($column[$agency_name]) ||
-						!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $column[$agency_name])
-					) {
-						echo "Error : Agency Name should only contain letters, numbers, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets. Given: " . ($column[$agency_name] ?? 'Missing');
-						echo "<br>";
+						echo "Error: Warehouse ID should not contain spaces or any special characters: " . ($column[$id] ?? 'Missing') . "<br>";
 						$redirect = 0;
 					}
 					$Warehouse = new Warehouse;

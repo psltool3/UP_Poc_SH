@@ -254,6 +254,24 @@ require('Header.php');
             return false;
         }
 
+        var latVal = parseFloat(latitude);
+        if (isNaN(latVal) || latVal <= 0 || latVal >= 45) {
+            alert('Latitude must be greater than 0 and less than 45');
+            return false;
+        }
+
+        var longVal = parseFloat(longitude);
+        if (isNaN(longVal) || longVal <= 65) {
+            alert('Longitude must be greater than 65');
+            return false;
+        }
+
+        var capVal = parseFloat(Warehouse_Capacity_Available);
+        if (isNaN(capVal) || capVal < 0) {
+            alert('Warehouse Capacity must not be negative');
+            return false;
+        }
+
         document.getElementById('popup').style.display = 'block';
     }
 

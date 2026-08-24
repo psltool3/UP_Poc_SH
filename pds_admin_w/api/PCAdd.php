@@ -19,26 +19,19 @@ require('Header.php');
 
 
 function formatName($name) {
-	$name = preg_replace('/[^a-zA-Z0-9_ ]/', '', $name);
-    $name = ucwords(strtolower($name));
     return trim($name);
 }
 
 function isValidCoordinate($value, $coordinateType) {
-    // Check if the value is a number and not a string
     if (!is_numeric($value)) {
         return false;
     }
-	
-    // Convert the value to a float
     $coordinate = floatval($value);
-
-    // Check if it's latitude or longitude and validate within the range
     switch ($coordinateType) {
         case 'latitude':
-            return ($coordinate >= -90 && $coordinate <= 90);
+            return ($coordinate > 0 && $coordinate < 45);
         case 'longitude':
-            return ($coordinate >= -180 && $coordinate <= 180);
+            return ($coordinate > 65);
         default:
             return false;
     }
@@ -62,25 +55,18 @@ $query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
 $result = mysqli_query($con,$query);
 $row = mysqli_fetch_assoc($result);
 
-if(!isValidCoordinate($_POST["latitude"],'latitude') or !isValidCoordinate($_POST["longitude"],'longitude')){
-	echo "Error : Check Latitude and Longitude Value";
+if (!is_numeric($_POST["latitude"]) || $_POST["latitude"] <= 0 || $_POST["latitude"] >= 45) {
+	echo "Error : Latitude must be greater than 0 and less than 45";
 	exit();
 }
 
-if (
-    !isValidCoordinate($_POST["latitude"], 'latitude') ||
-    !isValidCoordinate($_POST["longitude"], 'longitude') ||
-    $_POST["latitude"] >= 40 ||
-    $_POST["longitude"] <= 65
-) {
-    echo "Error : Latitude must be less than 40 and Longitude must be greater than 65";
-    exit();
+if (!is_numeric($_POST["longitude"]) || $_POST["longitude"] <= 65) {
+	echo "Error : Longitude must be more than 65";
+	exit();
 }
 
-$errors = [];
-
-if(!isStringNumber($_POST["paddy"])){
-	echo "Error : Check Paddy Value";
+if (!isStringNumber($_POST["paddy"]) || $_POST["paddy"] < 0) {
+	echo "Error : Check Paddy Value (Paddy procurement must not be negative)";
 	exit();
 }
 
@@ -88,11 +74,6 @@ $dbHashedPassword = $row['password'];
 if(password_verify($person->getPassword(), $dbHashedPassword)){
 
     $name = trim($_POST["name"]);
-    if (!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $name)) {
-        echo "Error : Name should only contain characters a-z, A-Z, 0-9, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets";
-        exit();
-    }
-    $name = ucwords(strtolower($name));
 
     $id = trim($_POST["id"]);
     if (!preg_match('/^[a-zA-Z0-9]+$/', $id)) {

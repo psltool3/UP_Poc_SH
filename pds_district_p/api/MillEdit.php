@@ -16,26 +16,19 @@ if(!SessionCheck()){
 require('Header.php');
 
 function formatName($name) {
-	$name = preg_replace('/[^a-zA-Z0-9_ ]/', '', $name);
-    $name = ucwords(strtolower($name));
     return trim($name);
 }
 
 function isValidCoordinate($value, $coordinateType) {
-    // Check if the value is a number and not a string
     if (!is_numeric($value)) {
         return false;
     }
-	
-    // Convert the value to a float
     $coordinate = floatval($value);
-
-    // Check if it's latitude or longitude and validate within the range
     switch ($coordinateType) {
         case 'latitude':
-            return ($coordinate >= -90 && $coordinate <= 90);
+            return ($coordinate > 0 && $coordinate < 45);
         case 'longitude':
-            return ($coordinate >= -180 && $coordinate <= 180);
+            return ($coordinate > 65);
         default:
             return false;
     }
@@ -60,32 +53,25 @@ $result = mysqli_query($con,$query);
 $row = mysqli_fetch_assoc($result);
 $numrows = mysqli_num_rows($result);
 
-
-if(!isValidCoordinate($_POST["latitude"],'latitude') or !isValidCoordinate($_POST["longitude"],'longitude')){
-	echo "Error : Check Latitude and Longitude Value";
+if (!is_numeric($_POST["latitude"]) || $_POST["latitude"] <= 0 || $_POST["latitude"] >= 45) {
+	echo "Error : Latitude must be greater than 0 and less than 45";
 	exit();
 }
 
-if (
-    !isValidCoordinate($_POST["latitude"], 'latitude') ||
-    !isValidCoordinate($_POST["longitude"], 'longitude') ||
-    $_POST["latitude"] >= 40 ||
-    $_POST["longitude"] <= 65
-) {
-    echo "Error : Latitude must be less than 40 and Longitude must be greater than 65";
-    exit();
+if (!is_numeric($_POST["longitude"]) || $_POST["longitude"] <= 65) {
+	echo "Error : Longitude must be more than 65";
+	exit();
 }
 
 $errors = [];
 
-if (!is_numeric($_POST["milling_capacity"])) {
-    $errors[] = "Error : Milling Process must be numeric";
+if (!is_numeric($_POST["milling_capacity"]) || (float)$_POST["milling_capacity"] < 0) {
+    $errors[] = "Error : Milling Process must be numeric and non-negative";
 }
 
 if ((float)$_POST["revenue_district"] > (float)$_POST["milling_capacity"]) {
     $errors[] = "Error : Minimum Milling Capacity must be less than or equal to Milling Process";
 }
-
 
 // If any error exists, print all and stop
 if (!empty($errors)) {
@@ -95,20 +81,10 @@ if (!empty($errors)) {
     exit();
 }
 
-
-
-
-
-
 $dbHashedPassword = $row['password'];
 if(password_verify($person->getPassword(), $dbHashedPassword)){
     
     $name = trim($_POST["name"]);
-    if (!preg_match('/^[a-zA-Z0-9_\-\s\/,\.\\&\(\)]+$/', $name)) {
-        echo "Error : Name should only contain characters a-z, A-Z, 0-9, underscores, hyphens, spaces, forward slashes, commas, periods, backslashes, ampersands, and brackets";
-        exit();
-    }
-    $name = ucwords(strtolower($name));
 
     $id = trim($_POST["id"]);
     if (!preg_match('/^[a-zA-Z0-9]+$/', $id)) {

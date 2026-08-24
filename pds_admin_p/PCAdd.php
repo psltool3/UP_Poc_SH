@@ -241,7 +241,25 @@ require('Header.php');
                 alert('Please enter all fields');
                 return false;
             }
-			
+
+            var latVal = parseFloat(latitude);
+            if (isNaN(latVal) || latVal <= 0 || latVal >= 45) {
+                alert('Latitude must be greater than 0 and less than 45');
+                return false;
+            }
+
+            var longVal = parseFloat(longitude);
+            if (isNaN(longVal) || longVal <= 65) {
+                alert('Longitude must be greater than 65');
+                return false;
+            }
+
+            var paddyVal = parseFloat(paddy);
+            if (isNaN(paddyVal) || paddyVal < 0) {
+                alert('Paddy procurement must not be negative');
+                return false;
+            }
+
             document.getElementById('popup').style.display = 'block';
         }
 		
