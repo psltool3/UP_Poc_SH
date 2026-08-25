@@ -7,7 +7,15 @@ require('../util/SessionFunction.php');
 require('../structures/Login.php');
 require('../util/Logger.php');
 
+$milling_capacity_is_zero = (isset($_POST['milling_capacity']) && (trim((string)$_POST['milling_capacity']) === '0' || $_POST['milling_capacity'] === 0));
+$revenue_district_is_zero = (isset($_POST['revenue_district']) && (trim((string)$_POST['revenue_district']) === '0' || $_POST['revenue_district'] === 0));
 require('../util/Security.php');
+if ($milling_capacity_is_zero) {
+    $_POST['milling_capacity'] = '0';
+}
+if ($revenue_district_is_zero) {
+    $_POST['revenue_district'] = '0';
+}
 require ('../util/Encryption.php');
 $nonceValue = 'nonce_value';
 

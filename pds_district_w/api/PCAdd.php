@@ -6,7 +6,11 @@ require('../util/SessionFunction.php');
 require('../structures/Login.php');
 require('../util/Logger.php');
 
+$paddy_is_zero = (isset($_POST['paddy']) && (trim((string)$_POST['paddy']) === '0' || $_POST['paddy'] === 0));
 require('../util/Security.php');
+if ($paddy_is_zero) {
+    $_POST['paddy'] = '0';
+}
 require ('../util/Encryption.php');
 $nonceValue = 'nonce_value';
 
