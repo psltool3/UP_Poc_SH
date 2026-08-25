@@ -125,6 +125,11 @@ try{
 					$redirect = 0;
 				}
 
+				if ($revenue_district >= 0 && isset($column[$revenue_district]) && (!is_numeric($column[$revenue_district]) || (float)$column[$revenue_district] < 0)) {
+					echo "Error : Minimum Milling Capacity must be numeric and non-negative<br>";
+					$redirect = 0;
+				}
+
 				if ($revenue_district >= 0 && isset($column[$revenue_district]) && (float)$column[$revenue_district] > (float)$column[$milling_capacity]) {
 					echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process<br>";
 					$redirect = 0;

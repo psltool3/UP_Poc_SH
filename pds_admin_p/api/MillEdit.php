@@ -69,6 +69,10 @@ if (!is_numeric($_POST["milling_capacity"]) || (float)$_POST["milling_capacity"]
     $errors[] = "Error : Milling Process must be numeric and non-negative";
 }
 
+if (!is_numeric($_POST["revenue_district"]) || (float)$_POST["revenue_district"] < 0) {
+    $errors[] = "Error : Minimum Milling Capacity must be numeric and non-negative";
+}
+
 if ((float)$_POST["revenue_district"] > (float)$_POST["milling_capacity"]) {
     $errors[] = "Error : Minimum Milling Capacity must be less than or equal to Milling Process";
 }

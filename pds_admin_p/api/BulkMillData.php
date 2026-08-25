@@ -130,6 +130,11 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
 						$redirect = 0;
 					}
 
+					if (!is_numeric($column[$revenue_district]) || (float)$column[$revenue_district] < 0) {
+						echo "Error : Minimum Milling Capacity must be numeric and non-negative<br>";
+						$redirect = 0;
+					}
+
 					if ((float)$column[$revenue_district] > (float)$column[$milling_capacity]) {
 						echo "Error : Minimum Milling Capacity must be less than or equal to Milling Process<br>";
 						$redirect = 0;

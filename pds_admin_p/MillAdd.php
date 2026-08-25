@@ -252,6 +252,12 @@ require('Header.php');
                 return false;
             }
 
+            var revDistCap = parseFloat(revenue_district);
+            if (isNaN(revDistCap) || revDistCap < 0) {
+                alert('Minimum Milling Capacity must not be negative');
+                return false;
+            }
+
             if (parseFloat(revenue_district) > parseFloat(milling_capacity)) {
                 alert('Minimum Milling Capacity must be less than or equal to Milling Process');
                 return false;
