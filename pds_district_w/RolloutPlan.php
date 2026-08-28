@@ -343,7 +343,12 @@ if ($rolled_out == '1' && !empty($id)) {
 
 	function acceptAll() {
 		for (let i = 0; i < uniqueid_bool_array.length; i++) {
-			markReview(uniqueid_bool_array[i]);
+			var selectedId = uniqueid_bool_array[i];
+			modifiedIdData[selectedId] = "yes";
+			var elem = document.getElementById(selectedId);
+			if (elem) {
+				elem.className = "btn btn-danger";
+			}
 		}
 	}
 
@@ -369,6 +374,7 @@ if ($rolled_out == '1' && !empty($id)) {
 				timeout: 59000,
 				success: function (result) {
 					$('#table_body').empty();
+					uniqueid_bool_array = [];
 					console.log(result);
 					try {
 						var resultarray = JSON.parse(result);

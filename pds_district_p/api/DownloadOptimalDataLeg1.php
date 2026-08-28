@@ -22,13 +22,25 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 // Check if format is specified in GET request
 if (isset($_GET['format'])) {
     $format = $_GET['format'];
-    $district = $_SESSION['district_district'];
-    #$columns = ["from_district","from_id","from_name","to_district","to_id","to_name"];
+    $district = isset($_GET['district']) && $_GET['district'] != '' ? $_GET['district'] : (isset($_SESSION['district_district']) ? $_SESSION['district_district'] : '');
 	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
 	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance"];
 
 	
 	$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
+	if (isset($_GET['month']) && $_GET['month'] != "") {
+		$parts = explode('_', $_GET['month']);
+		if (count($parts) >= 3) {
+			$year = $parts[0];
+			$month = $parts[1];
+			$day = $parts[2];
+			$query_month = "SELECT * FROM optimised_table_leg1 WHERE year='$year' AND month='$month' AND day='$day'";
+			$res_month = mysqli_query($con, $query_month);
+			if ($res_month && mysqli_num_rows($res_month) > 0) {
+				$query = $query_month;
+			}
+		}
+	}
 	$result = mysqli_query($con,$query);
 	$numrow = mysqli_num_rows($result);
 	$id = "";
@@ -38,9 +50,36 @@ if (isset($_GET['format'])) {
 	}
 
 	$tablename = "optimiseddata_leg1_".$id;
-    $query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
-    $result = mysqli_query($con,$query);
-    $numrows = mysqli_num_rows($result);
+	if (!empty($id)) {
+		$district_where = "";
+		if (!empty($district) && strtolower($district) != 'all') {
+			$district_clean = mysqli_real_escape_string($con, trim($district));
+			$district_where = "to_district='$district_clean'";
+		}
+
+		$status = isset($_GET['status']) ? $_GET['status'] : '';
+		$status_where = "";
+		if ($status == 'implemented') {
+			$status_where = "status='implemented'";
+		} else if ($status == 'not implemented') {
+			$status_where = "status IS NULL";
+		}
+
+		$where_clause = "WHERE 1";
+		if (!empty($district_where) && !empty($status_where)) {
+			$where_clause = "WHERE " . $district_where . " AND " . $status_where;
+		} else if (!empty($district_where)) {
+			$where_clause = "WHERE " . $district_where;
+		} else if (!empty($status_where)) {
+			$where_clause = "WHERE " . $status_where;
+		}
+
+		$query = "SELECT * FROM " . $tablename . " " . $where_clause;
+		$result = mysqli_query($con, $query);
+		$numrows = $result ? mysqli_num_rows($result) : 0;
+	} else {
+		$numrows = 0;
+	}
     $tableData = array();
     $tableData_pdf = array();
     array_push($tableData,$columns);
@@ -49,8 +88,8 @@ if (isset($_GET['format'])) {
     if($numrows>0){
         while($row = mysqli_fetch_array($result)){
 			if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
-				$id = $row['new_id_admin'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
+				$w_id = $row['new_id_admin'];
+				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$w_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);
 				$numrows_warehouse = mysqli_num_rows($result_warehouse);
 				if($numrows_warehouse!=0){
@@ -64,8 +103,8 @@ if (isset($_GET['format'])) {
 				$row["distance"] = $row['new_distance_admin'];
 			}
 			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['admin_approve']=="yes"){
-				$id = $row['new_id_district'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
+				$w_id = $row['new_id_district'];
+				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$w_id'";
 				$result_warehouse = mysqli_query($con,$query_warehouse);
 				$numrows_warehouse = mysqli_num_rows($result_warehouse);
 				if($numrows_warehouse!=0){

@@ -35,20 +35,20 @@ $result = $con->query($query);
 
 
 if ($result && $result->num_rows > 0) {
-	$query_implemented = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status='implemented'";
+	$query_implemented = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
 	$result_implemented = mysqli_query($con,$query_implemented);
 	$count_implemented = mysqli_num_rows($result_implemented);
 	
-	$query_notimplemented = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
+	$query_notimplemented = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
 	$result_notimplemented = mysqli_query($con,$query_notimplemented);
 	$count_notimplemented = mysqli_num_rows($result_notimplemented);
 	
-	$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND (approve_district='yes' OR status='implemented')";
+	$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND (approve_district='yes' OR status='implemented')";
 	if($status=="implemented"){
-		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status='implemented'";
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
 	}
 	else if($status=="not implemented"){
-		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND approve_district='yes' AND (status IS NULL OR status != 'implemented')";
 	}
 	
 	$result = mysqli_query($con,$query);

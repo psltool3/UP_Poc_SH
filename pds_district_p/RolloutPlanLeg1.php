@@ -272,7 +272,8 @@ $totalidsapproved = mysqli_num_rows($result);
 	document.getElementById('downloadCSV').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month);
+			var status = document.getElementById("status").value;
+			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month + '&status=' + encodeURIComponent(status));
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Rollout_Plan_.csv');
 		} catch (error) {
@@ -284,7 +285,8 @@ $totalidsapproved = mysqli_num_rows($result);
 	document.getElementById('downloadXLSX').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month);
+			var status = document.getElementById("status").value;
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month + '&status=' + encodeURIComponent(status));
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.xlsx');
 		} catch (error) {
@@ -292,11 +294,12 @@ $totalidsapproved = mysqli_num_rows($result);
 		}
 	});
 
-	// Event listener for downloading XLSX
+	// Event listener for downloading PDF
 	document.getElementById('downloadPDF').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month);
+			var status = document.getElementById("status").value;
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month + '&status=' + encodeURIComponent(status));
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.pdf');
 		} catch (error) {
@@ -334,7 +337,12 @@ $totalidsapproved = mysqli_num_rows($result);
 
 	function acceptAll() {
 		for (let i = 0; i < uniqueid_bool_array.length; i++) {
-			markReview(uniqueid_bool_array[i]);
+			var selectedId = uniqueid_bool_array[i];
+			modifiedIdData[selectedId] = "yes";
+			var elem = document.getElementById(selectedId);
+			if (elem) {
+				elem.className = "btn btn-danger";
+			}
 		}
 	}
 
@@ -360,6 +368,7 @@ $totalidsapproved = mysqli_num_rows($result);
 				timeout: 59000,
 				success: function (result) {
 					$('#table_body').empty();
+					uniqueid_bool_array = [];
 					console.log(result);
 					try {
 						var resultarray = JSON.parse(result);

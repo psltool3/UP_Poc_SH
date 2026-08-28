@@ -334,7 +334,12 @@ $totalidsapproved = mysqli_num_rows($result);
 
 	function acceptAll() {
 		for (let i = 0; i < uniqueid_bool_array.length; i++) {
-			markReview(uniqueid_bool_array[i]);
+			var selectedId = uniqueid_bool_array[i];
+			modifiedIdData[selectedId] = "yes";
+			var elem = document.getElementById(selectedId);
+			if (elem) {
+				elem.className = "btn btn-danger";
+			}
 		}
 	}
 
@@ -360,6 +365,7 @@ $totalidsapproved = mysqli_num_rows($result);
 				timeout: 59000,
 				success: function (result) {
 					$('#table_body').empty();
+					uniqueid_bool_array = [];
 					console.log(result);
 					try {
 						var resultarray = JSON.parse(result);
