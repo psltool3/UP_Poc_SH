@@ -23,7 +23,7 @@ if (isset($_GET['format'])) {
     array_push($tableData,$columns);
 	
 	
-	$query = "SELECT id FROM optimised_table WHERE month='$month' AND  year='$year'";
+	$query = "SELECT id FROM optimised_table WHERE month='$month' AND year='$year' ORDER BY last_updated DESC LIMIT 1";
 	$result = mysqli_query($con, $query);
 	if($result!=NULL or $result!=false){
 		$row = mysqli_fetch_assoc($result);

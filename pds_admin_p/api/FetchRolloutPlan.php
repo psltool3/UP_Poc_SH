@@ -49,7 +49,7 @@ $result = $con->query($query);
 if ($result && $result->num_rows > 0) {
 	$data = array();
 	if ($district != "" && strtolower($district) != "all") {
-		$query = "SELECT * FROM ".$tablename." WHERE (to_district='$district' OR from_district='$district') AND status='implemented'";
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
 	} else {
 		$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
 	}

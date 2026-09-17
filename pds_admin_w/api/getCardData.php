@@ -51,11 +51,11 @@ $query = "SELECT from_district FROM " . $tablename . " WHERE 1";
 $result = mysqli_query($con, $query);
 $totalids = $result ? mysqli_num_rows($result) : 0;
 
-$query = "SELECT approve_district FROM " . $tablename . " WHERE approve_district='yes'";
+$query = "SELECT approve_district FROM " . $tablename . " WHERE (approve_district='yes' OR approve_district='no' OR approve_district='same')";
 $result = mysqli_query($con, $query);
 $totalidsreviewed = $result ? mysqli_num_rows($result) : 0;
 
-$query = "SELECT new_id_district FROM " . $tablename . " WHERE new_id_district<>'' AND new_id_district IS NOT NULL";
+$query = "SELECT new_id_district FROM " . $tablename . " WHERE (approve_admin='no') OR (approve_district='yes' AND approve_admin='yes')";
 $result = mysqli_query($con, $query);
 $totalidsrequested = $result ? mysqli_num_rows($result) : 0;
 

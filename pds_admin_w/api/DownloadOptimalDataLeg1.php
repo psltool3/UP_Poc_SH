@@ -22,24 +22,67 @@ if($row = mysqli_fetch_array($result))
 // Check if format is specified in GET request
 if (isset($_GET['format'])) {
     $format = $_GET['format'];
-	$district = $_GET['district'];
+	$district = isset($_GET['district']) ? $_GET['district'] : '';
     
-    #$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_lat","to_long","commodity","quantity","distance","new_id_district","reason_district","new_distance_district","approve_district","approve_admin","reason_admin","new_id_admin","new_distance_admin"];
-	$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance"];
-	$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance"];
+	$type = isset($_GET['type']) ? $_GET['type'] : '';
+
+	if($type == "rollout"){
+		$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","status"];
+		$headers = ["Scenario","From","From_State","From_ID","From_Name","From_District","From_Revenue_District","From_Lat","From_Long","To","To_State","To_ID","To_Name","To_District","To_Revenue_District","To_Lat","To_Long","Commodity","Quantity(Qtl)","Distance(Km)","Status"];
+
+		$columns_pdf = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","status"];
+		$headers_pdf = ["Scenario","From","From_State","From_ID","From_Name","From_District","From_Revenue_District","From_Lat","From_Long","To","To_State","To_ID","To_Name","To_District","To_Revenue_District","To_Lat","To_Long","Commodity","Quantity(Qtl)","Distance(Km)","Status"];
+	} else {
+		$columns = ["scenario","from","from_state","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_state","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","approve_district","reason_district","approve_admin"];
+		$headers = ["Scenario","From","From_State","From_ID","From_Name","From_District","From_Revenue_District","From_Lat","From_Long","To","To_State","To_ID","To_Name","To_District","To_Revenue_District","To_Lat","To_Long","Commodity","Quantity(Qtl)","Distance(Km)","Implemented / Non Implemented","District Reason","Approve/Not Approve"];
+
+		$columns_pdf = ["scenario","from","from_id","from_name","from_district","from_revenue_district","from_lat","from_long","to","to_id","to_name","to_district","to_revenue_district","to_lat","to_long","commodity","quantity","distance","approve_district","reason_district","approve_admin"];
+		$headers_pdf = ["Scenario","From","From_ID","From_Name","From_District","From_Revenue_District","From_Lat","From_Long","To","To_ID","To_Name","To_District","To_Revenue_District","To_Lat","To_Long","Commodity","Quantity(Qtl)","Distance(Km)","Implemented / Non Implemented","District Reason","Approve/Not Approve"];
+	}
+
+	$query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
+	if (isset($_GET['month']) && $_GET['month'] != "") {
+		$parts = explode('_', $_GET['month']);
+		if (count($parts) >= 3) {
+			$year = $parts[0];
+			$month = $parts[1];
+			$day = $parts[2];
+			$query_month = "SELECT * FROM optimised_table_leg1 WHERE year='$year' AND month='$month' AND day='$day'";
+			$res_month = mysqli_query($con, $query_month);
+			if ($res_month && mysqli_num_rows($res_month) > 0) {
+				$query = $query_month;
+			}
+		}
+	}
+	$result = mysqli_query($con,$query);
+	if($row = mysqli_fetch_array($result))
+	{
+		$id = $row["id"];
+		$month = $row["month"];
+		$year = $row["year"];
+	}
 
 	$tablename = "optimiseddata_leg1_".$id;
-	$query = "SELECT * FROM ".$tablename." WHERE 1";
 	
-	if($district!="" and strtolower($district)!="all"){
-		$query = "SELECT * FROM ".$tablename." WHERE (from_district='$district' OR to_district='$district')";
+	if($type == "rollout"){
+		if($district!="" and strtolower($district)!="all"){
+			$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
+		} else {
+			$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
+		}
+	} else {
+		if($district!="" and strtolower($district)!="all"){
+			$query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
+		} else {
+			$query = "SELECT * FROM ".$tablename." WHERE 1";
+		}
 	}
     $result = mysqli_query($con,$query);
     $numrows = mysqli_num_rows($result);
     $tableData = array();
 	$tableData_pdf = array();
-    array_push($tableData,$columns);
-    array_push($tableData_pdf,$columns_pdf);
+    array_push($tableData,$headers);
+    array_push($tableData_pdf,$headers_pdf);
 
     if($numrows>0){
         while($row = mysqli_fetch_array($result)){
@@ -132,7 +175,43 @@ if (isset($_GET['format'])) {
 					}
 				}
 			}
-			
+			$imp_val = "";
+			$app_dist = strtolower(trim($row['approve_district'] ?? ''));
+			$status_val = strtolower(trim($row['status'] ?? ''));
+			$raw_implemented = strtolower(trim($row['implemented'] ?? ''));
+
+			if ($app_dist == 'yes' || $app_dist == 'implemented' || $status_val == 'implemented' || $raw_implemented == 'yes' || $raw_implemented == 'implemented') {
+				$imp_val = "Implemented";
+			} else if ($app_dist == 'no' || $app_dist == 'non implemented' || $status_val == 'no' || $status_val == 'non implemented' || $raw_implemented == 'no' || $raw_implemented == 'non implemented') {
+				$imp_val = "Non Implemented";
+			} else {
+				$imp_val = "";
+			}
+			$row["implemented"] = $imp_val;
+			$row["status"] = $imp_val;
+
+			if (isset($row['approve_district']) && $row['approve_district'] !== '') {
+				if ($row['approve_district'] === 'yes') {
+					$row['approve_district'] = 'Implemented';
+				} elseif ($row['approve_district'] === 'no') {
+					$row['approve_district'] = 'Non Implemented';
+				} elseif ($row['approve_district'] === 'same') {
+					$row['approve_district'] = 'Same';
+				}
+			} else {
+				$row['approve_district'] = '';
+			}
+
+			if (isset($row['approve_admin']) && $row['approve_admin'] !== '') {
+				if ($row['approve_admin'] === 'yes') {
+					$row['approve_admin'] = 'Approved';
+				} elseif ($row['approve_admin'] === 'no') {
+					$row['approve_admin'] = 'System Generated';
+				}
+			} else {
+				$row['approve_admin'] = '';
+			}
+
             $temp = array();
 			$temp_pdf = array();
             for($i=0;$i<count($columns);$i++){

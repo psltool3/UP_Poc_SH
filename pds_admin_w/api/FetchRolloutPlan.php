@@ -47,7 +47,11 @@ $query = "SHOW TABLES LIKE '$tablename'";
 $result = $con->query($query);
 
 if ($result && $result->num_rows > 0) {
-	$query = "SELECT * FROM ".$tablename." WHERE to_district='$district'";
+	if ($district != "" && strtolower($district) != "all") {
+		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
+	} else {
+		$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
+	}
 	$result = mysqli_query($con,$query);
 	$numrows = mysqli_num_rows($result);
 	while($row = mysqli_fetch_assoc($result))

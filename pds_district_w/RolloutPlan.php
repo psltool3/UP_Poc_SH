@@ -281,7 +281,7 @@ if ($rolled_out == '1' && !empty($id)) {
 	document.getElementById('downloadCSV').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month);
+			const csvResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=csv&month=' + month + '&type=rollout');
 			const csvBlob = await csvResponse.blob();
 			downloadFile(csvBlob, 'Rollout_Plan_.csv');
 		} catch (error) {
@@ -293,7 +293,7 @@ if ($rolled_out == '1' && !empty($id)) {
 	document.getElementById('downloadXLSX').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month);
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=xlsx&month=' + month + '&type=rollout');
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.xlsx');
 		} catch (error) {
@@ -305,7 +305,7 @@ if ($rolled_out == '1' && !empty($id)) {
 	document.getElementById('downloadPDF').addEventListener('click', async function () {
 		try {
 			var month = document.getElementById("month").value;
-			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month);
+			const excelResponse = await fetch('api/DownloadOptimalDataLeg1.php?format=pdf&month=' + month + '&type=rollout');
 			const excelBlob = await excelResponse.blob();
 			downloadFile(excelBlob, 'Rollout_Plan_.pdf');
 		} catch (error) {
