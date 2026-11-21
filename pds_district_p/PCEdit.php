@@ -131,7 +131,7 @@ else{
                                                         <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                                         <input type="text" class="form-control" id="paddy" name="paddy" value="<?php echo $paddy ?>" required />
                                                     </div>
-                                                    <span class="help-block">Paddy</span>
+                                                    <span class="help-block">Paddy(Qtl)</span>
                                                 </div>
                                             </div>
 											

@@ -83,7 +83,7 @@ require('Header.php');
 												<th style="font-size:15px">PC_ID</th>
 												<th style="font-size:15px">PC_Latitude</th>
 												<th style="font-size:15px">PC_Longitude</th>
-												<th style="font-size:15px">Paddy_Procurement</th>
+												<th style="font-size:15px">Paddy_Procurement(Qtl)</th>
 												<th style="font-size:16px">Status</th>
 												<th style="font-size:16px">Change Status</th>
                                                 <th style="font-size:15px">Edit</th>

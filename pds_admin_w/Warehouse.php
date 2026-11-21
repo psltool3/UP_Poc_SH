@@ -97,7 +97,7 @@ require('Header.php');
 									<th style="font-size:15px">Warehouse Type</th>
 									<th style="font-size:15px">Latitude</th>
 									<th style="font-size:15px">Longitude</th>
-									<th style="font-size:15px">Warehouse_Capacity_Available</th>
+									<th style="font-size:15px">Warehouse Capacity_Avl(Qtl)</th>
 									<th style="font-size:16px">Status</th>
 									<th style="font-size:16px">Change Status</th>
 									<th style="font-size:15px">Edit</th>

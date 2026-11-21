@@ -162,7 +162,7 @@ if (!$row) {
                                             <input type="number" step="any" min="0" class="form-control" id="Warehouse_Capacity_Available" name="Warehouse_Capacity_Available" 
                                                 value="<?php echo $row['Warehouse_Capacity_Available']; ?>" required />
                                         </div>
-                                        <span class="help-block">Warehouse Capacity</span>
+                                        <span class="help-block">Warehouse Capacity(Qtl)</span>
                                     </div>
                                 </div>
 

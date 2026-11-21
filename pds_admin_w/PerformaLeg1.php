@@ -48,9 +48,9 @@ require('Header.php');
 												<th style="font-size:16px">Year</th>
 												<th style="font-size:16px">Month</th>
 												<th style="font-size:16px">Day</th>
-												<th style="font-size:16px">Allocation</th>
+												<th style="font-size:16px">Allocation(Qtl)</th>
 												<th style="font-size:16px">QKM</th>
-												<th style="font-size:16px">Average Distance</th>
+												<th style="font-size:16px">Average Distance(Km)</th>
 												<th style="font-size:16px">Cost</th>
 												<th style="font-size:16px">Reset</th>
                                             </tr>

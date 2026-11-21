@@ -137,7 +137,7 @@ else{
                                                          <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                                          <input type="text" class="form-control" id="milling_capacity" name="milling_capacity" value="<?php echo $milling_capacity ?>" required />
                                                      </div>
-                                                     <span class="help-block">Milling Process</span>
+                                                     <span class="help-block">Milling Process(Qtl)</span>
                                                  </div>
                                              </div>
 

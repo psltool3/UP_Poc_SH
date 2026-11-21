@@ -73,7 +73,7 @@ require('Header.php');
                                                         <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                                         <input type="text" class="form-control" id="paddy" name="paddy" required />
                                                     </div>
-                                                    <span class="help-block">Paddy Procurement</span>
+                                                    <span class="help-block">Paddy Procurement(Qtl)</span>
                                                 </div>
                                             </div>
 											

@@ -86,7 +86,7 @@ $district = $_SESSION['district_district'];
 												<th style="font-size:15px">Latitude</th>
 												<th style="font-size:15px">Longitude</th>
                                                 
-												<th style="font-size:15px">Milling Process</th>
+												<th style="font-size:15px">Milling Process(Qtl)</th>
 												<th style="font-size:16px">Status</th>
 												<th style="font-size:16px">Change Status</th>
                                                 <th style="font-size:15px">Edit</th>

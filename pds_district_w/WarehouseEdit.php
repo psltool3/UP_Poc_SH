@@ -149,7 +149,7 @@ if (isset($_POST["uid"])) {
                                                 name="Warehouse_Capacity_Available"
                                                 value="<?php echo $Warehouse_Capacity_Available ?>" required />
                                         </div>
-                                        <span class="help-block">Warehouse Capacity</span>
+                                        <span class="help-block">Warehouse Capacity(Qtl)</span>
                                     </div>
                                 </div>
 

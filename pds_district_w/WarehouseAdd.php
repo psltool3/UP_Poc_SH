@@ -84,7 +84,7 @@ require('Header.php');
                                             <span class="input-group-addon"><span class="fa fa-info"></span></span>
                                             <input type="number" step="any" min="0" class="form-control" id="Warehouse_Capacity_Available" name="Warehouse_Capacity_Available" required />
                                         </div>
-                                        <span class="help-block">Warehouse Capacity</span>
+                                        <span class="help-block">Warehouse Capacity(Qtl)</span>
                                     </div>
                                 </div>
 

@@ -115,9 +115,9 @@ if ($id != "") {
 										<!-- <th>Scenario</th> -->
 										<th>PC_Used</th>
 										<th>Warehouse_Used</th>
-										<th>Total_Allocation</th>
+										<th>Total_Allocation(Qtl)</th>
 										<th>Total_QKM</th>
-										<th>Average Distance</th>
+										<th>Average Distance(Km)</th>
 									</tr>
 								</thead>
 								<tbody id="optimisedtable_body">
@@ -482,7 +482,7 @@ if ($id != "") {
 						var obj = resultarray["table"];
 						var thead = document.createElement("thead");
 						var headerRow = document.createElement("tr");
-						var headers = [/* "Scenario", */ "PC_Used", "Warehouse_Used", "Total_Allocation", "Total_QKM", "Average Distance"];
+						var headers = [/* "Scenario", */ "PC_Used", "Warehouse_Used", "Total_Allocation(Qtl)", "Total_QKM", "Average Distance(Km)"];
 						headers.forEach(function(headerText) {
 							var th = document.createElement("th");
 							th.textContent = headerText;

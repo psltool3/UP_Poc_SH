@@ -537,13 +537,13 @@ require('Header.php');
 							<div class="col-md-4">
 								<div class="dashboard-stat" style="background-color:#F39C12;">
 									<div class="stat-val" id="procurement_paddy_sum"></div>
-									<div class="stat-lab">Procurement Paddy</div>
+									<div class="stat-lab">Procurement Paddy(Qtl)</div>
 								</div>
 							</div>
 							<div class="col-md-4">
 								<div class="dashboard-stat" style="background-color:#3F51B5;">
 									<div class="stat-val" id="milling_capacity_sum"></div>
-									<div class="stat-lab">Warehouse Capacity</div>
+									<div class="stat-lab">Warehouse Capacity(Qtl)</div>
 								</div>
 							</div>
 						</div>
