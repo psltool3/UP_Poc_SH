@@ -21,17 +21,24 @@ if($numrow>0){
 
 $tablename = "optimiseddata_leg1_".$id;
 
-if ($rolled_out != '1' || empty($id)) {
+if ($rolled_out != '1' || empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $tablename)) {
 	echo json_encode(array());
 	return;
 }
-$result = $con->query("SELECT DISTINCT to_id from $tablename WHERE to_district='$district'");
 
-if ($result->num_rows > 0) {
+$stmt = $con->prepare("SELECT DISTINCT to_id FROM `$tablename` WHERE to_district = ?");
+$stmt->bind_param("s", $district);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result && $result->num_rows > 0) {
     $rows = array();
     while ($row = $result->fetch_assoc()) {
         $rows[] = $row;
     }
     echo json_encode($rows);
+} else {
+    echo json_encode(array());
 }
+$stmt->close();
 ?>

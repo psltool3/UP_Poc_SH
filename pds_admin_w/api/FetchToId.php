@@ -7,30 +7,50 @@ if (!SessionCheck()) {
     return;
 }
 
-$month = $_POST['month'];
-$district = $_POST['district'];
-$parts = explode('_', $month);
+$month_raw = $_POST['month'] ?? '';
+$district = $_POST['district'] ?? '';
+$parts = explode('_', $month_raw);
+
+if (count($parts) < 3) {
+    echo json_encode(array());
+    return;
+}
 
 $year = $parts[0];
 $month = $parts[1];
 $day = $parts[2];
-$query = "SELECT * FROM optimised_table WHERE year='$year' AND month='$month' AND day='$day'";
-$result = mysqli_query($con, $query);
-$numrow = mysqli_num_rows($result);
+
+$stmt_opt = $con->prepare("SELECT id FROM optimised_table WHERE year = ? AND month = ? AND day = ?");
+$stmt_opt->bind_param("sss", $year, $month, $day);
+$stmt_opt->execute();
+$opt_res = $stmt_opt->get_result();
+
 $id = "";
-if ($numrow > 0) {
-    $row = mysqli_fetch_assoc($result);
+if ($row = $opt_res->fetch_assoc()) {
     $id = $row['id'];
+}
+$stmt_opt->close();
+
+if (empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
+    echo json_encode(array());
+    return;
 }
 
 $tablename = "optimiseddata_" . $id;
-$result = $con->query("SELECT DISTINCT to_id, to_name from $tablename WHERE to_district='$district'");
 
-if ($result->num_rows > 0) {
+$stmt = $con->prepare("SELECT DISTINCT to_id, to_name FROM `$tablename` WHERE to_district = ?");
+$stmt->bind_param("s", $district);
+$stmt->execute();
+$result = $stmt->get_result();
+
+if ($result && $result->num_rows > 0) {
     $rows = array();
     while ($row = $result->fetch_assoc()) {
         $rows[] = $row;
     }
     echo json_encode($rows);
+} else {
+    echo json_encode(array());
 }
+$stmt->close();
 ?>

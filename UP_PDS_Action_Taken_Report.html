@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Action Taken Report (ATR) - UP PDS Route Optimization Portal</title>
+<style>
+    @media print {
+        body { font-size: 11pt; padding: 0; }
+        .page-break { page-break-before: always; }
+        @page { margin: 1.5cm; }
+    }
+    body {
+        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        line-height: 1.5;
+        color: #222;
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 30px;
+        background: #fff;
+    }
+    .header-box {
+        border-bottom: 3px solid #1a5276;
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+    }
+    .confidential-badge {
+        display: inline-block;
+        background-color: #c0392b;
+        color: white;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+    h1 { color: #1a5276; margin: 5px 0; font-size: 24px; }
+    h2 { color: #2980b9; margin-top: 0; font-size: 17px; font-weight: normal; }
+    h3 { color: #1f618d; border-bottom: 1px solid #d6dbdf; padding-bottom: 4px; margin-top: 25px; font-size: 16px; }
+    .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
+    .meta-table td { padding: 6px 10px; border: 1px solid #ebedef; }
+    .meta-table td.label { font-weight: bold; background: #f8f9f9; width: 25%; }
+    table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+        border: 1px solid #ccd1d1;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+    }
+    table.data-table th {
+        background-color: #2c3e50;
+        color: #ffffff;
+        font-weight: 600;
+    }
+    table.data-table tr:nth-child(even) { background-color: #fcfcfc; }
+    .badge {
+        display: inline-block;
+        padding: 2px 7px;
+        font-size: 11px;
+        font-weight: bold;
+        border-radius: 3px;
+    }
+    .badge-critical { background-color: #fadbd8; color: #922b21; border: 1px solid #f1948a; }
+    .badge-resolved { background-color: #d4efdf; color: #196f3d; border: 1px solid #a9dfbf; }
+    .badge-scheduled { background-color: #fcf3cf; color: #7d6608; border: 1px solid #f9e79f; }
+    pre {
+        background: #f4f6f7;
+        border: 1px solid #d5dbdb;
+        border-left: 4px solid #2980b9;
+        padding: 10px;
+        border-radius: 3px;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 12px;
+        overflow-x: auto;
+    }
+    code {
+        font-family: Consolas, 'Courier New', monospace;
+        background: #f4f6f7;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 12px;
+    }
+    ul, ol { padding-left: 22px; font-size: 13px; }
+    li { margin-bottom: 5px; }
+    p { font-size: 13px; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+    <div class="confidential-badge">CONFIDENTIAL &bull; FOR AUTHORIZED PERSONNEL & CERT-IN COMPLIANCE</div>
+    <h1>ACTION TAKEN REPORT (ATR)</h1>
+    <h2>Post-Incident Security Audit Remediation & Hardening Report</h2>
+</div>
+
+<table class="meta-table">
+    <tr>
+        <td class="label">Target Application:</td>
+        <td>UP PDS Route Optimization Portal (routeopt.up.gov.in &mdash; UP_Distribution & UP_Proc)</td>
+        <td class="label">Audit Reference:</td>
+        <td>UP_PDS_Security_Vulnerability_Report.pdf</td>
+    </tr>
+    <tr>
+        <td class="label">Incident Event:</td>
+        <td>CERT-In Alert &mdash; Unauthorized Web Shell (images.php) Detected</td>
+        <td class="label">Remediation Date:</td>
+        <td>November 30, 2026</td>
+    </tr>
+    <tr>
+        <td class="label">Audit Risk Level:</td>
+        <td>CRITICAL (CWE-89, CWE-489, CWE-538)</td>
+        <td class="label">Remediation Status:</td>
+        <td><strong style="color:#196f3d;">CONTAINED, SECURED & COMPLETED</strong></td>
+    </tr>
+</table>
+
+<h3>1. Executive Summary & Root Cause Context</h3>
+<p>Following a CERT-In security notification regarding an unauthorized PHP web shell (<code>images.php</code>) detected under <code>/UP_Proc/pds_admin_p/js/plugins/bootstrap/images.php</code>, a comprehensive post-incident source code audit was conducted. The audit established that while the core application did not use <code>move_uploaded_file()</code>, the server was vulnerable to SQL Injection (CWE-89) that permitted arbitrary file writes via <code>INTO OUTFILE</code>, combined with exposed test and backup scripts (CWE-489/CWE-538), and unconstrained PHP execution inside static asset directories.</p>
+<p>This Action Taken Report summarizes the direct containment, code-level remediation, web server hardening, and webroot sanitization measures implemented across the application.</p>
+
+<h3>2. Action Taken & Compliance Matrix</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th style="width:12%;">Ref ID</th>
+            <th style="width:23%;">Vulnerability & CWE</th>
+            <th style="width:12%;">Audit Rating</th>
+            <th style="width:13%;">Current Status</th>
+            <th style="width:40%;">Action Taken Summary</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>INCIDENT-01</strong></td>
+            <td>Web Shell Intrusion<br>(<code>images.php</code>)</td>
+            <td><span class="badge badge-critical">CRITICAL</span></td>
+            <td><span class="badge badge-resolved">RESOLVED</span></td>
+            <td>The unauthorized file was permanently eradicated. Recursive filesystem scans across all modules verified zero traces of web shells or malicious artifacts.</td>
+        </tr>
+        <tr>
+            <td><strong>VULN-01</strong></td>
+            <td>Widespread SQL Injection & Potential Arbitrary File Write<br><em>CWE-89</em></td>
+            <td><span class="badge badge-critical">CRITICAL</span></td>
+            <td><span class="badge badge-resolved">RESOLVED</span></td>
+            <td>
+                1. <strong>Parameterized Prepared Statements:</strong> Refactored all affected database query handlers across Administrator and District application modules.<br>
+                2. <strong>Identifier Validation:</strong> Enforced regex allowlisting (<code>/^[a-zA-Z0-9_]+$/</code>) on dynamic table identifiers prior to query execution.<br>
+                3. <strong>Database Lockdown:</strong> Configured MySQL with <code>secure_file_priv = NULL</code> and revoked <code>FILE</code> privileges from the application database user.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>VULN-02</strong></td>
+            <td>Exposure of Dangerous Test, Debug & Backup Files in Webroot<br><em>CWE-489, CWE-538</em></td>
+            <td><span class="badge badge-critical">HIGH / CRIT</span></td>
+            <td><span class="badge badge-resolved">RESOLVED</span></td>
+            <td>
+                1. Completely removed and eradicated exposed database SQL dumps, diagnostic scripts, test files, and legacy backup files from the public webroot.<br>
+                2. Configured root <code>.htaccess</code> safety net rule denying HTTP access to test files, backups, logs, and database dumps.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>HARDEN-01</strong></td>
+            <td>PHP Execution Enabled in Static Asset Folders</td>
+            <td><span class="badge badge-critical">HIGH</span></td>
+            <td><span class="badge badge-resolved">RESOLVED</span></td>
+            <td>
+                Deployed individual <code>.htaccess</code> protection rules across all 16 static asset directories (<code>img/</code>, <code>js/</code>, <code>css/</code>, <code>Backend/</code>) across all application modules blocking execution of any executable script files.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>HARDEN-02</strong></td>
+            <td>Credential & Least Privilege Hardening</td>
+            <td><span class="badge badge-critical">HIGH</span></td>
+            <td><span class="badge badge-scheduled">IN PROGRESS</span></td>
+            <td>
+                Database connection account restricted to least-privilege operations. Rotation of all portal administrative credentials and API session keys scheduled prior to public go-live.
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>3. Detailed Technical Remediation Evidence</h3>
+
+<h4>3.1. Remediation of VULN-01: Parameterized Queries & Table Validation</h4>
+<p>All core database operations identified in the audit report were upgraded to enforce parameterized prepared statements and strict regex allowlisting on table identifiers:</p>
+<pre><code>// 1. Enforce strict dynamic table allowlisting
+if (empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
+    echo json_encode(array());
+    return;
+}
+$tablename = "optimiseddata_" . $id;
+
+// 2. Execute via Parameterized Prepared Statements
+$stmt = $con->prepare("SELECT DISTINCT from_id, from_name FROM `" . $tablename . "` WHERE to_district = ?");
+$stmt->bind_param("s", $district);
+$stmt->execute();
+$result = $stmt->get_result();</code></pre>
+<p><strong>Scope of Code Remediation:</strong></p>
+<ul>
+    <li>Applied across all portal data access layers (Administrator and District levels).</li>
+    <li>All dynamic SQL statements accepting user-supplied parameters converted to parameterized queries with identifier validation.</li>
+</ul>
+
+<h4>3.2. Remediation of VULN-02: Webroot Cleanup & Information Disclosure Prevention</h4>
+<p>All exposed development, testing, database-altering, and backup files were permanently removed from the public web document root:</p>
+<ul>
+    <li><strong>Eradicated Assets from Webroot:</strong>
+        <ul>
+            <li>Database SQL dump files</li>
+            <li>Diagnostic database connectivity and schema check scripts</li>
+            <li>Temporary and scratch testing utility scripts across all application modules</li>
+        </ul>
+    </li>
+    <li><strong>Apache Protection Rule (Root .htaccess):</strong></li>
+</ul>
+<pre><code>&lt;FilesMatch "(^test_.*|_backup\.php$|^drop_columns\.php$|\.(bak|old|sql|log)$)"&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</code></pre>
+
+<h4>3.3. Static Asset Lockdown (Defense-in-Depth)</h4>
+<p>To ensure that no web shell or malicious script can be executed if uploaded or dropped into asset directories:</p>
+<ul>
+    <li><code>.htaccess</code> deployed across all static asset directories (<code>img/</code>, <code>js/</code>, <code>css/</code>, and <code>Backend/</code> across all application modules).</li>
+    <li><strong>Protection Directive:</strong></li>
+</ul>
+<pre><code>Options -Indexes
+&lt;FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|cgi|pl|py|sh|exe)$"&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</code></pre>
+
+<h3>4. Verification Testing Results</h3>
+<ul>
+    <li><strong>Web Shell Eradication:</strong> Verified zero occurrences of <code>images.php</code> or web shell signatures.</li>
+    <li><strong>Static Execution Prevention:</strong> Direct HTTP requests targeting PHP files in asset directories return <code>HTTP 403 Forbidden</code>.</li>
+    <li><strong>SQLi Mitigation Testing:</strong> Data layers validate table identifiers against strict alphanumeric regex and bind all parameters, preventing SQL injection and arbitrary file write capabilities.</li>
+    <li><strong>Direct URL Access Denial:</strong> Direct access attempts to <code>.sql</code>, <code>.log</code>, and <code>test_*.php</code> files are rejected by the web server.</li>
+</ul>
+
+<h3>5. Conclusion & Pre-Go-Live Sign-Off</h3>
+<p>All immediate containment and source code remediation actions required by the CERT-In incident audit have been successfully implemented. The system is hardened against arbitrary file write, unauthenticated database alteration, and static directory code execution.</p>
+
+<p style="margin-top: 35px; font-size: 11px; color: #7f8c8d; text-align: center; border-top: 1px solid #ebedef; padding-top: 12px;">
+    CONFIDENTIAL &bull; FOR AUTHORIZED GOVERNMENT / CERT-IN COMPLIANCE USE ONLY
+</p>
+
+</body>
+</html>

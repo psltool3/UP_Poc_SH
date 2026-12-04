@@ -7,26 +7,55 @@ if(!SessionCheck()){
 	return;
 }
 
-	$month_full = $_POST['month'];
-	$parts = explode('_', $month_full);
+$month_full = $_POST['month'] ?? '';
+$parts = explode('_', $month_full);
 
-		$year = $parts[0]; 
-		$month = $parts[1];
-		$day = $parts[2];
-		$query = "SELECT * FROM optimised_table WHERE month='$month' AND year='$year' AND day='$day'";
-$result = mysqli_query($con,$query);
-$numrow = mysqli_num_rows($result);
+if (count($parts) < 3) {
+	$resultarray = [
+		"totalids" => 0,
+		"totalidsreviewed" => 0,
+		"totalidsrequested" => 0,
+		"totalidsapproved" => 0
+	];
+	echo json_encode($resultarray);
+	exit();
+}
+
+$year = $parts[0]; 
+$month = $parts[1];
+$day = $parts[2];
+
+$stmt_opt = $con->prepare("SELECT id FROM optimised_table WHERE month = ? AND year = ? AND day = ?");
+$stmt_opt->bind_param("sss", $month, $year, $day);
+$stmt_opt->execute();
+$opt_res = $stmt_opt->get_result();
+
 $id = "";
-if($numrow>0){
-		$row = mysqli_fetch_assoc($result);
-		$id = $row['id'];
-	}
+if ($row = $opt_res->fetch_assoc()) {
+	$id = $row['id'];
+}
+$stmt_opt->close();
 
-$tablename = "optimiseddata_".$id;
+if (empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
+	$resultarray = [
+		"totalids" => 0,
+		"totalidsreviewed" => 0,
+		"totalidsrequested" => 0,
+		"totalidsapproved" => 0
+	];
+	echo json_encode($resultarray);
+	exit();
+}
 
-$result = $con->query("SHOW TABLES LIKE '$tablename'");
+$tablename = "optimiseddata_" . $id;
 
-if ($result->num_rows == 0) {
+$stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
+$stmt_tbl->bind_param("s", $tablename);
+$stmt_tbl->execute();
+$result = $stmt_tbl->get_result();
+
+if (!$result || $result->num_rows == 0) {
+	$stmt_tbl->close();
 	$resultarray = [];
 	$resultarray["totalids"] = 0;
 	$resultarray["totalidsreviewed"] = 0;
@@ -34,18 +63,19 @@ if ($result->num_rows == 0) {
 	$resultarray["totalidsapproved"] = 0;
 	echo json_encode($resultarray);
 	exit();
-} 
+}
+$stmt_tbl->close();
 
-$query = "SELECT from_district FROM " . $tablename . " WHERE 1";
-$result = mysqli_query($con,$query);
+$query = "SELECT from_district FROM `" . $tablename . "` WHERE 1";
+$result = mysqli_query($con, $query);
 $totalids = mysqli_num_rows($result);
 
-$query = "SELECT approve_district FROM " . $tablename . " WHERE (approve_district='yes' OR approve_district='no' OR approve_district='same')";
-$result = mysqli_query($con,$query);
+$query = "SELECT approve_district FROM `" . $tablename . "` WHERE (approve_district='yes' OR approve_district='no' OR approve_district='same')";
+$result = mysqli_query($con, $query);
 $totalidsreviewed = mysqli_num_rows($result);
 
-$query = "SELECT new_id_district FROM " . $tablename . " WHERE (approve_admin='no') OR (approve_district='yes' AND approve_admin='yes')";
-$result = mysqli_query($con,$query);
+$query = "SELECT new_id_district FROM `" . $tablename . "` WHERE (approve_admin='no') OR (approve_district='yes' AND approve_admin='yes')";
+$result = mysqli_query($con, $query);
 $totalidsrequested = mysqli_num_rows($result);
 
 $query = "SELECT approve_admin FROM " . $tablename . " WHERE approve_admin='yes'";
