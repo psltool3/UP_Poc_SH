@@ -33,6 +33,10 @@ $month_full = $_POST['month'];
 $district = $_POST['district'];
 
 $parts = explode('_', $month_full);
+if (count($parts) < 3) {
+	echo json_encode(["data" => [], "warehouse" => []]);
+	exit;
+}
 
 $year = $parts[0];
 $month = $parts[1];
