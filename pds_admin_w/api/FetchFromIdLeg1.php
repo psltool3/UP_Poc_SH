@@ -28,7 +28,7 @@ $where = "1";
 if ($district != "" && $district != "all") {
     $where = "to_district='$district'";
 }
-$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+$stmt_tbl = mysqli_prepare($con, "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
 mysqli_stmt_execute($stmt_tbl);
 $res_tbl = mysqli_stmt_get_result($stmt_tbl);

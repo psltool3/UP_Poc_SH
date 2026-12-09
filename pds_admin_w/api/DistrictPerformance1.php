@@ -30,7 +30,7 @@ if (isset($_GET['format'])) {
 	if($result!=NULL or $result!=false){
 		$row = mysqli_fetch_assoc($result);
 		$tblName = "optimiseddata_leg1_" . $row['id'];
-		$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+		$stmt_tbl = mysqli_prepare($con, "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 		mysqli_stmt_bind_param($stmt_tbl, "s", $tblName);
 		mysqli_stmt_execute($stmt_tbl);
 		$res_tbl = mysqli_stmt_get_result($stmt_tbl);

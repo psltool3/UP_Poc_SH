@@ -32,7 +32,7 @@ while($row = mysqli_fetch_array($result))
 		$optTable = "optimiseddata_" . $row["id"];
 	$validTable = null;
 	if (!empty($row["id"]) && preg_match('/^[a-zA-Z0-9_]+$/', $row["id"])) {
-		$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+		$stmt_tbl = mysqli_prepare($con, "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 		if ($stmt_tbl) {
 			mysqli_stmt_bind_param($stmt_tbl, "s", $optTable);
 			mysqli_stmt_execute($stmt_tbl);

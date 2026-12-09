@@ -27,7 +27,7 @@ if ($rolled_out != '1' || empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $tablen
 }
 
 $validTable = null;
-$stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
+$stmt_tbl = $con->prepare("SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 if ($stmt_tbl) {
 	$stmt_tbl->bind_param("s", $tablename);
 	$stmt_tbl->execute();

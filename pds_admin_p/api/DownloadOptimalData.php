@@ -63,7 +63,7 @@ if (isset($_GET['format'])) {
 	$tablename = "optimiseddata_".$id;
 	$validTable = null;
 	if (!empty($id) && preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
-		$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+		$stmt_tbl = mysqli_prepare($con, "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 		if ($stmt_tbl) {
 			mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
 			mysqli_stmt_execute($stmt_tbl);

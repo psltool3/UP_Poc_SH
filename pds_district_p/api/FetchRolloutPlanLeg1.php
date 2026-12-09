@@ -22,7 +22,7 @@ $district = $_SESSION['district_district'];
 
 $status = $_POST['status'];
 $data = array();
-$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+$stmt_tbl = mysqli_prepare($con, "SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?");
 mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
 mysqli_stmt_execute($stmt_tbl);
 $result_tbl = mysqli_stmt_get_result($stmt_tbl);
