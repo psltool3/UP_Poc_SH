@@ -10,10 +10,15 @@ while ($row = mysqli_fetch_array($result)) {
 	$id = $row["id"];
 }
 
-$query = "SELECT rolled_out FROM optimised_table_leg1 WHERE id='$id'";
-$result = mysqli_query($con, $query);
+$stmt_ro = mysqli_prepare($con, "SELECT rolled_out FROM optimised_table_leg1 WHERE id = ?");
+$result = false;
+if ($stmt_ro) {
+	mysqli_stmt_bind_param($stmt_ro, "s", $id);
+	mysqli_stmt_execute($stmt_ro);
+	$result = mysqli_stmt_get_result($stmt_ro);
+}
 $rolled_out = "0";
-while ($row = mysqli_fetch_array($result)) {
+while ($result && ($row = mysqli_fetch_array($result))) {
 	$rolled_out = $row["rolled_out"];
 }
 ?>
@@ -1007,8 +1012,23 @@ while ($row = mysqli_fetch_array($result)) {
 				var date = data[0].day;
 				var lastUpdated = data[0].last_updated;
 
-				var resultString = "Optimised Data for Year <b>" + year + "</b> and Month <b>" + month + "</b>, date <b>" + date + "</b>. Last updated at <b>" + lastUpdated + "</b>";
-				document.getElementById("mainheading_big").innerHTML = resultString;
+				var heading = document.getElementById("mainheading_big");
+				if (heading) {
+					heading.textContent = "";
+					var appendBold = function (text) {
+						var b = document.createElement("b");
+						b.textContent = text;
+						heading.appendChild(b);
+					};
+					heading.appendChild(document.createTextNode("Optimised Data for Year "));
+					appendBold(year);
+					heading.appendChild(document.createTextNode(" and Month "));
+					appendBold(month);
+					heading.appendChild(document.createTextNode(", date "));
+					appendBold(date);
+					heading.appendChild(document.createTextNode(". Last updated at "));
+					appendBold(lastUpdated);
+				}
 
 				// Clear existing options
 				dropdown.innerHTML = '';

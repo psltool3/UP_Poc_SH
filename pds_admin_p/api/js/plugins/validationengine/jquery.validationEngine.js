@@ -164,10 +164,9 @@
 				if (options.prettySelect && field.is(":hidden"))
 				  field = form.find("#" + options.usePrefix + field.attr('id') + options.useSuffix);
 				var prompt = methods._getPrompt(field);
-				var promptText = $(prompt).find(".formErrorContent").html();
 
 				if(prompt)
-					methods._updatePrompt(field, $(prompt), promptText, undefined, false, options, noAnimation);
+					methods._updatePrompt(field, $(prompt), undefined, undefined, false, options, noAnimation);
 			});
 			return this;
 		},
@@ -479,7 +478,7 @@
 							var value = json[i];
 
 							var errorFieldId = value[0];
-							var errorField = $($("#" + errorFieldId)[0]);
+							var errorField = methods._getElementByIdSafe(errorFieldId);
 
 							// make sure we found the element
 							if (errorField.length == 1) {
@@ -1460,7 +1459,7 @@
 						 // asynchronously called on success, data is the json answer from the server
 						 var errorFieldId = json[0];
 						 //var errorField = $($("#" + errorFieldId)[0]);
-						 var errorField = $("#"+ errorFieldId).eq(0);
+						 var errorField = methods._getElementByIdSafe(errorFieldId);
 
 						 // make sure we found the element
 						 if (errorField.length == 1) {
@@ -1594,6 +1593,36 @@
 		* @param {boolean} ajaxed - use to mark fields than being validated with ajax
 		* @param {Map} options user options
 		*/
+		_getElementByIdSafe: function(id) {
+			if (typeof id !== "string" || !id) return $();
+			var nodes = document.getElementsByTagName("*");
+			for (var i = 0; i < nodes.length; i++) {
+				if (nodes[i].id === id) {
+					return $(nodes[i]);
+				}
+			}
+			return $();
+		},
+		_setPromptText: function(contentEl, promptText) {
+			if (!contentEl || !contentEl.length) return;
+			var el = contentEl[0];
+			while (el.firstChild) {
+				el.removeChild(el.firstChild);
+			}
+			if (promptText == null) return;
+			var lines = String(promptText).split(/<br\s*\/?>/i);
+			for (var i = 0; i < lines.length; i++) {
+				if (i === lines.length - 1 && lines[i] === "") {
+					break;
+				}
+				if (i > 0) {
+					el.appendChild(document.createElement("br"));
+				}
+				var lineSpan = document.createElement("span");
+				lineSpan.textContent = lines[i];
+				el.appendChild(lineSpan);
+			}
+		},
 		_buildPrompt: function(field, promptText, type, ajaxed, options) {
 
 			// create the prompt
@@ -1618,7 +1647,8 @@
 				prompt.addClass("ajaxed");
 
 			// create the prompt content
-			var promptContent = $('<div>').addClass("formErrorContent").html(promptText).appendTo(prompt);
+			var promptContent = $('<div>').addClass("formErrorContent").appendTo(prompt);
+			methods._setPromptText(promptContent, promptText);
 
 			// determine position type
 			var positionType=field.data("promptPosition") || options.promptPosition;
@@ -1732,7 +1762,9 @@
 				else
 					prompt.removeClass("ajaxed");
 
-				prompt.find(".formErrorContent").html(promptText);
+				if (promptText !== undefined) {
+					methods._setPromptText(prompt.find(".formErrorContent"), promptText);
+				}
 
 				var pos = methods._calculatePosition(field, prompt, options);
 				var css = {"top": pos.callerTopPosition,
@@ -1770,11 +1802,20 @@
 		* @return undefined or the error prompt (jqObject)
 		*/
 		_getPrompt: function(field) {
-				var formId = $(field).closest('form, .validationEngineContainer').attr('id');
+			if (!field || !field.length) return;
+			var formId = field.closest('form, .validationEngineContainer').attr('id');
 			var className = methods._getClassName(field.attr("id")) + "formError";
-				var match = $("." + methods._escapeExpression(className) + '.parentForm' + methods._getClassName(formId))[0];
-			if (match)
-			return $(match);
+			var parentClass = "parentForm" + methods._getClassName(formId);
+			var candidates = document.getElementsByClassName("formError");
+			for (var i = 0; i < candidates.length; i++) {
+				var cls = candidates[i].className;
+				if (typeof cls === "string") {
+					var padded = " " + cls + " ";
+					if (padded.indexOf(" " + className + " ") !== -1 && padded.indexOf(" " + parentClass + " ") !== -1) {
+						return $(candidates[i]);
+					}
+				}
+			}
 		},
 		/**
 		  * Returns the escapade classname

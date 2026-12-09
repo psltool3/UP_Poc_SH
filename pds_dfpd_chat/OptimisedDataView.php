@@ -3,7 +3,7 @@ require('util/Connection.php');
 require('util/SessionCheck.php');
 require('Header.php');
 
-$id = $_POST['id'];
+$id = preg_replace('/[^a-zA-Z0-9_]/', '', (string)($_POST['id'] ?? ''));
 if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
     $tablename = "optimiseddata_leg1_".$id;
 } else {
@@ -11,6 +11,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 }
 
 ?>
+<input type="hidden" id="view_tablename" value="<?php echo htmlspecialchars($tablename, ENT_QUOTES, 'UTF-8'); ?>" />
 <style>
 
 		body {
@@ -198,7 +199,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		
 		document.getElementById('downloadCSV').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				var district = document.getElementById('district').value;
 				const csvResponse = await fetch('api/DownloadOptimalDataOptimised.php?format=csv&tableName='+tableName+'&district='+district);
 				const csvBlob = await csvResponse.blob();
@@ -211,7 +212,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading XLSX
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				var district = document.getElementById('district').value;
 				const excelResponse = await fetch('api/DownloadOptimalDataOptimised.php?format=xlsx&tableName='+tableName+'&district='+district);
 				const excelBlob = await excelResponse.blob();
@@ -224,7 +225,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading PDF
 		/*document.getElementById('downloadPDF').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';	
+				var tableName = document.getElementById('view_tablename').value;	
 				const pdfResponse = await fetch('api/DownloadOptimalDataOptimised.php?format=pdf&tableName='+tableName);
 				const pdfBlob = await pdfResponse.blob();
 
@@ -264,7 +265,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 				}
 			}
 			
-			var dataString = "district=" + district + "&tablename=" + "<?php echo $tablename ?>";
+			var dataString = "district=" + encodeURIComponent(district) + "&tablename=" + encodeURIComponent(document.getElementById('view_tablename').value);
 			
 			$.ajax({
 				type: "POST",

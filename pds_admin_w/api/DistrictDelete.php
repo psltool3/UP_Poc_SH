@@ -28,24 +28,43 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
-$dbHashedPassword = $row['password'];
+$dbHashedPassword = $row ? $row['password'] : '';
 if(password_verify($person->getPassword(), $dbHashedPassword)){
+	$dId = $_POST['uid'];
 	$District = new District;
-	$District->setId($_POST['uid']);
+	$District->setId($dId);
 	
-	$log_query = $District->logname($District);
-	$log_result = mysqli_query($con,$log_query);
-	if ($log_result && $row = $log_result->fetch_assoc()) {
-		$log_name =  $row['name'];
+	$log_name = "";
+	$stmtLog = mysqli_prepare($con, "SELECT name FROM Districts WHERE id=?");
+	if ($stmtLog) {
+		mysqli_stmt_bind_param($stmtLog, "s", $dId);
+		mysqli_stmt_execute($stmtLog);
+		$log_result = mysqli_stmt_get_result($stmtLog);
+		if ($log_result && ($rowLog = $log_result->fetch_assoc())) {
+			$log_name = $rowLog['name'];
+		}
+		mysqli_stmt_close($stmtLog);
 	}
 
-	$query = $District->delete($District);
-
-	mysqli_query($con,$query);
+	$stmtDel = mysqli_prepare($con, "DELETE FROM Districts WHERE id=?");
+	if ($stmtDel) {
+		mysqli_stmt_bind_param($stmtDel, "s", $dId);
+		mysqli_stmt_execute($stmtDel);
+		mysqli_stmt_close($stmtDel);
+	}
 	mysqli_close($con);
 	
 	$filteredPost = $_POST;

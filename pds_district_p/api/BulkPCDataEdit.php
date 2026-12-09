@@ -2,10 +2,10 @@
 require('../util/Connection.php');
 require('../structures/PC.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 ini_set('max_execution_time', 3000);
 require('../util/Logger.php');
-session_start();
 require('../util/Security.php');
 require ('../util/Encryption.php');
 
@@ -151,11 +151,20 @@ try{
                     $PC->setId($column[$id]);
                     $PC->setPaddy($column[$paddy]);
                     $PC->setActive($column[$active]);
-                    $query_check = $PC->checkEdit($PC);
-                    $query_result = mysqli_query($con, $query_check);
-                    $numrows = mysqli_num_rows($query_result);
+                    $checkId = $PC->getId();
+                    $numrows = 0;
+                    $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM pc WHERE LOWER(PC_ID)=LOWER(?)");
+                    if ($stmtCheck) {
+                        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+                        mysqli_stmt_execute($stmtCheck);
+                        $query_result = mysqli_stmt_get_result($stmtCheck);
+                        if ($query_result) {
+                            $numrows = mysqli_num_rows($query_result);
+                        }
+                        mysqli_stmt_close($stmtCheck);
+                    }
                     if($numrows==0){
-                        echo "Error : in loading data as PC id doesn't exist : ".$column[$id];
+                        echo "Error : in loading data as PC id doesn't exist : ".htmlspecialchars((string)$column[$id], ENT_QUOTES, 'UTF-8');
                         echo "</br>";
                         $redirect = 0;
                     }
@@ -239,17 +248,37 @@ try{
                     $PC->setId($column[$id]);
                     $PC->setPaddy($column[$paddy]);
                     $PC->setActive($column[$active]);
-                    $query_check = $PC->checkEdit($PC);
-                    $query_result = mysqli_query($con, $query_check);
-                    $numrows = mysqli_num_rows($query_result);
+                    $checkId2 = $PC->getId();
+                    $numrows = 0;
+                    $stmtCheck2 = mysqli_prepare($con, "SELECT 1 FROM pc WHERE LOWER(PC_ID)=LOWER(?)");
+                    if ($stmtCheck2) {
+                        mysqli_stmt_bind_param($stmtCheck2, "s", $checkId2);
+                        mysqli_stmt_execute($stmtCheck2);
+                        $query_result = mysqli_stmt_get_result($stmtCheck2);
+                        if ($query_result) {
+                            $numrows = mysqli_num_rows($query_result);
+                        }
+                        mysqli_stmt_close($stmtCheck2);
+                    }
                     if($numrows==0){
-                        echo "Error : in loading data as PC id doesn't exist : ".$column[$id];
+                        echo "Error : in loading data as PC id doesn't exist : ".htmlspecialchars((string)$column[$id], ENT_QUOTES, 'UTF-8');
                         echo "</br>";
                         $redirect = 0;
                     }
                     writeLog("User ->" ." PC Edit -> ". $_SESSION['district_user'] . "| " . $PC->getName());
-                    $query_update = $PC->updateEdit($PC);
-                    mysqli_query($con, $query_update);
+                    $pDistrict = $PC->getDistrict();
+                    $pName = $PC->getName();
+                    $pLat = $PC->getLatitude();
+                    $pLon = $PC->getLongitude();
+                    $pPaddy = $PC->getPaddy();
+                    $pActive = $PC->getActive();
+                    $pId = $PC->getId();
+                    $stmtUpdate = mysqli_prepare($con, "UPDATE pc SET PC_District = ?, PC_Name = ?, PC_Lat = ?, PC_Long = ?, PC_Paddy = ?, active = ? WHERE PC_ID = ?");
+                    if ($stmtUpdate) {
+                        mysqli_stmt_bind_param($stmtUpdate, "sssssss", $pDistrict, $pName, $pLat, $pLon, $pPaddy, $pActive, $pId);
+                        mysqli_stmt_execute($stmtUpdate);
+                        mysqli_stmt_close($stmtUpdate);
+                    }
                 }
                 else{
                     for($j=0;$j<count($column);$j++){

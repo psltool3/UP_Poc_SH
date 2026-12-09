@@ -120,12 +120,12 @@ class Warehouse
 
     function insert(Warehouse $warehouse)
     {
-        return "INSERT INTO warehouse (district, name, id, agency_name, warehousetype, latitude, longitude, Warehouse_Capacity_Available, uniqueid, active) VALUES ('" . $warehouse->getDistrict() . "','" . $warehouse->getName() . "','" . $warehouse->getId() . "','" . $warehouse->getAgencyName() . "','" . $warehouse->getWarehousetype() . "','" . $warehouse->getLatitude() . "','" . $warehouse->getLongitude() . "','" . $warehouse->getWarehouseCapacityAvailable() . "','" . $warehouse->getUniqueid() . "','" . $warehouse->getActive() . "')";
+        return "INSERT INTO warehouse (district, name, id, agency_name, warehousetype, latitude, longitude, Warehouse_Capacity_Available, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(Warehouse $warehouse)
     {
-        return "DELETE FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "DELETE FROM warehouse WHERE uniqueid=?";
     }
 
     function deleteall(Warehouse $warehouse)
@@ -135,37 +135,37 @@ class Warehouse
 
     function deletealldistrict(Warehouse $warehouse, $district)
     {
-        return "DELETE FROM warehouse WHERE LOWER(district)=LOWER('" . $district . "')";
+        return "DELETE FROM warehouse WHERE LOWER(district)=LOWER(?)";
     }
 
     function logname(Warehouse $warehouse)
     {
-        return "SELECT name FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "SELECT name FROM warehouse WHERE uniqueid=?";
     }
 
     function check(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "SELECT * FROM warehouse WHERE uniqueid=?";
     }
 
     function checkInsert(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('" . $warehouse->getId() . "')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 
     function checkEdit(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('" . $warehouse->getId() . "')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(Warehouse $warehouse)
     {
-        return "UPDATE warehouse SET district = '" . $warehouse->getDistrict() . "',name = '" . $warehouse->getName() . "',id = '" . $warehouse->getId() . "',agency_name = '" . $warehouse->getAgencyName() . "',warehousetype = '" . $warehouse->getWarehousetype() . "',latitude = '" . $warehouse->getLatitude() . "',longitude = '" . $warehouse->getLongitude() . "',Warehouse_Capacity_Available = '" . $warehouse->getWarehouseCapacityAvailable() . "',active = '" . $warehouse->getActive() . "' WHERE uniqueid = '" . $warehouse->getUniqueid() . "'";
+        return "UPDATE warehouse SET district = ?,name = ?,id = ?,agency_name = ?,warehousetype = ?,latitude = ?,longitude = ?,Warehouse_Capacity_Available = ?,active = ? WHERE uniqueid = ?";
     }
 
     function updateEdit(Warehouse $warehouse)
     {
-        return "UPDATE warehouse SET district = '" . $warehouse->getDistrict() . "',name = '" . $warehouse->getName() . "',agency_name = '" . $warehouse->getAgencyName() . "',warehousetype = '" . $warehouse->getWarehousetype() . "',latitude = '" . $warehouse->getLatitude() . "',longitude = '" . $warehouse->getLongitude() . "',Warehouse_Capacity_Available = '" . $warehouse->getWarehouseCapacityAvailable() . "',active = '" . $warehouse->getActive() . "' WHERE id = '" . $warehouse->getId() . "'";
+        return "UPDATE warehouse SET district = ?,name = ?,agency_name = ?,warehousetype = ?,latitude = ?,longitude = ?,Warehouse_Capacity_Available = ?,active = ? WHERE id = ?";
     }
 }
 

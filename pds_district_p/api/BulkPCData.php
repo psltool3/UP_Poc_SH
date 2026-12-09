@@ -2,6 +2,7 @@
 require('../util/Connection.php');
 require('../structures/PC.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 require('../util/Logger.php');
 require('../util/Security.php');
@@ -9,7 +10,6 @@ require('../util/Encryption.php');
 
 $nonceValue = 'nonce_value';
 ini_set('max_execution_time', 3000);
-session_start();
 require('Header.php');
 
 /* ================= HEADER MAPPING ================= */
@@ -165,10 +165,24 @@ while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
     if ($i > 0) {
         $PC = new PC();
 
-        do {
+        while (true) {
             $uniqueid = substr(uniqid("PC_"), 0, 15);
             $PC->setUniqueid($uniqueid);
-        } while (mysqli_num_rows(mysqli_query($con, $PC->check($PC))) > 0);
+            $numCheck = 0;
+            $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM pc WHERE uniqueid=?");
+            if ($stmtCheck) {
+                mysqli_stmt_bind_param($stmtCheck, "s", $uniqueid);
+                mysqli_stmt_execute($stmtCheck);
+                $resCheck = mysqli_stmt_get_result($stmtCheck);
+                if ($resCheck) {
+                    $numCheck = mysqli_num_rows($resCheck);
+                }
+                mysqli_stmt_close($stmtCheck);
+            }
+            if ($numCheck == 0) {
+                break;
+            }
+        }
 
         $PC->setDistrict(ucwords(strtolower($column[$district])));
         $PC->setName($column[$name]);
@@ -178,11 +192,37 @@ while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
         $PC->setPaddy($column[$paddy]);
         $PC->setActive($column[$active]);
 
-        if (mysqli_num_rows(mysqli_query($con, $PC->checkInsert($PC))) == 0) {
-            mysqli_query($con, $PC->insert($PC));
+        $numInsertCheck = 0;
+        $checkId = $PC->getId();
+        $stmtInsertCheck = mysqli_prepare($con, "SELECT 1 FROM pc WHERE LOWER(PC_ID)=LOWER(?)");
+        if ($stmtInsertCheck) {
+            mysqli_stmt_bind_param($stmtInsertCheck, "s", $checkId);
+            mysqli_stmt_execute($stmtInsertCheck);
+            $resInsertCheck = mysqli_stmt_get_result($stmtInsertCheck);
+            if ($resInsertCheck) {
+                $numInsertCheck = mysqli_num_rows($resInsertCheck);
+            }
+            mysqli_stmt_close($stmtInsertCheck);
+        }
+
+        if ($numInsertCheck == 0) {
+            $pDistrict = $PC->getDistrict();
+            $pName = $PC->getName();
+            $pId = $PC->getId();
+            $pLat = $PC->getLatitude();
+            $pLon = $PC->getLongitude();
+            $pPaddy = $PC->getPaddy();
+            $pUid = $PC->getUniqueid();
+            $pActive = $PC->getActive();
+            $stmtInsert = mysqli_prepare($con, "INSERT INTO pc (PC_District, PC_Name, PC_ID, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            if ($stmtInsert) {
+                mysqli_stmt_bind_param($stmtInsert, "ssssssss", $pDistrict, $pName, $pId, $pLat, $pLon, $pPaddy, $pUid, $pActive);
+                mysqli_stmt_execute($stmtInsert);
+                mysqli_stmt_close($stmtInsert);
+            }
             writeLog("PC Added -> ".$PC->getName()." by ".$_SESSION['district_user']);
         } else {
-            echo "Error : PC ID ".$PC->getId()." already exists<br>";
+            echo "Error : PC ID ".htmlspecialchars((string)$PC->getId(), ENT_QUOTES, 'UTF-8')." already exists<br>";
         }
     }
     $i++;

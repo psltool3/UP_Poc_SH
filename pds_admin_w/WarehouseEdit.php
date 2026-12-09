@@ -10,9 +10,18 @@ if (isset($_POST['uid'])) {
 } else if (isset($_GET['id'])) {
     $Warehouse->setUniqueid($_GET['id']);
 }
-$query = $Warehouse->check($Warehouse);
-$result = mysqli_query($con, $query);
-$row = mysqli_fetch_array($result);
+$uid = $Warehouse->getUniqueid();
+$row = null;
+$stmt = mysqli_prepare($con, "SELECT * FROM warehouse WHERE uniqueid=?");
+if ($stmt) {
+    mysqli_stmt_bind_param($stmt, "s", $uid);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    if ($result) {
+        $row = mysqli_fetch_array($result);
+    }
+    mysqli_stmt_close($stmt);
+}
 
 if (!$row) {
     echo "Error: Warehouse not found.";

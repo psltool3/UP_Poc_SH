@@ -86,14 +86,17 @@ require('Header.php');
                                 $result = mysqli_query($con, $query);
                                 $numrows = mysqli_num_rows($result);
                                 while ($row = mysqli_fetch_array($result)) {
-                                    $temp_id = (string) $row['id'];
-                                    echo "<tr><td>{$row['day']}</td>" .
-                                        "<td>{$row['month']}</td>" .
-                                        "<td>{$row['year']}</td>" .
-                                        "<td> <button class='btn btn-info btn-rounded' onclick=\"mill_open('{$temp_id}')\">View Mills</button></td>" .
-                                        "<td> <button class='btn btn-warning btn-rounded' onclick=\"warehouse_open('{$temp_id}')\">View Warehouses</button></td>" .
-                                        "<td> <button class='btn btn-danger btn-rounded' onclick=\"optimised_open('{$temp_id}')\">View Data</button></td>" .
-                                        "<td> <button class='btn btn-danger btn-rounded' onclick=\"generate_report('{$temp_id}')\">View Report</button></td></tr>";
+                                    $temp_id = htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8');
+                                    $esc = function ($val) {
+                                        return htmlspecialchars((string) ($val ?? ''), ENT_QUOTES, 'UTF-8');
+                                    };
+                                    echo "<tr><td>" . $esc($row['day']) . "</td>" .
+                                        "<td>" . $esc($row['month']) . "</td>" .
+                                        "<td>" . $esc($row['year']) . "</td>" .
+                                        "<td> <button class='btn btn-info btn-rounded' data-id='{$temp_id}' onclick=\"mill_open(this.getAttribute('data-id'))\">View Mills</button></td>" .
+                                        "<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"warehouse_open(this.getAttribute('data-id'))\">View Warehouses</button></td>" .
+                                        "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"optimised_open(this.getAttribute('data-id'))\">View Data</button></td>" .
+                                        "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"generate_report(this.getAttribute('data-id'))\">View Report</button></td></tr>";
                                 }
 
                                 ?>

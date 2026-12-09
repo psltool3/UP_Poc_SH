@@ -1710,9 +1710,13 @@ d3 = function() {
       var o;
       return dsv.parseRows(text, function(row, i) {
         if (o) return o(row, i - 1);
-        var a = new Function("d", "return {" + row.map(function(name, i) {
-          return JSON.stringify(name) + ": d[" + i + "]";
-        }).join(",") + "}");
+        var a = function(headers) {
+          return function(d) {
+            var obj = {};
+            for (var j = 0; j < headers.length; j++) obj[headers[j]] = d[j];
+            return obj;
+          };
+        }(row);
         o = f ? function(row, i) {
           return f(a(row), i);
         } : a;
@@ -8422,9 +8426,11 @@ d3 = function() {
     return d3.xhr(url, "text/html", callback).response(d3_html);
   };
   function d3_html(request) {
-    var range = d3_document.createRange();
-    range.selectNode(d3_document.body);
-    return range.createContextualFragment(request.responseText);
+    var fragment = d3_document.createDocumentFragment();
+    if (request && request.responseText != null) {
+      fragment.appendChild(d3_document.createTextNode(request.responseText));
+    }
+    return fragment;
   }
   d3.xml = function() {
     return d3.xhr.apply(d3, arguments).response(d3_xml);

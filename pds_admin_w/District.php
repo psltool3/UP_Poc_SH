@@ -63,12 +63,11 @@ require('Header.php');
 										while($row = mysqli_fetch_array($result))
 										{
 
-											$temp_id = (string)$row['id'];
-											$name = $row['name'];
-
-											echo "<tr><td>{$row['name']}</td>".
-											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry('{$temp_id}')\">Edit</button></td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_entry('{$temp_id}')\">Delete</button></td></tr>";
+											$temp_id = htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8');
+											$name = htmlspecialchars((string)($row['name'] ?? ''), ENT_QUOTES, 'UTF-8');
+											echo "<tr><td>{$name}</td>" .
+											 "<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"edit_entry(this.getAttribute('data-id'))\">Edit</button></td>" .
+											 "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"delete_entry(this.getAttribute('data-id'))\">Delete</button></td></tr>";
 
 										}
 

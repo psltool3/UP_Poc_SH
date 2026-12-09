@@ -49,13 +49,19 @@ if (empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
 
 $tablename = "optimiseddata_" . $id;
 
+$validTable = null;
 $stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
-$stmt_tbl->bind_param("s", $tablename);
-$stmt_tbl->execute();
-$result = $stmt_tbl->get_result();
-
-if (!$result || $result->num_rows == 0) {
+if ($stmt_tbl) {
+	$stmt_tbl->bind_param("s", $tablename);
+	$stmt_tbl->execute();
+	$result = $stmt_tbl->get_result();
+	if ($result && ($tblRow = $result->fetch_row())) {
+		$validTable = $tblRow[0];
+	}
 	$stmt_tbl->close();
+}
+
+if (!$validTable) {
 	$resultarray = [];
 	$resultarray["totalids"] = 0;
 	$resultarray["totalidsreviewed"] = 0;
@@ -64,21 +70,20 @@ if (!$result || $result->num_rows == 0) {
 	echo json_encode($resultarray);
 	exit();
 }
-$stmt_tbl->close();
 
-$query = "SELECT from_district FROM `" . $tablename . "` WHERE 1";
+$query = "SELECT from_district FROM `" . $validTable . "` WHERE 1";
 $result = mysqli_query($con, $query);
 $totalids = mysqli_num_rows($result);
 
-$query = "SELECT approve_district FROM `" . $tablename . "` WHERE (approve_district='yes' OR approve_district='no' OR approve_district='same')";
+$query = "SELECT approve_district FROM `" . $validTable . "` WHERE (approve_district='yes' OR approve_district='no' OR approve_district='same')";
 $result = mysqli_query($con, $query);
 $totalidsreviewed = mysqli_num_rows($result);
 
-$query = "SELECT new_id_district FROM `" . $tablename . "` WHERE (approve_admin='no') OR (approve_district='yes' AND approve_admin='yes')";
+$query = "SELECT new_id_district FROM `" . $validTable . "` WHERE (approve_admin='no') OR (approve_district='yes' AND approve_admin='yes')";
 $result = mysqli_query($con, $query);
 $totalidsrequested = mysqli_num_rows($result);
 
-$query = "SELECT approve_admin FROM " . $tablename . " WHERE approve_admin='yes'";
+$query = "SELECT approve_admin FROM `" . $validTable . "` WHERE approve_admin='yes'";
 $result = mysqli_query($con,$query);
 $totalidsapproved = mysqli_num_rows($result);
 							

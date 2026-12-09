@@ -9,7 +9,8 @@ require('../util/Logger.php');
 $nonceValue = 'nonce_value';
 
 if (!SessionCheck()) {
-    return;
+    http_response_code(403);
+    exit("Unauthorized access.");
 }
 
 $mapData = [
@@ -53,8 +54,12 @@ if ($numrows > 0) {
     }
 }
 
-// Display column names as first row 
-$excelData = implode(",", array_values($columns)) . "\n";
+// Headers for download 
+header("Content-Type: text/csv; charset=utf-8");
+header("Content-Disposition: attachment; filename=\"$fileName\"");
+
+$output = fopen('php://output', 'w');
+fputcsv($output, array_values($columns));
 
 // Get records from the database 
 $query = "SELECT * FROM warehouse WHERE 1 ORDER BY district";
@@ -64,20 +69,12 @@ if (mysqli_num_rows($result) > 0) {
         $lineData = array();
         foreach ($columns as $header) {
             $columnName = $mapData[$header];
-            $value = $row[$columnName];
-            filterData($value);
-            array_push($lineData, $value);
+            $lineData[] = $row[$columnName] ?? '';
         }
-        $excelData .= implode(",", array_values($lineData)) . "\n";
+        fputcsv($output, $lineData);
     }
 }
-
-// Headers for download 
-header("Content-Type: application/vnd.ms-excel");
-header("Content-Disposition: attachment; filename=\"$fileName\"");
-
-// Render excel data 
-echo $excelData;
+fclose($output);
 
 exit();
 

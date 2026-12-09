@@ -274,8 +274,10 @@ else{
         <!-- END PAGE CONTAINER -->
 
 		<?php
-			echo "<script>setSelectedValue('type','$type'); </script>";
-			echo "<script>setSelectedValue('warehousetype','$warehousetype'); </script>";
+			echo "<span class=\"selected-value-init\" data-target=\"type\" data-value=\"" . htmlspecialchars((string)$type, ENT_QUOTES, 'UTF-8') . "\" style=\"display:none\"></span>";
+			?><script>(function(){var items=document.getElementsByClassName('selected-value-init');for(var i=0;i<items.length;i++){setSelectedValue(items[i].getAttribute('data-target'),items[i].getAttribute('data-value'));}})();</script><?php
+			echo "<span class=\"selected-value-init\" data-target=\"warehousetype\" data-value=\"" . htmlspecialchars((string)$warehousetype, ENT_QUOTES, 'UTF-8') . "\" style=\"display:none\"></span>";
+			?><script>(function(){var items=document.getElementsByClassName('selected-value-init');for(var i=0;i<items.length;i++){setSelectedValue(items[i].getAttribute('data-target'),items[i].getAttribute('data-value'));}})();</script><?php
 			
 		?>
 
@@ -302,7 +304,8 @@ else{
 		<?php
 			require('DistrictAutocomplete.php');
 			
-			echo "<script>setSelectedValue('district','$district'); </script>";
+			echo "<span class=\"selected-value-init\" data-target=\"district\" data-value=\"" . htmlspecialchars((string)$district, ENT_QUOTES, 'UTF-8') . "\" style=\"display:none\"></span>";
+			?><script>(function(){var items=document.getElementsByClassName('selected-value-init');for(var i=0;i<items.length;i++){setSelectedValue(items[i].getAttribute('data-target'),items[i].getAttribute('data-value'));}})();</script><?php
 		?>
 		
 		<script>

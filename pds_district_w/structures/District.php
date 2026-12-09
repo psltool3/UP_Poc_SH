@@ -55,19 +55,19 @@ class District{
 
     function insert(District $District){
 
-        return "INSERT INTO Districts(id,name) VALUES ('".$District->getId()."','".$District->getName()."')";
+        return "INSERT INTO Districts(id,name) VALUES (?,?)";
 
     }
 
     function delete(District $District){
 
-        return "DELETE FROM Districts WHERE id='".$District->getId()."'";
+        return "DELETE FROM Districts WHERE id=?";
 
     }
 
     function update(District $District){
 
-      return  "UPDATE Districts SET name='".$District->getName()."' WHERE id = '".$District->getId()."'";
+      return  "UPDATE Districts SET name=? WHERE id = ?";
 
     }
 

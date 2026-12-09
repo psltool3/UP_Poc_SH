@@ -170,11 +170,11 @@ class MillReplica {
     }
 
     function insert(MillReplica $mill_replica){
-        return "INSERT INTO mill_replica (district, to_district, name, id, type, latitude, longitude, incoming_min_mota, incoming_min_patla, incoming_min_saran, outgoing_min_mota, outgoing_min_patla, outgoing_min_saran, milling_capacity, milling_capacity1, milling_capacity2, uniqueid, active) VALUES ('".$mill_replica->getDistrict()."','".$mill_replica->getToDistrict()."','".$mill_replica->getName()."','".$mill_replica->getId()."','".$mill_replica->getType()."','".$mill_replica->getLatitude()."','".$mill_replica->getLongitude()."','".$mill_replica->getIncomingMinMota()."','".$mill_replica->getIncomingMinPatla()."','".$mill_replica->getIncomingMinSaran()."','".$mill_replica->getOutgoingMinMota()."','".$mill_replica->getOutgoingMinPatla()."','".$mill_replica->getOutgoingMinSaran()."','".$mill_replica->getMillingCapacity()."','".$mill_replica->getMillingCapacity1()."','".$mill_replica->getMillingCapacity2()."','".$mill_replica->getUniqueid()."','".$mill_replica->getActive()."')";
+        return "INSERT INTO mill_replica (district, to_district, name, id, type, latitude, longitude, incoming_min_mota, incoming_min_patla, incoming_min_saran, outgoing_min_mota, outgoing_min_patla, outgoing_min_saran, milling_capacity, milling_capacity1, milling_capacity2, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(MillReplica $mill_replica){
-        return "DELETE FROM mill_replica WHERE uniqueid='".$mill_replica->getUniqueid()."'";
+        return "DELETE FROM mill_replica WHERE uniqueid=?";
     }
 
     function deleteall(MillReplica $mill_replica){
@@ -182,27 +182,27 @@ class MillReplica {
     }
 
     function logname(MillReplica $mill_replica){
-        return "SELECT name FROM mill_replica WHERE uniqueid='".$mill_replica->getUniqueid()."'";
+        return "SELECT name FROM mill_replica WHERE uniqueid=?";
     }
 
     function check(MillReplica $mill_replica){
-        return "SELECT * FROM mill_replica WHERE uniqueid='".$mill_replica->getUniqueid()."'";
+        return "SELECT * FROM mill_replica WHERE uniqueid=?";
     }
 
     function checkInsert(MillReplica $mill_replica){
-        return "SELECT * FROM mill_replica WHERE LOWER(id)=LOWER('".$mill_replica->getId()."')";
+        return "SELECT * FROM mill_replica WHERE LOWER(id)=LOWER(?)";
     }
 
     function checkEdit(MillReplica $mill_replica){
-        return "SELECT * FROM mill_replica WHERE LOWER(id)=LOWER('".$mill_replica->getId()."')";
+        return "SELECT * FROM mill_replica WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(MillReplica $mill_replica){
-        return "UPDATE mill_replica SET district = '".$mill_replica->getDistrict()."',to_district = '".$mill_replica->getToDistrict()."',name = '".$mill_replica->getName()."',id = '".$mill_replica->getId()."',type = '".$mill_replica->getType()."',latitude = '".$mill_replica->getLatitude()."',longitude = '".$mill_replica->getLongitude()."',incoming_min_mota = '".$mill_replica->getIncomingMinMota()."',incoming_min_patla = '".$mill_replica->getIncomingMinPatla()."',incoming_min_saran = '".$mill_replica->getIncomingMinSaran()."',outgoing_min_mota = '".$mill_replica->getOutgoingMinMota()."',outgoing_min_patla = '".$mill_replica->getOutgoingMinPatla()."',outgoing_min_saran = '".$mill_replica->getOutgoingMinSaran()."',milling_capacity = '".$mill_replica->getMillingCapacity()."',milling_capacity1 = '".$mill_replica->getMillingCapacity1()."',milling_capacity2 = '".$mill_replica->getMillingCapacity2()."',active = '".$mill_replica->getActive()."' WHERE uniqueid = '".$mill_replica->getUniqueid()."'";
+        return "UPDATE mill_replica SET district = ?,to_district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,incoming_min_mota = ?,incoming_min_patla = ?,incoming_min_saran = ?,outgoing_min_mota = ?,outgoing_min_patla = ?,outgoing_min_saran = ?,milling_capacity = ?,milling_capacity1 = ?,milling_capacity2 = ?,active = ? WHERE uniqueid = ?";
     }
 
     function updateEdit(MillReplica $mill_replica){
-        return "UPDATE mill_replica SET district = '".$mill_replica->getDistrict()."',to_district = '".$mill_replica->getToDistrict()."',name = '".$mill_replica->getName()."',type = '".$mill_replica->getType()."',latitude = '".$mill_replica->getLatitude()."',longitude = '".$mill_replica->getLongitude()."',incoming_min_mota = '".$mill_replica->getIncomingMinMota()."',incoming_min_patla = '".$mill_replica->getIncomingMinPatla()."',incoming_min_saran = '".$mill_replica->getIncomingMinSaran()."',outgoing_min_mota = '".$mill_replica->getOutgoingMinMota()."',outgoing_min_patla = '".$mill_replica->getOutgoingMinPatla()."',outgoing_min_saran = '".$mill_replica->getOutgoingMinSaran()."',milling_capacity = '".$mill_replica->getMillingCapacity()."',milling_capacity1 = '".$mill_replica->getMillingCapacity1()."',milling_capacity2 = '".$mill_replica->getMillingCapacity2()."',active = '".$mill_replica->getActive()."' WHERE id = '".$mill_replica->getId()."'";
+        return "UPDATE mill_replica SET district = ?,to_district = ?,name = ?,type = ?,latitude = ?,longitude = ?,incoming_min_mota = ?,incoming_min_patla = ?,incoming_min_saran = ?,outgoing_min_mota = ?,outgoing_min_patla = ?,outgoing_min_saran = ?,milling_capacity = ?,milling_capacity1 = ?,milling_capacity2 = ?,active = ? WHERE id = ?";
     }
 }
 

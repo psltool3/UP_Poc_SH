@@ -103,11 +103,11 @@ class PC {
     }
 	
 	    function insert(PC $pc){
-        return "INSERT INTO pc (PC_District, PC_Name, PC_ID, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES ('".$pc->getDistrict()."','".$pc->getName()."','".$pc->getId()."','".$pc->getLatitude()."','".$pc->getLongitude()."','".$pc->getPaddy()."','".$pc->getUniqueid()."','".$pc->getActive()."')";
+        return "INSERT INTO pc (PC_District, PC_Name, PC_ID, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES (?,?,?,?,?,?,?,?)";
     }
 
     function delete(PC $pc){
-        return "DELETE FROM pc WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "DELETE FROM pc WHERE uniqueid=?";
     }
 	
 	function deleteall(PC $pc){
@@ -116,28 +116,28 @@ class PC {
 	
 	function logname(PC $pc){
  
-        return "SELECT PC_Name as name FROM pc WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "SELECT PC_Name as name FROM pc WHERE uniqueid=?";
 
     }
 	
 	function check(PC $pc){
-        return "SELECT * FROM pc WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "SELECT * FROM pc WHERE uniqueid=?";
     }
 	
 	function checkInsert(PC $pc){
-        return "SELECT * FROM pc WHERE LOWER(PC_ID)=LOWER('".$pc->getId()."')";
+        return "SELECT * FROM pc WHERE LOWER(PC_ID)=LOWER(?)";
     }
 	
 	function checkEdit(PC $pc){
-        return "SELECT * FROM pc WHERE LOWER(PC_ID)=LOWER('".$pc->getId()."')";
+        return "SELECT * FROM pc WHERE LOWER(PC_ID)=LOWER(?)";
     }
 
     function update(PC $pc){
-      return  "UPDATE pc SET PC_District = '".$pc->getDistrict()."',PC_Name = '".$pc->getName()."',PC_ID = '".$pc->getId()."',PC_Lat = '".$pc->getLatitude()."',PC_Long = '".$pc->getLongitude()."',PC_Paddy = '".$pc->getPaddy()."',active = '".$pc->getActive()."' WHERE uniqueid = '".$pc->getUniqueid()."'";
+      return  "UPDATE pc SET PC_District = ?,PC_Name = ?,PC_ID = ?,PC_Lat = ?,PC_Long = ?,PC_Paddy = ?,active = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(PC $pc){
-      return  "UPDATE pc SET PC_District = '".$pc->getDistrict()."',PC_Name = '".$pc->getName()."',PC_Lat = '".$pc->getLatitude()."',PC_Long = '".$pc->getLongitude()."',PC_Paddy = '".$pc->getPaddy()."',active = '".$pc->getActive()."' WHERE PC_ID = '".$pc->getId()."'";
+      return  "UPDATE pc SET PC_District = ?,PC_Name = ?,PC_Lat = ?,PC_Long = ?,PC_Paddy = ?,active = ? WHERE PC_ID = ?";
     }
 }
 

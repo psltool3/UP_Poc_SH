@@ -28,30 +28,53 @@ if($_SESSION['district_user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$numrows = mysqli_num_rows($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+$numrows = 0;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$numrows = mysqli_num_rows($result);
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
-$dbHashedPassword = $row['password'];
+$dbHashedPassword = $row ? $row['password'] : '';
 if(password_verify($person->getPassword(), $dbHashedPassword)){
+	$uid = $_POST['uid'];
 	$Mill = new Mill;
-	$Mill->setUniqueid($_POST['uid']);
+	$Mill->setUniqueid($uid);
 
-	$query = $Mill->delete($Mill);
-
-	if($_POST['uid']=="all"){
-		$query = $Mill->deleteall($Mill);
+	$log_name = "all";
+	$stmtLog = mysqli_prepare($con, "SELECT name FROM mill WHERE uniqueid=?");
+	if ($stmtLog) {
+		mysqli_stmt_bind_param($stmtLog, "s", $uid);
+		mysqli_stmt_execute($stmtLog);
+		$log_result = mysqli_stmt_get_result($stmtLog);
+		if ($log_result && ($rowLog = $log_result->fetch_assoc())) {
+			$log_name = $rowLog['name'];
+		}
+		mysqli_stmt_close($stmtLog);
 	}
-	
-	$log_query = $Mill->logname($Mill);
-	$log_name= "all";
-	$log_result = mysqli_query($con,$log_query);
-	if ($log_result && $row = $log_result->fetch_assoc()) {
-		$log_name =  $row['name'];
-	}
 
-	mysqli_query($con,$query);
+	if ($uid == "all") {
+		$stmtDel = mysqli_prepare($con, "DELETE FROM mill WHERE 1");
+		if ($stmtDel) {
+			mysqli_stmt_execute($stmtDel);
+			mysqli_stmt_close($stmtDel);
+		}
+	} else {
+		$stmtDel = mysqli_prepare($con, "DELETE FROM mill WHERE uniqueid=?");
+		if ($stmtDel) {
+			mysqli_stmt_bind_param($stmtDel, "s", $uid);
+			mysqli_stmt_execute($stmtDel);
+			mysqli_stmt_close($stmtDel);
+		}
+	}
 	mysqli_close($con);
 	$filteredPost = $_POST;
 	unset($filteredPost['username'], $filteredPost['password']);

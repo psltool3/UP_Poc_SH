@@ -36,6 +36,7 @@ if(count($response)==0){
 }
 $response_data["data"] = $response;
 $response_data["message"] = $message;
-echo json_encode($response_data);
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode($response_data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 
 ?>

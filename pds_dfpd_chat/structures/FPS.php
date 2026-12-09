@@ -97,11 +97,11 @@ class FPS {
     }
 	
 	function insert(FPS $fps){
-        return "INSERT INTO fps (district, name, id, type, latitude, longitude, demand,demand_rice, uniqueid, active) VALUES ('".$fps->getDistrict()."','".$fps->getName()."','".$fps->getId()."','".$fps->getType()."','".$fps->getLatitude()."','".$fps->getLongitude()."','".$fps->getDemand()."','".$fps->getDemandrice()."','".$fps->getUniqueid()."','".$fps->getActive()."')";
+        return "INSERT INTO fps (district, name, id, type, latitude, longitude, demand,demand_rice, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(FPS $fps){
-        return "DELETE FROM fps WHERE uniqueid='".$fps->getUniqueid()."'";
+        return "DELETE FROM fps WHERE uniqueid=?";
     }
 	
 	function deleteall(FPS $fps){
@@ -110,28 +110,28 @@ class FPS {
 	
 	function logname(FPS $fps){
 
-        return "SELECT name FROM fps WHERE uniqueid='".$fps->getUniqueid()."'";
+        return "SELECT name FROM fps WHERE uniqueid=?";
 
     }
 	
 	function check(FPS $fps){
-        return "SELECT * FROM fps WHERE uniqueid='".$fps->getUniqueid()."'";
+        return "SELECT * FROM fps WHERE uniqueid=?";
     }
 	
 	function checkEdit(FPS $fps){
-        return "SELECT * FROM fps WHERE LOWER(id)=LOWER('".$fps->getId()."')";
+        return "SELECT * FROM fps WHERE LOWER(id)=LOWER(?)";
     }
 	
 	function checkInsert(FPS $fps){
-        return "SELECT * FROM fps WHERE LOWER(id)=LOWER('".$fps->getId()."')";
+        return "SELECT * FROM fps WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(FPS $fps){
-     return  "UPDATE fps SET district = '".$fps->getDistrict()."',name = '".$fps->getName()."',id = '".$fps->getId()."',type = '".$fps->getType()."',latitude = '".$fps->getLatitude()."',longitude = '".$fps->getLongitude()."',demand = '".$fps->getDemand()."',demand_rice = '".$fps->getDemandrice()."' WHERE uniqueid = '".$fps->getUniqueid()."'";
+     return  "UPDATE fps SET district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,demand = ?,demand_rice = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(FPS $fps){
-      return  "UPDATE fps SET district = '".$fps->getDistrict()."',name = '".$fps->getName()."',id = '".$fps->getId()."',type = '".$fps->getType()."',latitude = '".$fps->getLatitude()."',longitude = '".$fps->getLongitude()."',demand = '".$fps->getDemand()."',demand_rice = '".$fps->getDemandrice()."' WHERE id = '".$fps->getId()."'";
+      return  "UPDATE fps SET district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,demand = ?,demand_rice = ? WHERE id = ?";
     }
 }  
 

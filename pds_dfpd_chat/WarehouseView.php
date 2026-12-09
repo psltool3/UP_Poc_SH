@@ -3,7 +3,7 @@ require('util/Connection.php');
 require('util/SessionCheck.php');
 require('Header.php');
 
-$id = $_POST['id'];
+$id = preg_replace('/[^a-zA-Z0-9_]/', '', (string)($_POST['id'] ?? ''));
 if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
     $tablename = "warehouse_leg1_".$id;
 } else {
@@ -11,6 +11,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 }
 
 ?>
+<input type="hidden" id="view_tablename" value="<?php echo htmlspecialchars($tablename, ENT_QUOTES, 'UTF-8'); ?>" />
 <style>
      td {
             font-size: 16px; /* Increase font size for table headers and data cells */
@@ -66,10 +67,15 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
                                         <tbody>
 										<?php
 										
-										$query = "SELECT * FROM ".$tablename." WHERE 1";
-										
-										$result = mysqli_query($con,$query);
-										$numrows = mysqli_num_rows($result);
+										$validTable = null;
+										$tblRes = mysqli_query($con, "SHOW TABLES");
+										if ($tblRes) {
+											while ($tblRow = mysqli_fetch_row($tblRes)) {
+												if ($tblRow[0] === $tablename) { $validTable = $tblRow[0]; break; }
+											}
+										}
+										$result = $validTable ? mysqli_query($con, "SELECT * FROM `" . $validTable . "` WHERE 1") : false;
+										$numrows = $result ? mysqli_num_rows($result) : 0;
 										while($row = mysqli_fetch_array($result))
 										{
 											$status = isset($row['active']) ? $row['active'] : '';
@@ -154,7 +160,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		
 		document.getElementById('downloadCSV').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				const csvResponse = await fetch('api/DownloadOptimalDataWarehouse.php?format=csv&tableName='+tableName);
 				const csvBlob = await csvResponse.blob();
 				downloadFile(csvBlob, 'Uttar_Pradesh_Warehouse_' + getDateString() + '.csv');
@@ -166,7 +172,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading XLSX
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				const excelResponse = await fetch('api/DownloadOptimalDataWarehouse.php?format=xlsx&tableName='+tableName);
 				const excelBlob = await excelResponse.blob();
 				downloadFile(excelBlob, 'Uttar_Pradesh_Warehouse_' + getDateString() + '.xlsx');
@@ -178,7 +184,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading PDF
 		document.getElementById('downloadPDF').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';	
+				var tableName = document.getElementById('view_tablename').value;	
 				const pdfResponse = await fetch('api/DownloadOptimalDataWarehouse.php?format=pdf&tableName='+tableName);
 				const pdfBlob = await pdfResponse.blob();
 

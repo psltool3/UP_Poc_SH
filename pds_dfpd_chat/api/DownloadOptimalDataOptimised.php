@@ -1,6 +1,8 @@
 <?php
 
 require('../util/Connection.php');
+require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -19,25 +21,43 @@ if (isset($_GET['format'])) {
 	$tableData = array();
     array_push($tableData,$columns);
 	
-	$query = "SELECT * FROM ".$tablename." WHERE to_district='".$district."'";
-	if($district=="all"){
-		$query = "SELECT * FROM ".$tablename." WHERE 1";
-	}
-    $result = mysqli_query($con,$query);
-    $numrows = mysqli_num_rows($result);
+    $validTable = null;
+    $tblRes = mysqli_query($con, "SHOW TABLES");
+    if ($tblRes) {
+        while ($tblRow = mysqli_fetch_row($tblRes)) {
+            if ($tblRow[0] === $tablename) { $validTable = $tblRow[0]; break; }
+        }
+    }
+    if ($validTable === null) { http_response_code(400); exit; }
+    $result = false;
+    if ($district == "all") {
+        $result = mysqli_query($con, "SELECT * FROM `" . $validTable . "` WHERE 1");
+    } else {
+        $stmt = mysqli_prepare($con, "SELECT * FROM `" . $validTable . "` WHERE to_district = ?");
+        if ($stmt) {
+            mysqli_stmt_bind_param($stmt, "s", $district);
+            mysqli_stmt_execute($stmt);
+            $result = mysqli_stmt_get_result($stmt);
+        }
+    }
+    $numrows = $result ? mysqli_num_rows($result) : 0;
     
     if($numrows>0){
         while($row = mysqli_fetch_array($result)){
 			if($row['new_id_admin']!=null or $row['new_id_admin']!=""){
 				$id = $row['new_id_admin'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
-				$result_warehouse = mysqli_query($con,$query_warehouse);
-				$numrows_warehouse = mysqli_num_rows($result_warehouse);
-				if($numrows_warehouse!=0){
-					$row_warehouse = mysqli_fetch_assoc($result_warehouse);
-					$row["from_lat"] = $row_warehouse['latitude'];
-					$row["from_long"] = $row_warehouse['longitude'];
-					$row["from_district"] = $row_warehouse['district'];
+				$stmtWh = mysqli_prepare($con, "SELECT latitude,longitude,district FROM warehouse WHERE id=?");
+				if ($stmtWh) {
+					mysqli_stmt_bind_param($stmtWh, "s", $id);
+					mysqli_stmt_execute($stmtWh);
+					$result_warehouse = mysqli_stmt_get_result($stmtWh);
+					if ($result_warehouse && mysqli_num_rows($result_warehouse) != 0) {
+						$row_warehouse = mysqli_fetch_assoc($result_warehouse);
+						$row["from_lat"] = $row_warehouse['latitude'];
+						$row["from_long"] = $row_warehouse['longitude'];
+						$row["from_district"] = $row_warehouse['district'];
+					}
+					mysqli_stmt_close($stmtWh);
 				}
 				$row["from_id"] = $row['new_id_admin'];
 				$row["from_name"] = $row['new_name_admin'];
@@ -45,14 +65,18 @@ if (isset($_GET['format'])) {
 			}
 			else if(($row['new_id_district']!=null or $row['new_id_district']!="") and $row['admin_approve']=="yes"){
 				$id = $row['new_id_district'];
-				$query_warehouse = "SELECT latitude,longitude,district FROM warehouse WHERE id='$id'";
-				$result_warehouse = mysqli_query($con,$query_warehouse);
-				$numrows_warehouse = mysqli_num_rows($result_warehouse);
-				if($numrows_warehouse!=0){
-					$row_warehouse = mysqli_fetch_assoc($result_warehouse);
-					$row["from_lat"] = $row_warehouse['latitude'];
-					$row["from_long"] = $row_warehouse['longitude'];
-					$row["from_district"] = $row_warehouse['district'];
+				$stmtWh = mysqli_prepare($con, "SELECT latitude,longitude,district FROM warehouse WHERE id=?");
+				if ($stmtWh) {
+					mysqli_stmt_bind_param($stmtWh, "s", $id);
+					mysqli_stmt_execute($stmtWh);
+					$result_warehouse = mysqli_stmt_get_result($stmtWh);
+					if ($result_warehouse && mysqli_num_rows($result_warehouse) != 0) {
+						$row_warehouse = mysqli_fetch_assoc($result_warehouse);
+						$row["from_lat"] = $row_warehouse['latitude'];
+						$row["from_long"] = $row_warehouse['longitude'];
+						$row["from_district"] = $row_warehouse['district'];
+					}
+					mysqli_stmt_close($stmtWh);
 				}
 				$row["from_id"] = $row['new_id_district'];
 				$row["from_name"] = $row['new_name_district'];

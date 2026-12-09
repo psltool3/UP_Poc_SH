@@ -569,8 +569,23 @@ function formatNumberWithCommas(value) {
 				var day = data[0].day;
 				var lastUpdated = data[0].last_updated;
 
-				var resultString = "Optimised Data for Year <b>" + year + "</b> and Month <b>" + month + "</b>, Day <b>" + day + "</b>. Last updated at <b>" + lastUpdated + "</b>";
-				document.getElementById("mainheading_big").innerHTML = resultString;
+				var heading = document.getElementById("mainheading_big");
+				if (heading) {
+					heading.textContent = "";
+					var appendBold = function (text) {
+						var b = document.createElement("b");
+						b.textContent = text;
+						heading.appendChild(b);
+					};
+					heading.appendChild(document.createTextNode("Optimised Data for Year "));
+					appendBold(year);
+					heading.appendChild(document.createTextNode(" and Month "));
+					appendBold(month);
+					heading.appendChild(document.createTextNode(", Day "));
+					appendBold(day);
+					heading.appendChild(document.createTextNode(". Last updated at "));
+					appendBold(lastUpdated);
+				}
 
 
 				  // Clear existing options

@@ -3,7 +3,10 @@ require('../util/Connection.php');
 require('../structures/Warehouse.php');
 require('../util/SessionFunction.php');
 require('../structures/Login.php');
-session_start();
+if (!SessionCheck()) {
+	http_response_code(403);
+	exit("Unauthorized access.");
+}
 ini_set('max_execution_time', 3000);
 require('../util/Logger.php');
 require('../util/Security.php');
@@ -56,30 +59,32 @@ if($numrows>0){
 
 
 // Headers for download 
-header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment;filename="' . $fileName . '"');
 header('Cache-Control: max-age=0');
 
-// Display column names as first row 
-$excelDataColumns = implode(",", array_values($columns)) . "\n";
+$output = fopen('php://output', 'w');
+fputcsv($output, array_values($columns));
 
-// Render excel data 
-echo $excelDataColumns;
-
-$query = "SELECT * FROM warehouse WHERE district='$district'";
-$result = mysqli_query($con,$query);
-$numrows = mysqli_num_rows($result);
-if($numrows>0){
-	while($row = mysqli_fetch_array($result)){
-		for($i=0;$i<count($columns);$i++){
-			if ($columns[$i] !== "uniqueid") {
-				filterData($row[$mapData[$columns[$i]]]);
-				echo '"' . $row[$mapData[$columns[$i]]] . '",';
-            }
-        }
-		echo "\n";
+$stmt = mysqli_prepare($con, "SELECT * FROM warehouse WHERE district=?");
+if ($stmt) {
+	mysqli_stmt_bind_param($stmt, "s", $district);
+	mysqli_stmt_execute($stmt);
+	$result = mysqli_stmt_get_result($stmt);
+	if ($result && mysqli_num_rows($result) > 0) {
+		while ($row = mysqli_fetch_array($result)) {
+			$rowData = array();
+			for ($i = 0; $i < count($columns); $i++) {
+				if ($columns[$i] !== "uniqueid") {
+					$rowData[] = $row[$mapData[$columns[$i]]] ?? '';
+				}
+			}
+			fputcsv($output, $rowData);
+		}
 	}
+	mysqli_stmt_close($stmt);
 }
+fclose($output);
 
 
 

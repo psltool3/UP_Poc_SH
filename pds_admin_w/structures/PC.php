@@ -107,11 +107,11 @@ class PC {
     }
 	
 	function insert(PC $pc){
-        return "INSERT INTO pc1 (PC_District, PC_Name, PC_ID, Agency_Name, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES ('".$pc->getDistrict()."','".$pc->getName()."','".$pc->getId()."','".$pc->getAgencyName()."','".$pc->getLatitude()."','".$pc->getLongitude()."','".$pc->getPaddy()."','".$pc->getUniqueid()."','".$pc->getActive()."')";
+        return "INSERT INTO pc1 (PC_District, PC_Name, PC_ID, Agency_Name, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(PC $pc){
-        return "DELETE FROM pc1 WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "DELETE FROM pc1 WHERE uniqueid=?";
     }
 	
 	function deleteall(PC $pc){
@@ -119,27 +119,27 @@ class PC {
     }
 	
 	function logname(PC $pc){
-        return "SELECT PC_Name as name FROM pc1 WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "SELECT PC_Name as name FROM pc1 WHERE uniqueid=?";
     }
 	
 	function check(PC $pc){
-        return "SELECT * FROM pc1 WHERE uniqueid='".$pc->getUniqueid()."'";
+        return "SELECT * FROM pc1 WHERE uniqueid=?";
     }
 	
 	function checkInsert(PC $pc){
-        return "SELECT * FROM pc1 WHERE LOWER(PC_ID)=LOWER('".$pc->getId()."')";
+        return "SELECT * FROM pc1 WHERE LOWER(PC_ID)=LOWER(?)";
     }
 	
 	function checkEdit(PC $pc){
-        return "SELECT * FROM pc1 WHERE LOWER(PC_ID)=LOWER('".$pc->getId()."')";
+        return "SELECT * FROM pc1 WHERE LOWER(PC_ID)=LOWER(?)";
     }
 
     function update(PC $pc){
-      return  "UPDATE pc1 SET PC_District = '".$pc->getDistrict()."',PC_Name = '".$pc->getName()."',PC_ID = '".$pc->getId()."', Agency_Name = '".$pc->getAgencyName()."', PC_Lat = '".$pc->getLatitude()."',PC_Long = '".$pc->getLongitude()."',PC_Paddy = '".$pc->getPaddy()."',active = '".$pc->getActive()."' WHERE uniqueid = '".$pc->getUniqueid()."'";
+      return  "UPDATE pc1 SET PC_District = ?,PC_Name = ?,PC_ID = ?, Agency_Name = ?, PC_Lat = ?,PC_Long = ?,PC_Paddy = ?,active = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(PC $pc){
-      return  "UPDATE pc1 SET PC_District = '".$pc->getDistrict()."',PC_Name = '".$pc->getName()."', Agency_Name = '".$pc->getAgencyName()."', PC_Lat = '".$pc->getLatitude()."',PC_Long = '".$pc->getLongitude()."',PC_Paddy = '".$pc->getPaddy()."',active = '".$pc->getActive()."' WHERE PC_ID = '".$pc->getId()."'";
+      return  "UPDATE pc1 SET PC_District = ?,PC_Name = ?, Agency_Name = ?, PC_Lat = ?,PC_Long = ?,PC_Paddy = ?,active = ? WHERE PC_ID = ?";
     }
 }
 

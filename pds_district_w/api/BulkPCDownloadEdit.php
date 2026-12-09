@@ -9,7 +9,8 @@ require('../util/Logger.php');
 $nonceValue = 'nonce_value';
 
 if(!SessionCheck()){
-	return;
+	http_response_code(403);
+	exit("Unauthorized access.");
 }
 
 $district = $_SESSION['district_district'];
@@ -63,22 +64,26 @@ $excelDataColumns = implode(",", array_values($columns)) . "\n";
 // Render excel data 
 echo $excelDataColumns;
 
-$query = "SELECT * FROM pc1 WHERE PC_District='$district'";
-$result = mysqli_query($con,$query);
-$numrows = mysqli_num_rows($result);
-if($numrows>0){
-	while($row = mysqli_fetch_array($result)){
-		for($i=0;$i<count($columns);$i++){
-			$headerName = $columns[$i];
-			if ($headerName !== "uniqueid" && isset($mapData[$headerName])) {
-				$dbField = $mapData[$headerName];
-				$val = isset($row[$dbField]) ? $row[$dbField] : "";
-				filterData($val);
-				echo '"' . $val . '",';
-            }
-        }
-		echo "\n";
+$stmt = mysqli_prepare($con, "SELECT * FROM pc1 WHERE PC_District=?");
+if ($stmt) {
+	mysqli_stmt_bind_param($stmt, "s", $district);
+	mysqli_stmt_execute($stmt);
+	$result = mysqli_stmt_get_result($stmt);
+	if ($result && mysqli_num_rows($result) > 0) {
+		while ($row = mysqli_fetch_array($result)) {
+			for ($i = 0; $i < count($columns); $i++) {
+				$headerName = $columns[$i];
+				if ($headerName !== "uniqueid" && isset($mapData[$headerName])) {
+					$dbField = $mapData[$headerName];
+					$val = isset($row[$dbField]) ? $row[$dbField] : "";
+					filterData($val);
+					echo '"' . $val . '",';
+				}
+			}
+			echo "\n";
+		}
 	}
+	mysqli_stmt_close($stmt);
 }
 
 exit();

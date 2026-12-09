@@ -153,12 +153,12 @@ class Warehouse
 
     function insert(Warehouse $warehouse)
     {
-        return "INSERT INTO warehouse (district, name, id, warehousetype, type, latitude, longitude, raw_rice, parboiled_rice, storage_rice, storage_parboiled_rice, uniqueid, active) VALUES ('" . $warehouse->getDistrict() . "','" . $warehouse->getName() . "','" . $warehouse->getId() . "','" . $warehouse->getWarehousetype() . "','" . $warehouse->getType() . "','" . $warehouse->getLatitude() . "','" . $warehouse->getLongitude() . "','" . $warehouse->getRawRice() . "','" . $warehouse->getParboiledRice() . "','" . $warehouse->getStorageRice() . "','" . $warehouse->getStorageParboiledRice() . "','" . $warehouse->getUniqueid() . "','" . $warehouse->getActive() . "')";
+        return "INSERT INTO warehouse (district, name, id, warehousetype, type, latitude, longitude, raw_rice, parboiled_rice, storage_rice, storage_parboiled_rice, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(Warehouse $warehouse)
     {
-        return "DELETE FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "DELETE FROM warehouse WHERE uniqueid=?";
     }
 
     function deleteall(Warehouse $warehouse)
@@ -168,37 +168,37 @@ class Warehouse
 
     function deletealldistrict(Warehouse $warehouse, $district)
     {
-        return "DELETE FROM warehouse WHERE LOWER(district)=LOWER('" . $district . "')";
+        return "DELETE FROM warehouse WHERE LOWER(district)=LOWER(?)";
     }
 
     function logname(Warehouse $warehouse)
     {
-        return "SELECT name FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "SELECT name FROM warehouse WHERE uniqueid=?";
     }
 
     function check(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE uniqueid='" . $warehouse->getUniqueid() . "'";
+        return "SELECT * FROM warehouse WHERE uniqueid=?";
     }
 
     function checkInsert(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('" . $warehouse->getId() . "')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 
     function checkEdit(Warehouse $warehouse)
     {
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('" . $warehouse->getId() . "')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(Warehouse $warehouse)
     {
-        return "UPDATE warehouse SET district = '" . $warehouse->getDistrict() . "',name = '" . $warehouse->getName() . "',id = '" . $warehouse->getId() . "',warehousetype = '" . $warehouse->getWarehousetype() . "',type = '" . $warehouse->getType() . "',latitude = '" . $warehouse->getLatitude() . "',longitude = '" . $warehouse->getLongitude() . "',raw_rice = '" . $warehouse->getRawRice() . "',parboiled_rice = '" . $warehouse->getParboiledRice() . "',storage_rice = '" . $warehouse->getStorageRice() . "',storage_parboiled_rice = '" . $warehouse->getStorageParboiledRice() . "',active = '" . $warehouse->getActive() . "' WHERE uniqueid = '" . $warehouse->getUniqueid() . "'";
+        return "UPDATE warehouse SET district = ?,name = ?,id = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,raw_rice = ?,parboiled_rice = ?,storage_rice = ?,storage_parboiled_rice = ?,active = ? WHERE uniqueid = ?";
     }
 
     function updateEdit(Warehouse $warehouse)
     {
-        return "UPDATE warehouse SET district = '" . $warehouse->getDistrict() . "',name = '" . $warehouse->getName() . "',warehousetype = '" . $warehouse->getWarehousetype() . "',type = '" . $warehouse->getType() . "',latitude = '" . $warehouse->getLatitude() . "',longitude = '" . $warehouse->getLongitude() . "',raw_rice = '" . $warehouse->getRawRice() . "',parboiled_rice = '" . $warehouse->getParboiledRice() . "',storage_rice = '" . $warehouse->getStorageRice() . "',storage_parboiled_rice = '" . $warehouse->getStorageParboiledRice() . "',active = '" . $warehouse->getActive() . "' WHERE id = '" . $warehouse->getId() . "'";
+        return "UPDATE warehouse SET district = ?,name = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,raw_rice = ?,parboiled_rice = ?,storage_rice = ?,storage_parboiled_rice = ?,active = ? WHERE id = ?";
     }
 }
 

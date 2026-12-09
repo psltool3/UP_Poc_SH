@@ -81,13 +81,14 @@ require('Header.php');
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{
-											$temp_id = (string)$row['id'];
-											echo "<tr><td>{$row['year']}</td>".
-											 "<td>{$row['month']}</td>".
-											 "<td>{$row['day']}</td>".
-											 "<td> <button class='btn btn-info btn-rounded' onclick=\"warehouse_open('{$temp_id}')\">View Warehouses</button></td>".
-             								 "<td> <button class='btn btn-warning btn-rounded' onclick=\"fps_open('{$temp_id}')\">View FPS</button></td>".
-             								 "<td> <button class='btn btn-danger btn-rounded' onclick=\"optimised_open('{$temp_id}')\">View Data</button></td></tr>";
+											$temp_id = htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8');
+											$esc = function ($val) { return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8'); };
+											echo "<tr><td>" . $esc($row['year']) . "</td>" .
+											"<td>" . $esc($row['month']) . "</td>" .
+											"<td>" . $esc($row['day']) . "</td>" .
+											"<td> <button class='btn btn-info btn-rounded' data-id='{$temp_id}' onclick=\"warehouse_open(this.getAttribute('data-id'))\">View Warehouses</button></td>" .
+											"<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"fps_open(this.getAttribute('data-id'))\">View FPS</button></td>" .
+											"<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"optimised_open(this.getAttribute('data-id'))\">View Data</button></td></tr>";
              							}
 
 										?>

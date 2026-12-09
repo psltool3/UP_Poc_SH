@@ -9,7 +9,11 @@ $(document).ready(function(){
             for(row=0;row<Object.size(sCdata); row++){                
                 for(column=0;column<Object.size(sCdata[row]);column++){                    
                     for(block=0;block<Object.size(sCdata[row][column]);block++){                        
-                        $("#"+sCdata[row][column][block]).appendTo(".sortableContent .scRow:eq("+row+") .scCol:eq("+column+")");                        
+                        var blockId = sCdata[row][column][block];
+                        if(typeof blockId === "string" && /^[A-Za-z0-9_-]+$/.test(blockId)){
+                            var blockEl = document.getElementById(blockId);
+                            if(blockEl) $(blockEl).appendTo(".sortableContent .scRow:eq("+row+") .scCol:eq("+column+")");
+                        }                        
                     }
                 }               
             }
@@ -53,10 +57,16 @@ $(document).ready(function(){
     
 });
 
-function portlet_get_data(portlet_id){    
-    if(typeof(Storage)!=="undefined"){        
-        if(typeof(sessionStorage[portlet_id]) !== "undefined"){            
-            return $.parseJSON(sessionStorage[portlet_id]);
+function portlet_get_data(portlet_id){
+    if(typeof(Storage)!=="undefined"){
+        var raw = sessionStorage.getItem(portlet_id);
+        if(typeof raw === "string" && raw.length > 0){
+            try{
+                var parsed = JSON.parse(raw);
+                return (parsed && typeof parsed === "object") ? parsed : null;
+            }catch(e){
+                return null;
+            }
         }else{
             return null;
         }

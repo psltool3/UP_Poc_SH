@@ -97,44 +97,44 @@ class DCP {
     }
 	
 	function insert(DCP $dcp){
-        return "INSERT INTO dcp (district, name, id, type, latitude, longitude, demand,demand_rice, uniqueid, active) VALUES ('".$dcp->getDistrict()."','".$dcp->getName()."','".$dcp->getId()."','".$dcp->getType()."','".$dcp->getLatitude()."','".$dcp->getLongitude()."','".$dcp->getDemand()."','".$dcp->getDemandrice()."','".$dcp->getUniqueid()."','".$dcp->getActive()."')";
+        return "INSERT INTO dcp (district, name, id, type, latitude, longitude, demand,demand_rice, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(DCP $dcp){
-        return "DELETE FROM dcp WHERE uniqueid='".$dcp->getUniqueid()."'";
+        return "DELETE FROM dcp WHERE uniqueid=?";
     }
 	
 	function deleteall(DCP $dcp){
         return "DELETE FROM dcp WHERE 1";
     }
 	function deletealldistrict(DCP $dcp, $district){
-        return "DELETE FROM dcp WHERE LOWER(district)=Lower('".$district."')";
+        return "DELETE FROM dcp WHERE LOWER(district)=Lower(?)";
     }
 	
 	function logname(DCP $dcp){
 
-        return "SELECT name FROM dcp WHERE uniqueid='".$dcp->getUniqueid()."'";
+        return "SELECT name FROM dcp WHERE uniqueid=?";
 
     }
 	
 	function check(DCP $dcp){
-        return "SELECT * FROM dcp WHERE uniqueid='".$dcp->getUniqueid()."'";
+        return "SELECT * FROM dcp WHERE uniqueid=?";
     }
 	
 	function checkEdit(DCP $dcp){
-        return "SELECT * FROM dcp WHERE LOWER(id)=LOWER('".$dcp->getId()."')";
+        return "SELECT * FROM dcp WHERE LOWER(id)=LOWER(?)";
     }
 	
 	function checkInsert(DCP $dcp){
-        return "SELECT * FROM dcp WHERE LOWER(id)=LOWER('".$dcp->getId()."')";
+        return "SELECT * FROM dcp WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(DCP $dcp){
-     return  "UPDATE dcp SET district = '".$dcp->getDistrict()."',name = '".$dcp->getName()."',id = '".$dcp->getId()."',type = '".$dcp->getType()."',latitude = '".$dcp->getLatitude()."',longitude = '".$dcp->getLongitude()."',demand = '".$dcp->getDemand()."',demand_rice = '".$dcp->getDemandrice()."' WHERE uniqueid = '".$dcp->getUniqueid()."'";
+     return  "UPDATE dcp SET district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,demand = ?,demand_rice = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(DCP $dcp){
-      return  "UPDATE dcp SET district = '".$dcp->getDistrict()."',name = '".$dcp->getName()."',id = '".$dcp->getId()."',type = '".$dcp->getType()."',latitude = '".$dcp->getLatitude()."',longitude = '".$dcp->getLongitude()."',demand = '".$dcp->getDemand()."',demand_rice = '".$dcp->getDemandrice()."' WHERE id = '".$dcp->getId()."'";
+      return  "UPDATE dcp SET district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,demand = ?,demand_rice = ? WHERE id = ?";
     }
 }  
 

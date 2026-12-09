@@ -143,11 +143,11 @@ class Warehouse {
     }
 	
 	function insert(Warehouse $warehouse){
-        return "INSERT INTO warehouse (district, name, id, warehousetype, type, latitude, longitude, normal_rice, state_frk_rice, central_frk_rice, storage_rice, storage_state_frk_rice, storage_central_frk_rice, uniqueid, active) VALUES ('".$warehouse->getDistrict()."','".$warehouse->getName()."','".$warehouse->getId()."','".$warehouse->getWarehousetype()."','".$warehouse->getType()."','".$warehouse->getLatitude()."','".$warehouse->getLongitude()."','".$warehouse->getNormalRice()."','".$warehouse->getStateFrkRice()."','".$warehouse->getCentralFrkRice()."','".$warehouse->getStorageRice()."','".$warehouse->getStorageStateFrkRice()."','".$warehouse->getStorageCentralFrkRice()."','".$warehouse->getUniqueid()."','".$warehouse->getActive()."')";
+        return "INSERT INTO warehouse (district, name, id, warehousetype, type, latitude, longitude, normal_rice, state_frk_rice, central_frk_rice, storage_rice, storage_state_frk_rice, storage_central_frk_rice, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(Warehouse $warehouse){
-        return "DELETE FROM warehouse WHERE uniqueid='".$warehouse->getUniqueid()."'";
+        return "DELETE FROM warehouse WHERE uniqueid=?";
     }
 	
 	function deleteall(Warehouse $warehouse){
@@ -155,27 +155,27 @@ class Warehouse {
     }
 	
 	function logname(Warehouse $warehouse){
-        return "SELECT name FROM warehouse WHERE uniqueid='".$warehouse->getUniqueid()."'";
+        return "SELECT name FROM warehouse WHERE uniqueid=?";
     }
 	
 	function check(Warehouse $warehouse){
-        return "SELECT * FROM warehouse WHERE uniqueid='".$warehouse->getUniqueid()."'";
+        return "SELECT * FROM warehouse WHERE uniqueid=?";
     }
 	
 	function checkInsert(Warehouse $warehouse){
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('".$warehouse->getId()."')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 	
 	function checkEdit(Warehouse $warehouse){
-        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER('".$warehouse->getId()."')";
+        return "SELECT * FROM warehouse WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(Warehouse $warehouse){
-      return  "UPDATE warehouse SET district = '".$warehouse->getDistrict()."',name = '".$warehouse->getName()."',id = '".$warehouse->getId()."',warehousetype = '".$warehouse->getWarehousetype()."',type = '".$warehouse->getType()."',latitude = '".$warehouse->getLatitude()."',longitude = '".$warehouse->getLongitude()."',normal_rice = '".$warehouse->getNormalRice()."',state_frk_rice = '".$warehouse->getStateFrkRice()."',central_frk_rice = '".$warehouse->getCentralFrkRice()."',storage_rice = '".$warehouse->getStorageRice()."',storage_state_frk_rice = '".$warehouse->getStorageStateFrkRice()."',storage_central_frk_rice = '".$warehouse->getStorageCentralFrkRice()."',active = '".$warehouse->getActive()."' WHERE uniqueid = '".$warehouse->getUniqueid()."'";
+      return  "UPDATE warehouse SET district = ?,name = ?,id = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,normal_rice = ?,state_frk_rice = ?,central_frk_rice = ?,storage_rice = ?,storage_state_frk_rice = ?,storage_central_frk_rice = ?,active = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(Warehouse $warehouse){
-      return  "UPDATE warehouse SET district = '".$warehouse->getDistrict()."',name = '".$warehouse->getName()."',warehousetype = '".$warehouse->getWarehousetype()."',type = '".$warehouse->getType()."',latitude = '".$warehouse->getLatitude()."',longitude = '".$warehouse->getLongitude()."',normal_rice = '".$warehouse->getNormalRice()."',state_frk_rice = '".$warehouse->getStateFrkRice()."',central_frk_rice = '".$warehouse->getCentralFrkRice()."',storage_rice = '".$warehouse->getStorageRice()."',storage_state_frk_rice = '".$warehouse->getStorageStateFrkRice()."',storage_central_frk_rice = '".$warehouse->getStorageCentralFrkRice()."',active = '".$warehouse->getActive()."' WHERE id = '".$warehouse->getId()."'";
+      return  "UPDATE warehouse SET district = ?,name = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,normal_rice = ?,state_frk_rice = ?,central_frk_rice = ?,storage_rice = ?,storage_state_frk_rice = ?,storage_central_frk_rice = ?,active = ? WHERE id = ?";
     }
 }
 

@@ -36,20 +36,36 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$numrows = mysqli_num_rows($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+$numrows = 0;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$numrows = mysqli_num_rows($result);
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
-$dbHashedPassword = $row['password'];
+$dbHashedPassword = $row ? $row['password'] : '';
 if(password_verify($person->getPassword(), $dbHashedPassword)){
+    $dName = formatName(str_replace("'","",$_POST['name']));
+    $dId = str_replace("'","",$_POST['uid']);
     $District = new District;
+	$District->setName($dName);
+	$District->setId($dId);
 
-	$District->setName(formatName(str_replace("'","",$_POST['name'])));
-	$District->setId(str_replace("'","",$_POST['uid']));
-
-	$query = $District->update($District);
-	$result = mysqli_query($con,$query);
+	$result = false;
+	$stmtUpdate = mysqli_prepare($con, "UPDATE Districts SET name=? WHERE id = ?");
+	if ($stmtUpdate) {
+		mysqli_stmt_bind_param($stmtUpdate, "ss", $dName, $dId);
+		$result = mysqli_stmt_execute($stmtUpdate);
+		mysqli_stmt_close($stmtUpdate);
+	}
 
 	mysqli_close($con);
 

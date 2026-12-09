@@ -10,16 +10,29 @@ $newMessage = 0;
 
 if(isset($_SESSION['district_user'])){
 	$username = $_SESSION['district_user'];
-	$query = "SELECT uid FROM login WHERE username='$username'";
-	$result = mysqli_query($con,$query);
-	$row = mysqli_fetch_assoc($result);
-	$userid = $row['uid'];
+	$userid = null;
+	$stmt = mysqli_prepare($con, "SELECT uid FROM login WHERE username=?");
+	if ($stmt) {
+		mysqli_stmt_bind_param($stmt, "s", $username);
+		mysqli_stmt_execute($stmt);
+		$result = mysqli_stmt_get_result($stmt);
+		if ($result && ($row = mysqli_fetch_assoc($result))) {
+			$userid = $row['uid'];
+		}
+		mysqli_stmt_close($stmt);
+	}
 
-	$query = "SELECT * FROM user_message WHERE user_id='$userid' AND acknowledged='no'";
-	$result = mysqli_query($con,$query);
-	$numrows = mysqli_num_rows($result);
-	if($numrows>0){
-		$newMessage = 1;
+	if ($userid !== null) {
+		$stmtMsg = mysqli_prepare($con, "SELECT 1 FROM user_message WHERE user_id=? AND acknowledged='no' LIMIT 1");
+		if ($stmtMsg) {
+			mysqli_stmt_bind_param($stmtMsg, "s", $userid);
+			mysqli_stmt_execute($stmtMsg);
+			$resultMsg = mysqli_stmt_get_result($stmtMsg);
+			if ($resultMsg && mysqli_num_rows($resultMsg) > 0) {
+				$newMessage = 1;
+			}
+			mysqli_stmt_close($stmtMsg);
+		}
 	}
 }
 

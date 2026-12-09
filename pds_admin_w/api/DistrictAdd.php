@@ -36,25 +36,48 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
-$dbHashedPassword = $row['password'];
+$dbHashedPassword = $row ? $row['password'] : '';
 if(password_verify($person->getPassword(), $dbHashedPassword)){
+	$dId = uniqid();
+	$dName = formatName($_POST['name']);
 	$District = new District;
-	$District->setId(uniqid());
-	$District->setName(formatName($_POST['name']));
+	$District->setId($dId);
+	$District->setName($dName);
 
-	$query = $District->check($District);
-	$result = mysqli_query($con, $query);
-	$numrows = mysqli_num_rows($result);
+	$numrows = 0;
+	$stmtCheck = mysqli_prepare($con, "SELECT 1 FROM Districts WHERE name=?");
+	if ($stmtCheck) {
+		mysqli_stmt_bind_param($stmtCheck, "s", $dName);
+		mysqli_stmt_execute($stmtCheck);
+		$result = mysqli_stmt_get_result($stmtCheck);
+		if ($result) {
+			$numrows = mysqli_num_rows($result);
+		}
+		mysqli_stmt_close($stmtCheck);
+	}
 	if($numrows>0){
 		echo "Error : District name already exist";
 		exit();
 	}
-	$query = $District->insert($District);
-	mysqli_query($con, $query);
+	$stmtInsert = mysqli_prepare($con, "INSERT INTO Districts(id, name) VALUES (?, ?)");
+	if ($stmtInsert) {
+		mysqli_stmt_bind_param($stmtInsert, "ss", $dId, $dName);
+		mysqli_stmt_execute($stmtInsert);
+		mysqli_stmt_close($stmtInsert);
+	}
 	mysqli_close($con);
 
 	$filteredPost = $_POST;

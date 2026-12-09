@@ -1,6 +1,8 @@
 <?php
 
 require('../util/Connection.php');
+require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -37,18 +39,31 @@ if (isset($_GET['format'])) {
 
 		if (preg_match('/^[a-zA-Z0-9_]+$/', $opt_id)) {
 			$opt_table = "optimiseddata_leg1_" . $opt_id;
-			$query = "SELECT to_district, SUM(CASE WHEN status = 'implemented' THEN 1 ELSE 0 END) AS implemented_count, SUM(CASE WHEN status = 'implemented' THEN 0 ELSE 1 END) AS notimplemented_count, SUM(CASE WHEN approve_district = 'yes' THEN 1 ELSE 0 END) AS district_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notdistrict_approved_count, SUM(CASE WHEN approve_admin = 'yes' THEN 1 ELSE 0 END) AS admin_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notadmin_approved_count, COUNT(*) AS total_tags FROM `$opt_table` GROUP BY to_district;";
-			$result = mysqli_query($con, $query);
-			if($result!=NULL or $result!=false){
-				$numrows = mysqli_num_rows($result);
-				if($numrows>0){
-					while($row = mysqli_fetch_assoc($result))
-					{
-						$temp = array();
-						for($i=0;$i<count($columns);$i++){
-							array_push($temp,$row[$columns[$i]]);
+			$validTable = null;
+			$stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
+			if ($stmt_tbl) {
+				$stmt_tbl->bind_param("s", $opt_table);
+				$stmt_tbl->execute();
+				$res_tbl = $stmt_tbl->get_result();
+				if ($res_tbl && ($tblRow = $res_tbl->fetch_row())) {
+					$validTable = $tblRow[0];
+				}
+				$stmt_tbl->close();
+			}
+			if ($validTable) {
+				$query = "SELECT to_district, SUM(CASE WHEN status = 'implemented' THEN 1 ELSE 0 END) AS implemented_count, SUM(CASE WHEN status = 'implemented' THEN 0 ELSE 1 END) AS notimplemented_count, SUM(CASE WHEN approve_district = 'yes' THEN 1 ELSE 0 END) AS district_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notdistrict_approved_count, SUM(CASE WHEN approve_admin = 'yes' THEN 1 ELSE 0 END) AS admin_approved_count, SUM(CASE WHEN approve_district = 'yes' THEN 0 ELSE 1 END) AS notadmin_approved_count, COUNT(*) AS total_tags FROM `" . $validTable . "` GROUP BY to_district;";
+				$result = mysqli_query($con, $query);
+				if($result!=NULL or $result!=false){
+					$numrows = mysqli_num_rows($result);
+					if($numrows>0){
+						while($row = mysqli_fetch_assoc($result))
+						{
+							$temp = array();
+							for($i=0;$i<count($columns);$i++){
+								array_push($temp,$row[$columns[$i]]);
+							}
+							array_push($tableData,$temp);
 						}
-						array_push($tableData,$temp);
 					}
 				}
 			}

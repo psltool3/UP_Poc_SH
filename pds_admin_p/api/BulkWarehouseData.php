@@ -2,15 +2,13 @@
 require('../util/Connection.php');
 require('../structures/Warehouse.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 require('../util/Logger.php');
 require('../util/Security.php');
 require('../util/Encryption.php');
 $nonceValue = 'nonce_value';
 ini_set('max_execution_time', 3000);
-session_start();
-
-
 require('Header.php');
 
 $mapData = [
@@ -242,9 +240,18 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
                     $Warehouse->setWarehouseCapacityAvailable($column[$Warehouse_Capacity_Available]);
                     $Warehouse->setActive($column[$active]);
                     while (true) {
-                        $query_check = $Warehouse->check($Warehouse);
-                        $query_result = mysqli_query($con, $query_check);
-                        $numrows = mysqli_num_rows($query_result);
+                        $checkUid = $Warehouse->getUniqueid();
+                        $numrows = 0;
+                        $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE uniqueid=?");
+                        if ($stmtCheck) {
+                            mysqli_stmt_bind_param($stmtCheck, "s", $checkUid);
+                            mysqli_stmt_execute($stmtCheck);
+                            $query_result = mysqli_stmt_get_result($stmtCheck);
+                            if ($query_result) {
+                                $numrows = mysqli_num_rows($query_result);
+                            }
+                            mysqli_stmt_close($stmtCheck);
+                        }
                         if ($numrows == 0) {
                             break;
                         } else {
@@ -252,15 +259,38 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
                             $Warehouse->setUniqueid(substr($uniqueid, 0, 15));
                         }
                     }
-                    $query_insert_check = $Warehouse->checkInsert($Warehouse);
-                    $query_insert_result = mysqli_query($con, $query_insert_check);
-                    $numrows_insert = mysqli_num_rows($query_insert_result);
+                    $numrows_insert = 0;
+                    $checkId = $Warehouse->getId();
+                    $stmtInsertCheck = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE LOWER(id)=LOWER(?)");
+                    if ($stmtInsertCheck) {
+                        mysqli_stmt_bind_param($stmtInsertCheck, "s", $checkId);
+                        mysqli_stmt_execute($stmtInsertCheck);
+                        $query_insert_result = mysqli_stmt_get_result($stmtInsertCheck);
+                        if ($query_insert_result) {
+                            $numrows_insert = mysqli_num_rows($query_insert_result);
+                        }
+                        mysqli_stmt_close($stmtInsertCheck);
+                    }
                     if ($numrows_insert == 0) {
                         writeLog("User ->" . " Warehouse Added -> " . $_SESSION['user'] . "| " . $Warehouse->getName());
-                        $query_add = $Warehouse->insert($Warehouse);
-                        mysqli_query($con, $query_add);
+                        $wDistrict = $Warehouse->getDistrict();
+                        $wName = $Warehouse->getName();
+                        $wId = $Warehouse->getId();
+                        $wAgency = $Warehouse->getAgencyName();
+                        $wType = $Warehouse->getWarehousetype();
+                        $wLat = $Warehouse->getLatitude();
+                        $wLon = $Warehouse->getLongitude();
+                        $wCap = $Warehouse->getWarehouseCapacityAvailable();
+                        $wUid = $Warehouse->getUniqueid();
+                        $wActive = $Warehouse->getActive();
+                        $stmtAdd = mysqli_prepare($con, "INSERT INTO warehouse (district, name, id, agency_name, warehousetype, latitude, longitude, Warehouse_Capacity_Available, uniqueid, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                        if ($stmtAdd) {
+                            mysqli_stmt_bind_param($stmtAdd, "ssssssssss", $wDistrict, $wName, $wId, $wAgency, $wType, $wLat, $wLon, $wCap, $wUid, $wActive);
+                            mysqli_stmt_execute($stmtAdd);
+                            mysqli_stmt_close($stmtAdd);
+                        }
                     } else {
-                        echo "Error : Warehouse with id " . $Warehouse->getId() . " Already Exist</br>";
+                        echo "Error : Warehouse with id " . htmlspecialchars((string)$Warehouse->getId(), ENT_QUOTES, 'UTF-8') . " Already Exist</br>";
                         $redirect = 2;
                     }
                 } else {

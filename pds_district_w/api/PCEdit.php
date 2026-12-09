@@ -52,10 +52,20 @@ if($_SESSION['district_user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$numrows = mysqli_num_rows($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+$numrows = 0;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$numrows = mysqli_num_rows($result);
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
 if (!is_numeric($_POST["latitude"]) || $_POST["latitude"] <= 0 || $_POST["latitude"] >= 45) {
 	echo "Error : Latitude must be greater than 0 and less than 45";
@@ -108,21 +118,40 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     $PC->setPaddy($paddy);
     $PC->setActive($active);
 
-    $query_check = $PC->checkInsert($PC);
-    $query_result = mysqli_query($con, $query_check);
-    $numrows = mysqli_num_rows($query_result);
-    if($numrows!=0){
-        $row = mysqli_fetch_assoc($query_result);
-        $uniqueid_check = $row["uniqueid"];
-        if($uniqueid!=$uniqueid_check){
-            echo "Error : in updating data as PC id already exist ID: ".$id;
-            echo "</br>";
-            exit();
+    $checkId = $PC->getId();
+    $stmtCheck = mysqli_prepare($con, "SELECT uniqueid FROM pc1 WHERE LOWER(PC_ID)=LOWER(?)");
+    if ($stmtCheck) {
+        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+        mysqli_stmt_execute($stmtCheck);
+        $query_result = mysqli_stmt_get_result($stmtCheck);
+        if ($query_result && mysqli_num_rows($query_result) != 0) {
+            $rowCheck = mysqli_fetch_assoc($query_result);
+            $uniqueid_check = $rowCheck["uniqueid"];
+            if ($uniqueid != $uniqueid_check) {
+                mysqli_stmt_close($stmtCheck);
+                echo "Error : in updating data as PC id already exist ID: " . htmlspecialchars($id, ENT_QUOTES, 'UTF-8');
+                echo "</br>";
+                exit();
+            }
         }
+        mysqli_stmt_close($stmtCheck);
     }
 
-    $query = $PC->update($PC);
-    mysqli_query($con, $query);
+    $pDistrict = $PC->getDistrict();
+    $pName = $PC->getName();
+    $pId = $PC->getId();
+    $pAgencyName = $PC->getAgencyName();
+    $pLat = $PC->getLatitude();
+    $pLon = $PC->getLongitude();
+    $pPaddy = $PC->getPaddy();
+    $pActive = $PC->getActive();
+    $pUniqueid = $PC->getUniqueid();
+    $stmtUpdate = mysqli_prepare($con, "UPDATE pc1 SET PC_District = ?, PC_Name = ?, PC_ID = ?, Agency_Name = ?, PC_Lat = ?, PC_Long = ?, PC_Paddy = ?, active = ? WHERE uniqueid = ?");
+    if ($stmtUpdate) {
+        mysqli_stmt_bind_param($stmtUpdate, "sssssssss", $pDistrict, $pName, $pId, $pAgencyName, $pLat, $pLon, $pPaddy, $pActive, $pUniqueid);
+        mysqli_stmt_execute($stmtUpdate);
+        mysqli_stmt_close($stmtUpdate);
+    }
 
     mysqli_close($con);
 	

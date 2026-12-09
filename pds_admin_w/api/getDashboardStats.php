@@ -1,5 +1,7 @@
 <?php
 require('../util/Connection.php');
+require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 
 $response = [];
 

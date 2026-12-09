@@ -2,8 +2,8 @@
 require('../util/Connection.php');
 require('../structures/Warehouse.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
-session_start();
 ini_set('max_execution_time', 3000);
 require('../util/Logger.php');
 require('../util/Security.php');
@@ -225,11 +225,20 @@ try{
                     $Warehouse->setStorageParboiledRice(isset($column[$storage_parboiled_rice]) ? $column[$storage_parboiled_rice] : "0");
 					$Warehouse->setWarehousetype($column[$warehousetype]);
 					$Warehouse->setActive($column[$active]);
-					$query_check = $Warehouse->checkEdit($Warehouse);
-					$query_result = mysqli_query($con, $query_check);
-					$numrows = mysqli_num_rows($query_result);
+					$checkId = $Warehouse->getId();
+					$numrows = 0;
+					$stmtCheck = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE LOWER(id)=LOWER(?)");
+					if ($stmtCheck) {
+						mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+						mysqli_stmt_execute($stmtCheck);
+						$query_result = mysqli_stmt_get_result($stmtCheck);
+						if ($query_result) {
+							$numrows = mysqli_num_rows($query_result);
+						}
+						mysqli_stmt_close($stmtCheck);
+					}
 					if($numrows==0){
-						echo "Error : in loading data as Warehouse id doesn't exist : ".$column[$id];
+						echo "Error : in loading data as Warehouse id doesn't exist : ".htmlspecialchars((string)$column[$id], ENT_QUOTES, 'UTF-8');
 						echo "</br>";
 						$redirect = 0;
 					}
@@ -339,17 +348,42 @@ try{
                     $Warehouse->setStorageParboiledRice(isset($column[$storage_parboiled_rice]) ? $column[$storage_parboiled_rice] : "0");
 					$Warehouse->setWarehousetype($column[$warehousetype]);
 					$Warehouse->setActive($column[$active]);
-					$query_check = $Warehouse->checkEdit($Warehouse);
-					$query_result = mysqli_query($con, $query_check);
-					$numrows = mysqli_num_rows($query_result);
+					$checkId2 = $Warehouse->getId();
+					$numrows = 0;
+					$stmtCheck2 = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE LOWER(id)=LOWER(?)");
+					if ($stmtCheck2) {
+						mysqli_stmt_bind_param($stmtCheck2, "s", $checkId2);
+						mysqli_stmt_execute($stmtCheck2);
+						$query_result = mysqli_stmt_get_result($stmtCheck2);
+						if ($query_result) {
+							$numrows = mysqli_num_rows($query_result);
+						}
+						mysqli_stmt_close($stmtCheck2);
+					}
 					if($numrows==0){
-						echo "Error : in loading data as Warehouse id doesn't exist : ".$column[$id];
+						echo "Error : in loading data as Warehouse id doesn't exist : ".htmlspecialchars((string)$column[$id], ENT_QUOTES, 'UTF-8');
 						echo "</br>";
 						$redirect = 0;
 					}
 					writeLog("User ->" ." Warehouse Edit -> ". $_SESSION['district_user'] . "| " . $Warehouse->getName());
-					$query_update = $Warehouse->updateEdit($Warehouse);
-					mysqli_query($con, $query_update);
+					$wDistrict = $Warehouse->getDistrict();
+					$wName = $Warehouse->getName();
+					$wWarehousetype = $Warehouse->getWarehousetype();
+					$wType = $Warehouse->getType();
+					$wLat = $Warehouse->getLatitude();
+					$wLon = $Warehouse->getLongitude();
+					$wRawRice = $Warehouse->getRawRice();
+					$wParboiledRice = $Warehouse->getParboiledRice();
+					$wStorageRice = $Warehouse->getStorageRice();
+					$wStorageParboiledRice = $Warehouse->getStorageParboiledRice();
+					$wActive = $Warehouse->getActive();
+					$wId = $Warehouse->getId();
+					$stmtUpdate = mysqli_prepare($con, "UPDATE warehouse SET district = ?, name = ?, warehousetype = ?, type = ?, latitude = ?, longitude = ?, raw_rice = ?, parboiled_rice = ?, storage_rice = ?, storage_parboiled_rice = ?, active = ? WHERE id = ?");
+					if ($stmtUpdate) {
+						mysqli_stmt_bind_param($stmtUpdate, "ssssssssssss", $wDistrict, $wName, $wWarehousetype, $wType, $wLat, $wLon, $wRawRice, $wParboiledRice, $wStorageRice, $wStorageParboiledRice, $wActive, $wId);
+						mysqli_stmt_execute($stmtUpdate);
+						mysqli_stmt_close($stmtUpdate);
+					}
 				}
 				else{
 					for($j=0;$j<count($column);$j++){

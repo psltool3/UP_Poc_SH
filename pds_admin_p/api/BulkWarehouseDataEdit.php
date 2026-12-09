@@ -2,10 +2,10 @@
 require('../util/Connection.php');
 require('../structures/Warehouse.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 ini_set('max_execution_time', 3000);
 require('../util/Logger.php');
-session_start();
 require('../util/Security.php');
 require('../util/Encryption.php');
 $nonceValue = 'nonce_value';
@@ -263,17 +263,39 @@ if (password_verify($person->getPassword(), $dbHashedPassword)) {
                     $Warehouse->setWarehouseCapacityAvailable($column[$Warehouse_Capacity_Available]);
                     $Warehouse->setActive($column[$active]);
 
-                    $query_check = $Warehouse->checkEdit($Warehouse);
-                    $query_result = mysqli_query($con, $query_check);
-                    $numrows = mysqli_num_rows($query_result);
+                    $checkId = $Warehouse->getId();
+                    $numrows = 0;
+                    $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE LOWER(id)=LOWER(?)");
+                    if ($stmtCheck) {
+                        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+                        mysqli_stmt_execute($stmtCheck);
+                        $query_result = mysqli_stmt_get_result($stmtCheck);
+                        if ($query_result) {
+                            $numrows = mysqli_num_rows($query_result);
+                        }
+                        mysqli_stmt_close($stmtCheck);
+                    }
                     if ($numrows == 0) {
-                        echo "Error : in loading data as Warehouse id doesn't exist : " . $column[$id];
+                        echo "Error : in loading data as Warehouse id doesn't exist : " . htmlspecialchars((string)$column[$id], ENT_QUOTES, 'UTF-8');
                         echo "</br>";
                         $redirect = 0;
                     }
                     writeLog("User ->" . " Warehouse Edit -> " . $_SESSION['user'] . "| " . $Warehouse->getName());
-                    $query_update = $Warehouse->updateEdit($Warehouse);
-                    mysqli_query($con, $query_update);
+                    $wDistrict = $Warehouse->getDistrict();
+                    $wName = $Warehouse->getName();
+                    $wAgency = $Warehouse->getAgencyName();
+                    $wType = $Warehouse->getWarehousetype();
+                    $wLat = $Warehouse->getLatitude();
+                    $wLon = $Warehouse->getLongitude();
+                    $wCap = $Warehouse->getWarehouseCapacityAvailable();
+                    $wActive = $Warehouse->getActive();
+                    $wId = $Warehouse->getId();
+                    $stmtUpdate = mysqli_prepare($con, "UPDATE warehouse SET district = ?, name = ?, agency_name = ?, warehousetype = ?, latitude = ?, longitude = ?, Warehouse_Capacity_Available = ?, active = ? WHERE id = ?");
+                    if ($stmtUpdate) {
+                        mysqli_stmt_bind_param($stmtUpdate, "sssssssss", $wDistrict, $wName, $wAgency, $wType, $wLat, $wLon, $wCap, $wActive, $wId);
+                        mysqli_stmt_execute($stmtUpdate);
+                        mysqli_stmt_close($stmtUpdate);
+                    }
                 } else {
                     for ($j = 0; $j < count($column); $j++) {
                         switch ($column[$j]) {

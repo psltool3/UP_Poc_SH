@@ -161,11 +161,11 @@ class Mill {
     }
 
     function insert(Mill $mill){
-        return "INSERT INTO mill (district, name, id, type, latitude, longitude, incoming_min_mota, incoming_min_patla, incoming_min_saran, outgoing_min_mota, outgoing_min_patla, outgoing_min_saran, milling_capacity, milling_capacity1, milling_capacity2, uniqueid, active) VALUES ('".$mill->getDistrict()."','".$mill->getName()."','".$mill->getId()."','".$mill->getType()."','".$mill->getLatitude()."','".$mill->getLongitude()."','".$mill->getIncomingMinMota()."','".$mill->getIncomingMinPatla()."','".$mill->getIncomingMinSaran()."','".$mill->getOutgoingMinMota()."','".$mill->getOutgoingMinPatla()."','".$mill->getOutgoingMinSaran()."','".$mill->getMillingCapacity()."','".$mill->getMillingCapacity1()."','".$mill->getMillingCapacity2()."','".$mill->getUniqueid()."','".$mill->getActive()."')";
+        return "INSERT INTO mill (district, name, id, type, latitude, longitude, incoming_min_mota, incoming_min_patla, incoming_min_saran, outgoing_min_mota, outgoing_min_patla, outgoing_min_saran, milling_capacity, milling_capacity1, milling_capacity2, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(Mill $mill){
-        return "DELETE FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "DELETE FROM mill WHERE uniqueid=?";
     }
 
     function deleteall(Mill $mill){
@@ -173,27 +173,27 @@ class Mill {
     }
 
     function logname(Mill $mill){
-        return "SELECT name FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "SELECT name FROM mill WHERE uniqueid=?";
     }
 
     function check(Mill $mill){
-        return "SELECT * FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "SELECT * FROM mill WHERE uniqueid=?";
     }
 
     function checkInsert(Mill $mill){
-        return "SELECT * FROM mill WHERE LOWER(id)=LOWER('".$mill->getId()."')";
+        return "SELECT * FROM mill WHERE LOWER(id)=LOWER(?)";
     }
 
     function checkEdit(Mill $mill){
-        return "SELECT * FROM mill WHERE LOWER(id)=LOWER('".$mill->getId()."')";
+        return "SELECT * FROM mill WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(Mill $mill){
-        return "UPDATE mill SET district = '".$mill->getDistrict()."',name = '".$mill->getName()."',id = '".$mill->getId()."',type = '".$mill->getType()."',latitude = '".$mill->getLatitude()."',longitude = '".$mill->getLongitude()."',incoming_min_mota = '".$mill->getIncomingMinMota()."',incoming_min_patla = '".$mill->getIncomingMinPatla()."',incoming_min_saran = '".$mill->getIncomingMinSaran()."',outgoing_min_mota = '".$mill->getOutgoingMinMota()."',outgoing_min_patla = '".$mill->getOutgoingMinPatla()."',outgoing_min_saran = '".$mill->getOutgoingMinSaran()."',milling_capacity = '".$mill->getMillingCapacity()."',milling_capacity1 = '".$mill->getMillingCapacity1()."',milling_capacity2 = '".$mill->getMillingCapacity2()."',active = '".$mill->getActive()."' WHERE uniqueid = '".$mill->getUniqueid()."'";
+        return "UPDATE mill SET district = ?,name = ?,id = ?,type = ?,latitude = ?,longitude = ?,incoming_min_mota = ?,incoming_min_patla = ?,incoming_min_saran = ?,outgoing_min_mota = ?,outgoing_min_patla = ?,outgoing_min_saran = ?,milling_capacity = ?,milling_capacity1 = ?,milling_capacity2 = ?,active = ? WHERE uniqueid = ?";
     }
 
     function updateEdit(Mill $mill){
-        return "UPDATE mill SET district = '".$mill->getDistrict()."',name = '".$mill->getName()."',type = '".$mill->getType()."',latitude = '".$mill->getLatitude()."',longitude = '".$mill->getLongitude()."',incoming_min_mota = '".$mill->getIncomingMinMota()."',incoming_min_patla = '".$mill->getIncomingMinPatla()."',incoming_min_saran = '".$mill->getIncomingMinSaran()."',outgoing_min_mota = '".$mill->getOutgoingMinMota()."',outgoing_min_patla = '".$mill->getOutgoingMinPatla()."',outgoing_min_saran = '".$mill->getOutgoingMinSaran()."',milling_capacity = '".$mill->getMillingCapacity()."',milling_capacity1 = '".$mill->getMillingCapacity1()."',milling_capacity2 = '".$mill->getMillingCapacity2()."',active = '".$mill->getActive()."' WHERE id = '".$mill->getId()."'";
+        return "UPDATE mill SET district = ?,name = ?,type = ?,latitude = ?,longitude = ?,incoming_min_mota = ?,incoming_min_patla = ?,incoming_min_saran = ?,outgoing_min_mota = ?,outgoing_min_patla = ?,outgoing_min_saran = ?,milling_capacity = ?,milling_capacity1 = ?,milling_capacity2 = ?,active = ? WHERE id = ?";
     }
 }
 

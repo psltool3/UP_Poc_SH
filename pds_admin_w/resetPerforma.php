@@ -19,7 +19,6 @@ if ($log_result && $row = $log_result->fetch_assoc()) {
 	$log_name =  $row['username'];
 }
 
-echo json_encode($_POST);
 writeLog(json_encode($_POST));
 
 $id = $_POST["id"];

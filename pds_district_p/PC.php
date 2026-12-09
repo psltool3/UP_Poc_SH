@@ -95,29 +95,33 @@ $district = $_SESSION['district_district'];
                                         <tbody>
 										<?php
 										
-										$query = "SELECT * FROM pc WHERE PC_District='$district'";
-										$result = mysqli_query($con,$query);
-										$numrows = mysqli_num_rows($result);
-										while($row = mysqli_fetch_array($result))
-										{
-											$temp_id = (string)$row['uniqueid'];
-											$status = $row['active'];
-											if($status==1){
-												$status = "<span style='padding:5px' class='btn-success btn-rounded'>Active</span>";
+										$stmtPc = mysqli_prepare($con, "SELECT * FROM pc WHERE PC_District=?");
+										if ($stmtPc) {
+											mysqli_stmt_bind_param($stmtPc, "s", $district);
+											mysqli_stmt_execute($stmtPc);
+											$result = mysqli_stmt_get_result($stmtPc);
+											while($result && ($row = mysqli_fetch_array($result)))
+											{
+												$temp_id = htmlspecialchars((string)$row['uniqueid'], ENT_QUOTES, 'UTF-8');
+												$status = $row['active'];
+												if($status==1){
+													$status = "<span style='padding:5px' class='btn-success btn-rounded'>Active</span>";
+												}
+												else{
+													$status = "<span style='padding:5px' class='btn-danger btn-rounded'>InActive</span>";
+												}
+												echo "<tr><td>" . htmlspecialchars((string)$row['PC_District'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>" . htmlspecialchars((string)$row['PC_Name'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>" . htmlspecialchars((string)$row['PC_ID'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>" . htmlspecialchars((string)$row['PC_Lat'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>" . htmlspecialchars((string)$row['PC_Long'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>" . htmlspecialchars((string)$row['PC_Paddy'], ENT_QUOTES, 'UTF-8') . "</td>".
+												"<td>$status</td>".
+												 "<td> <button class='btn btn-info btn-rounded' data-id='{$temp_id}' onclick=\"change_status(this.getAttribute('data-id'))\">Change Status</button></td>".
+												 "<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"edit_entry(this.getAttribute('data-id'))\">Edit</button></td>".
+												 "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"delete_entry(this.getAttribute('data-id'))\">Delete</button></td></tr>";
 											}
-											else{
-												$status = "<span style='padding:5px' class='btn-danger btn-rounded'>InActive</span>";
-											}
-											echo "<tr><td>{$row['PC_District']}</td>".
-											"<td>{$row['PC_Name']}</td>".
-											"<td>{$row['PC_ID']}</td>".
-											"<td>{$row['PC_Lat']}</td>".
-											"<td>{$row['PC_Long']}</td>".
-											"<td>{$row['PC_Paddy']}</td>".
-											"<td>$status</td>".
-											 "<td> <button class='btn btn-info btn-rounded' onclick=\"change_status('{$temp_id}')\">Change Status</button></td>".
-											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry('{$temp_id}')\">Edit</button></td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_entry('{$temp_id}')\">Delete</button></td></tr>";
+											mysqli_stmt_close($stmtPc);
 										}
 										
 										?>

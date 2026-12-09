@@ -2,15 +2,13 @@
 require('../util/Connection.php');
 require('../structures/Mill.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 require('../util/Logger.php');
 require('../util/Security.php');
 require ('../util/Encryption.php');
 $nonceValue = 'nonce_value';
 ini_set('max_execution_time', 3000);
-session_start();
-
-
 require('Header.php');
 
 $mapData = [
@@ -201,16 +199,36 @@ try{
                     
 					$Mill->setActive($column[$active]);
 					
-					$query_insert_check = $Mill->checkEdit($Mill);
-					$query_insert_result = mysqli_query($con, $query_insert_check);
-					$numrows_insert = mysqli_num_rows($query_insert_result);
+					$numrows_insert = 0;
+					$checkId = $Mill->getId();
+					$stmtCheck = mysqli_prepare($con, "SELECT 1 FROM mill WHERE LOWER(id)=LOWER(?)");
+					if ($stmtCheck) {
+						mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+						mysqli_stmt_execute($stmtCheck);
+						$query_insert_result = mysqli_stmt_get_result($stmtCheck);
+						if ($query_insert_result) {
+							$numrows_insert = mysqli_num_rows($query_insert_result);
+						}
+						mysqli_stmt_close($stmtCheck);
+					}
 					if($numrows_insert>0){
 						writeLog("User ->" ." Mill Updated -> ". $_SESSION['district_user'] . "| " . $Mill->getName());
-						$query_add = $Mill->updateEdit($Mill);
-						mysqli_query($con, $query_add);
+						$mDistrict = $Mill->getDistrict();
+						$mName = $Mill->getName();
+						$mLat = $Mill->getLatitude();
+						$mLon = $Mill->getLongitude();
+						$mCap = $Mill->getMillingCapacity();
+						$mActive = $Mill->getActive();
+						$mId = $Mill->getId();
+						$stmtUpdate = mysqli_prepare($con, "UPDATE mill SET district = ?, name = ?, latitude = ?, longitude = ?, milling_capacity = ?, active = ? WHERE id = ?");
+						if ($stmtUpdate) {
+							mysqli_stmt_bind_param($stmtUpdate, "sssssss", $mDistrict, $mName, $mLat, $mLon, $mCap, $mActive, $mId);
+							mysqli_stmt_execute($stmtUpdate);
+							mysqli_stmt_close($stmtUpdate);
+						}
 					}
 					else{
-						echo "Error : Mill with id ".$Mill->getId()." Does Not Exist</br>";
+						echo "Error : Mill with id ".htmlspecialchars((string)$Mill->getId(), ENT_QUOTES, 'UTF-8')." Does Not Exist</br>";
 						$redirect = 2;
 					}
 				}

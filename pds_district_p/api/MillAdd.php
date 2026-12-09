@@ -59,9 +59,18 @@ if($_SESSION['district_user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
 if (!is_numeric($_POST["latitude"]) || $_POST["latitude"] <= 0 || $_POST["latitude"] >= 45) {
 	echo "Error : Latitude must be greater than 0 and less than 45";
@@ -128,12 +137,34 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     
 	$Mill->setActive("1");
 
-    $query_insert_check = $Mill->checkInsert($Mill);
-    $query_insert_result = mysqli_query($con, $query_insert_check);
-    $numrows_insert = mysqli_num_rows($query_insert_result);
+    $numrows_insert = 0;
+    $checkId = $Mill->getId();
+    $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM mill WHERE LOWER(id)=LOWER(?)");
+    if ($stmtCheck) {
+        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+        mysqli_stmt_execute($stmtCheck);
+        $query_insert_result = mysqli_stmt_get_result($stmtCheck);
+        if ($query_insert_result) {
+            $numrows_insert = mysqli_num_rows($query_insert_result);
+        }
+        mysqli_stmt_close($stmtCheck);
+    }
     if($numrows_insert==0){
-        $query = $Mill->insert($Mill);
-        mysqli_query($con, $query);
+        $mDistrict = $Mill->getDistrict();
+        $mName = $Mill->getName();
+        $mId = $Mill->getId();
+        $mLat = $Mill->getLatitude();
+        $mLon = $Mill->getLongitude();
+        $mCap = $Mill->getMillingCapacity();
+        $mUniqueid = $Mill->getUniqueid();
+        $mActive = $Mill->getActive();
+        $mRev = $Mill->getRevenueDistrict();
+        $stmtInsert = mysqli_prepare($con, "INSERT INTO mill (district, name, id, latitude, longitude, milling_capacity, uniqueid, active, Revenue_District) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        if ($stmtInsert) {
+            mysqli_stmt_bind_param($stmtInsert, "sssssssss", $mDistrict, $mName, $mId, $mLat, $mLon, $mCap, $mUniqueid, $mActive, $mRev);
+            mysqli_stmt_execute($stmtInsert);
+            mysqli_stmt_close($stmtInsert);
+        }
         mysqli_close($con);
 		$filteredPost = $_POST;
 		unset($filteredPost['username'], $filteredPost['password']);

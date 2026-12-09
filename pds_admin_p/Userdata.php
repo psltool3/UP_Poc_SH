@@ -61,22 +61,25 @@ require('Header.php');
 										while($row = mysqli_fetch_array($result))
 										{
 											
-											$temp_id = (string)$row['uid'];
+											$temp_id = htmlspecialchars((string)$row['uid'], ENT_QUOTES, 'UTF-8');
 											$verify = $row['verified'];
 											$verified = "Not Verified";
 											if($verify==1){
 												$verified = "Verified";
 											}
+											$esc = function ($val) {
+												return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8');
+											};
 											
-											echo "<tr><td>{$row['username']}</td>".
-											 "<td>{$row['password']}</td>".
+											echo "<tr><td>" . $esc($row['username']) . "</td>".
+											 "<td>" . $esc($row['password']) . "</td>".
 											 "<td>$verified</td>".
-											 "<td>{$row['role']}</td>".
-											 "<td>{$row['count']}</td>".
-											 "<td>{$row['lastlogin']}</td>".
-											 "<td> <button class='btn btn-success btn-rounded' onclick=\"verify_funtion('{$temp_id}')\">Verify</button></td>".
-											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"block_function('{$temp_id}')\">Block</button></td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_function('{$temp_id}')\">Delete</button></td></tr>";
+											 "<td>" . $esc($row['role']) . "</td>".
+											 "<td>" . $esc($row['count']) . "</td>".
+											 "<td>" . $esc($row['lastlogin']) . "</td>".
+											 "<td> <button class='btn btn-success btn-rounded' data-id='{$temp_id}' onclick=\"verify_funtion(this.getAttribute('data-id'))\">Verify</button></td>".
+											 "<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"block_function(this.getAttribute('data-id'))\">Block</button></td>".
+											 "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"delete_function(this.getAttribute('data-id'))\">Delete</button></td></tr>";
              										
 										}
 

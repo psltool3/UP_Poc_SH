@@ -74,7 +74,7 @@ td {
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{
-											$temp_id = (string)$row['uniqueid'];
+											$temp_id = htmlspecialchars((string)$row['uniqueid'], ENT_QUOTES, 'UTF-8');
 											$status = $row['active'];
 											if($status==1){
 												$status = "<span style='padding:5px' class='btn-success btn-rounded'>Active</span>";
@@ -82,21 +82,24 @@ td {
 											else{
 												$status = "<span style='padding:5px' class='btn-danger btn-rounded'>InActive</span>";
 											}
-											echo "<tr><td>{$row['district']}</td>".
-											"<td>{$row['name']}</td>".
-											"<td>{$row['id']}</td>".
-											"<td>{$row['type']}</td>".
-											"<td>{$row['warehousetype']}</td>".
-											"<td>{$row['latitude']}</td>".
-											"<td>{$row['longitude']}</td>".
-											"<td>{$row['raw_rice']}</td>".
-											"<td>{$row['parboiled_rice']}</td>".
-											"<td>{$row['storage_rice']}</td>".
-											"<td>{$row['storage_parboiled_rice']}</td>".
+											$esc = function ($val) {
+												return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8');
+											};
+											echo "<tr><td>" . $esc($row['district']) . "</td>".
+											"<td>" . $esc($row['name']) . "</td>".
+											"<td>" . $esc($row['id']) . "</td>".
+											"<td>" . $esc($row['type']) . "</td>".
+											"<td>" . $esc($row['warehousetype']) . "</td>".
+											"<td>" . $esc($row['latitude']) . "</td>".
+											"<td>" . $esc($row['longitude']) . "</td>".
+											"<td>" . $esc($row['raw_rice']) . "</td>".
+											"<td>" . $esc($row['parboiled_rice']) . "</td>".
+											"<td>" . $esc($row['storage_rice']) . "</td>".
+											"<td>" . $esc($row['storage_parboiled_rice']) . "</td>".
 											"<td>$status</td>".
-											 "<td> <button class='btn btn-info btn-rounded' onclick=\"change_status('{$temp_id}')\">Change Status</button></td>".
-											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry('{$temp_id}')\">Edit</button></td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_entry('{$temp_id}')\">Delete</button></td></tr>";
+											 "<td> <button class='btn btn-info btn-rounded' data-id='{$temp_id}' onclick=\"change_status(this.getAttribute('data-id'))\">Change Status</button></td>".
+											 "<td> <button class='btn btn-warning btn-rounded' data-id='{$temp_id}' onclick=\"edit_entry(this.getAttribute('data-id'))\">Edit</button></td>".
+											 "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"delete_entry(this.getAttribute('data-id'))\">Delete</button></td></tr>";
 										}
 										
 										?>

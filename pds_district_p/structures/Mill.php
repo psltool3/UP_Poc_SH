@@ -94,11 +94,11 @@ class Mill {
     }
 
     function insert(Mill $mill){
-        return "INSERT INTO mill (district, name, id, latitude, longitude, milling_capacity, uniqueid, active, Revenue_District) VALUES ('".$mill->getDistrict()."','".$mill->getName()."','".$mill->getId()."','".$mill->getLatitude()."','".$mill->getLongitude()."','".$mill->getMillingCapacity()."','".$mill->getUniqueid()."','".$mill->getActive()."','".$mill->getRevenueDistrict()."')";
+        return "INSERT INTO mill (district, name, id, latitude, longitude, milling_capacity, uniqueid, active, Revenue_District) VALUES (?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(Mill $mill){
-        return "DELETE FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "DELETE FROM mill WHERE uniqueid=?";
     }
 
     function deleteall(Mill $mill){
@@ -106,27 +106,27 @@ class Mill {
     }
 
     function logname(Mill $mill){
-        return "SELECT name FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "SELECT name FROM mill WHERE uniqueid=?";
     }
 
     function check(Mill $mill){
-        return "SELECT * FROM mill WHERE uniqueid='".$mill->getUniqueid()."'";
+        return "SELECT * FROM mill WHERE uniqueid=?";
     }
 
     function checkInsert(Mill $mill){
-        return "SELECT * FROM mill WHERE LOWER(id)=LOWER('".$mill->getId()."')";
+        return "SELECT * FROM mill WHERE LOWER(id)=LOWER(?)";
     }
 
     function checkEdit(Mill $mill){
-        return "SELECT * FROM mill WHERE LOWER(id)=LOWER('".$mill->getId()."')";
+        return "SELECT * FROM mill WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(Mill $mill){
-        return "UPDATE mill SET district = '".$mill->getDistrict()."',name = '".$mill->getName()."',id = '".$mill->getId()."',latitude = '".$mill->getLatitude()."',longitude = '".$mill->getLongitude()."',milling_capacity = '".$mill->getMillingCapacity()."',active = '".$mill->getActive()."',Revenue_District = '".$mill->getRevenueDistrict()."' WHERE uniqueid = '".$mill->getUniqueid()."'";
+        return "UPDATE mill SET district = ?,name = ?,id = ?,latitude = ?,longitude = ?,milling_capacity = ?,active = ?,Revenue_District = ? WHERE uniqueid = ?";
     }
 
     function updateEdit(Mill $mill){
-        return "UPDATE mill SET district = '".$mill->getDistrict()."',name = '".$mill->getName()."',latitude = '".$mill->getLatitude()."',longitude = '".$mill->getLongitude()."',milling_capacity = '".$mill->getMillingCapacity()."',active = '".$mill->getActive()."',Revenue_District = '".$mill->getRevenueDistrict()."' WHERE id = '".$mill->getId()."'";
+        return "UPDATE mill SET district = ?,name = ?,latitude = ?,longitude = ?,milling_capacity = ?,active = ?,Revenue_District = ? WHERE id = ?";
     }
 }
 

@@ -19,11 +19,11 @@ $active = "";
 
 if (isset($_POST["uid"])) {
     $uniqueid = $_POST["uid"];
-    $query = "SELECT * FROM warehouse WHERE uniqueid='$uniqueid'";
-    $result = mysqli_query($con, $query);
-    $numrows = mysqli_num_rows($result);
-    if ($numrows != 0) {
-        $row = mysqli_fetch_assoc($result);
+    $stmt = mysqli_prepare($con, "SELECT * FROM warehouse WHERE uniqueid = ?");
+    mysqli_stmt_bind_param($stmt, "s", $uniqueid);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    if ($result && ($row = mysqli_fetch_assoc($result))) {
         $district = $row['district'];
         $name = $row['name'];
         $id = $row['id'];
@@ -329,10 +329,17 @@ if (isset($_POST["uid"])) {
 <!-- END PAGE CONTAINER -->
 
 <?php
-echo "<script>setSelectedValue('type','$type'); </script>";
-echo "<script>setSelectedValue('warehousetype','$warehousetype'); </script>";
-
+echo "<span class=\"selected-value-init\" data-target=\"type\" data-value=\"" . htmlspecialchars((string)$type, ENT_QUOTES, 'UTF-8') . "\" style=\"display:none\"></span>";
+echo "<span class=\"selected-value-init\" data-target=\"warehousetype\" data-value=\"" . htmlspecialchars((string)$warehousetype, ENT_QUOTES, 'UTF-8') . "\" style=\"display:none\"></span>";
 ?>
+<script>
+(function () {
+	var items = document.getElementsByClassName("selected-value-init");
+	for (var i = 0; i < items.length; i++) {
+		setSelectedValue(items[i].getAttribute("data-target"), items[i].getAttribute("data-value"));
+	}
+})();
+</script>
 
 <!-- START SCRIPTS -->
 <script type="text/javascript" src="js/plugins/jquery/jquery.min.js"></script>

@@ -56,9 +56,18 @@ if($_SESSION['district_user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+if ($stmtLogin) {
+    mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+    mysqli_stmt_execute($stmtLogin);
+    $result = mysqli_stmt_get_result($stmtLogin);
+    if ($result) {
+        $row = mysqli_fetch_assoc($result);
+    }
+    mysqli_stmt_close($stmtLogin);
+}
 
 if(!isValidCoordinate($_POST["latitude"],'latitude') or !isValidCoordinate($_POST["longitude"],'longitude')){
 	echo "Error : Check Latitude and Longitude Value";
@@ -138,12 +147,38 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     
     $Warehouse->setActive("1");
 
-    $query_insert_check = $Warehouse->checkInsert($Warehouse);
-    $query_insert_result = mysqli_query($con, $query_insert_check);
-    $numrows_insert = mysqli_num_rows($query_insert_result);
+    $numrows_insert = 0;
+    $checkId = $Warehouse->getId();
+    $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM warehouse WHERE LOWER(id)=LOWER(?)");
+    if ($stmtCheck) {
+        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+        mysqli_stmt_execute($stmtCheck);
+        $query_insert_result = mysqli_stmt_get_result($stmtCheck);
+        if ($query_insert_result) {
+            $numrows_insert = mysqli_num_rows($query_insert_result);
+        }
+        mysqli_stmt_close($stmtCheck);
+    }
     if($numrows_insert==0){
-        $query = $Warehouse->insert($Warehouse);
-        mysqli_query($con, $query);
+        $wDistrict = $Warehouse->getDistrict();
+        $wName = $Warehouse->getName();
+        $wId = $Warehouse->getId();
+        $wWarehousetype = $Warehouse->getWarehousetype();
+        $wType = $Warehouse->getType();
+        $wLat = $Warehouse->getLatitude();
+        $wLon = $Warehouse->getLongitude();
+        $wRawRice = $Warehouse->getRawRice();
+        $wParboiledRice = $Warehouse->getParboiledRice();
+        $wStorageRice = $Warehouse->getStorageRice();
+        $wStorageParboiledRice = $Warehouse->getStorageParboiledRice();
+        $wUniqueid = $Warehouse->getUniqueid();
+        $wActive = $Warehouse->getActive();
+        $stmtInsert = mysqli_prepare($con, "INSERT INTO warehouse (district, name, id, warehousetype, type, latitude, longitude, raw_rice, parboiled_rice, storage_rice, storage_parboiled_rice, uniqueid, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        if ($stmtInsert) {
+            mysqli_stmt_bind_param($stmtInsert, "sssssssssssss", $wDistrict, $wName, $wId, $wWarehousetype, $wType, $wLat, $wLon, $wRawRice, $wParboiledRice, $wStorageRice, $wStorageParboiledRice, $wUniqueid, $wActive);
+            mysqli_stmt_execute($stmtInsert);
+            mysqli_stmt_close($stmtInsert);
+        }
         mysqli_close($con);
 		$filteredPost = $_POST;
 		unset($filteredPost['username'], $filteredPost['password']);

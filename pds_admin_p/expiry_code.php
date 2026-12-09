@@ -3,10 +3,14 @@
 session_start();
 
 // Database connection
-$servername = "localhost";
-$username = "username";
-$password = "password";
-$dbname = "your_database";
+$servername = getenv('DB_HOST') ?: 'localhost';
+$username = getenv('DB_USER');
+$password = getenv('DB_PASS');
+$dbname = getenv('DB_NAME');
+
+if ($username === false || $password === false || $dbname === false) {
+    die("Database configuration missing.");
+}
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);
@@ -18,13 +22,11 @@ if ($conn->connect_error) {
 
 // Login function
 function login($username, $password, $conn) {
-    // Sanitize input
-    $username = mysqli_real_escape_string($conn, $username);
-    $password = mysqli_real_escape_string($conn, $password);
-
     // Query to fetch user from database
-    $sql = "SELECT * FROM users WHERE username='$username'";
-    $result = $conn->query($sql);
+    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     if ($result->num_rows == 1) {
         $row = $result->fetch_assoc();
@@ -33,8 +35,10 @@ function login($username, $password, $conn) {
             // Check if user has an active session
             $user_id = $row['id'];
             $device_info = $_SERVER['HTTP_USER_AGENT']; // Get device info
-            $sql_session = "SELECT * FROM sessions WHERE user_id='$user_id' AND is_active=1";
-            $result_session = $conn->query($sql_session);
+            $stmt_session = $conn->prepare("SELECT * FROM sessions WHERE user_id = ? AND is_active = 1");
+            $stmt_session->bind_param("s", $user_id);
+            $stmt_session->execute();
+            $result_session = $stmt_session->get_result();
             if ($result_session->num_rows > 0) {
                 // User already has an active session, deny login
                 return "User already logged in from another device.";
@@ -43,8 +47,9 @@ function login($username, $password, $conn) {
                 $session_id = session_id();
                 $current_time = time();
                 $expiry_time = $current_time + 3600; // Session expiry time (1 hour)
-                $sql_insert_session = "INSERT INTO sessions (user_id, session_id, device_info, expiry_time, is_active) VALUES ('$user_id', '$session_id', '$device_info', '$expiry_time', 1)";
-                if ($conn->query($sql_insert_session) === TRUE) {
+                $stmt_insert = $conn->prepare("INSERT INTO sessions (user_id, session_id, device_info, expiry_time, is_active) VALUES (?, ?, ?, ?, 1)");
+                $stmt_insert->bind_param("sssi", $user_id, $session_id, $device_info, $expiry_time);
+                if ($stmt_insert->execute() === TRUE) {
                     return "Login successful!";
                 } else {
                     return "Error creating session: " . $conn->error;
@@ -62,8 +67,9 @@ function login($username, $password, $conn) {
 function logout($conn) {
     // Delete session from database
     $session_id = session_id();
-    $sql_delete_session = "DELETE FROM sessions WHERE session_id='$session_id'";
-    if ($conn->query($sql_delete_session) === TRUE) {
+    $stmt_del = $conn->prepare("DELETE FROM sessions WHERE session_id = ?");
+    $stmt_del->bind_param("s", $session_id);
+    if ($stmt_del->execute() === TRUE) {
         // Destroy session
         session_unset();
         session_destroy();
@@ -78,8 +84,9 @@ function expireSessions($conn) {
     // Current time
     $current_time = time();
     // Query to delete expired sessions
-    $sql_delete_expired_sessions = "DELETE FROM sessions WHERE expiry_time <= '$current_time'";
-    if ($conn->query($sql_delete_expired_sessions) === TRUE) {
+    $stmt_exp = $conn->prepare("DELETE FROM sessions WHERE expiry_time <= ?");
+    $stmt_exp->bind_param("i", $current_time);
+    if ($stmt_exp->execute() === TRUE) {
         return "Expired sessions deleted!";
     } else {
         return "Error deleting expired sessions: " . $conn->error;

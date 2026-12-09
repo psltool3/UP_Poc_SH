@@ -10,7 +10,8 @@ require('../util/Logger.php');
 $nonceValue = 'nonce_value';
 
 if(!SessionCheck()){
-	return;
+	http_response_code(403);
+	exit("Unauthorized access.");
 }
 
 $mapData = [
@@ -58,30 +59,28 @@ if($numrows>0){
 
 
 // Headers for download 
-header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment;filename="' . $fileName . '"');
 header('Cache-Control: max-age=0');
 
-// Display column names as first row 
-$excelDataColumns = implode(",", array_values($columns)) . "\n";
-
-// Render excel data 
-echo $excelDataColumns;
+$output = fopen('php://output', 'w');
+fputcsv($output, array_values($columns));
 
 $query = "SELECT * FROM warehouse WHERE 1";
 $result = mysqli_query($con,$query);
 $numrows = mysqli_num_rows($result);
 if($numrows>0){
 	while($row = mysqli_fetch_array($result)){
+		$rowData = array();
 		for($i=0;$i<count($columns);$i++){
 			if ($columns[$i] !== "uniqueid") {
-				filterData($row[$mapData[$columns[$i]]]);
-				echo '"' . $row[$mapData[$columns[$i]]] . '",';
-            }
-        }
-		echo "\n";
+				$rowData[] = $row[$mapData[$columns[$i]]] ?? '';
+			}
+		}
+		fputcsv($output, $rowData);
 	}
 }
+fclose($output);
 
 exit();
 

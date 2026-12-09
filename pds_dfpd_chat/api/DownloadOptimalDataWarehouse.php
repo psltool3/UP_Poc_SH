@@ -1,6 +1,8 @@
 <?php
 
 require('../util/Connection.php');
+require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require '../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
@@ -17,7 +19,15 @@ if (isset($_GET['format'])) {
 	$tableData = array();
     array_push($tableData,$columns);
 
-	$query = "SELECT * FROM ".$tablename." WHERE 1";
+    $validTable = null;
+    $tblRes = mysqli_query($con, "SHOW TABLES");
+    if ($tblRes) {
+        while ($tblRow = mysqli_fetch_row($tblRes)) {
+            if ($tblRow[0] === $tablename) { $validTable = $tblRow[0]; break; }
+        }
+    }
+    if ($validTable === null) { http_response_code(400); exit; }
+    $query = "SELECT * FROM `" . $validTable . "` WHERE 1";
     $result = mysqli_query($con,$query);
     $numrows = mysqli_num_rows($result);
     

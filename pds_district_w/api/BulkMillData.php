@@ -2,15 +2,13 @@
 require('../util/Connection.php');
 require('../structures/Mill.php');
 require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 require('../structures/Login.php');
 require('../util/Logger.php');
 require('../util/Security.php');
 require ('../util/Encryption.php');
 $nonceValue = 'nonce_value';
 ini_set('max_execution_time', 3000);
-session_start();
-
-
 require('Header.php');
 
 $mapData = [
@@ -202,9 +200,18 @@ try{
                     
 					$Mill->setActive($column[$active]);
 					while(true){
-						$query_check = $Mill->check($Mill);
-						$query_result = mysqli_query($con, $query_check);
-						$numrows = mysqli_num_rows($query_result);
+						$checkUid = $Mill->getUniqueid();
+						$numrows = 0;
+						$stmtCheck = mysqli_prepare($con, "SELECT 1 FROM mill WHERE uniqueid=?");
+						if ($stmtCheck) {
+							mysqli_stmt_bind_param($stmtCheck, "s", $checkUid);
+							mysqli_stmt_execute($stmtCheck);
+							$query_result = mysqli_stmt_get_result($stmtCheck);
+							if ($query_result) {
+								$numrows = mysqli_num_rows($query_result);
+							}
+							mysqli_stmt_close($stmtCheck);
+						}
 						if($numrows==0){
 							break;
 						}
@@ -213,16 +220,37 @@ try{
 							$Mill->setUniqueid(substr($uniqueid,0,15));
 						}
 					}
-					$query_insert_check = $Mill->checkInsert($Mill);
-					$query_insert_result = mysqli_query($con, $query_insert_check);
-					$numrows_insert = mysqli_num_rows($query_insert_result);
+					$numrows_insert = 0;
+					$checkId = $Mill->getId();
+					$stmtInsertCheck = mysqli_prepare($con, "SELECT 1 FROM mill WHERE LOWER(id)=LOWER(?)");
+					if ($stmtInsertCheck) {
+						mysqli_stmt_bind_param($stmtInsertCheck, "s", $checkId);
+						mysqli_stmt_execute($stmtInsertCheck);
+						$query_insert_result = mysqli_stmt_get_result($stmtInsertCheck);
+						if ($query_insert_result) {
+							$numrows_insert = mysqli_num_rows($query_insert_result);
+						}
+						mysqli_stmt_close($stmtInsertCheck);
+					}
 					if($numrows_insert==0){
 						writeLog("User ->" ." Mill Added -> ". $_SESSION['district_user'] . "| " . $Mill->getName());
-						$query_add = $Mill->insert($Mill);
-						mysqli_query($con, $query_add);
+						$mDistrict = $Mill->getDistrict();
+						$mName = $Mill->getName();
+						$mId = $Mill->getId();
+						$mLat = $Mill->getLatitude();
+						$mLon = $Mill->getLongitude();
+						$mCap = $Mill->getMillingCapacity();
+						$mUid = $Mill->getUniqueid();
+						$mActive = $Mill->getActive();
+						$stmtAdd = mysqli_prepare($con, "INSERT INTO mill (district, name, id, latitude, longitude, milling_capacity, uniqueid, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+						if ($stmtAdd) {
+							mysqli_stmt_bind_param($stmtAdd, "ssssssss", $mDistrict, $mName, $mId, $mLat, $mLon, $mCap, $mUid, $mActive);
+							mysqli_stmt_execute($stmtAdd);
+							mysqli_stmt_close($stmtAdd);
+						}
 					}
 					else{
-						echo "Error : Mill with id ".$Mill->getId()." Already Exist</br>";
+						echo "Error : Mill with id ".htmlspecialchars((string)$Mill->getId(), ENT_QUOTES, 'UTF-8')." Already Exist</br>";
 						$redirect = 2;
 					}
 				}

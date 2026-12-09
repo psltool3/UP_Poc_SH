@@ -98,11 +98,11 @@ class StoragePoint {
     }
 	
 	function insert(StoragePoint $storagePoint){
-        return "INSERT INTO storage_point (district, name, id, warehousetype, type, latitude, longitude, capacity, uniqueid, active) VALUES ('".$storagePoint->getDistrict()."','".$storagePoint->getName()."','".$storagePoint->getId()."','".$storagePoint->getWarehousetype()."','".$storagePoint->getType()."','".$storagePoint->getLatitude()."','".$storagePoint->getLongitude()."','".$storagePoint->getCapacity()."','".$storagePoint->getUniqueid()."','".$storagePoint->getActive()."')";
+        return "INSERT INTO storage_point (district, name, id, warehousetype, type, latitude, longitude, capacity, uniqueid, active) VALUES (?,?,?,?,?,?,?,?,?,?)";
     }
 
     function delete(StoragePoint $storagePoint){
-        return "DELETE FROM storage_point WHERE uniqueid='".$storagePoint->getUniqueid()."'";
+        return "DELETE FROM storage_point WHERE uniqueid=?";
     }
 	
 	function deleteall(StoragePoint $storagePoint){
@@ -111,28 +111,28 @@ class StoragePoint {
 	
 	function logname(StoragePoint $storagePoint){
 
-        return "SELECT name FROM storage_point WHERE uniqueid='".$storagePoint->getUniqueid()."'";
+        return "SELECT name FROM storage_point WHERE uniqueid=?";
 
     }
 	
 	function check(StoragePoint $storagePoint){
-        return "SELECT * FROM storage_point WHERE uniqueid='".$storagePoint->getUniqueid()."'";
+        return "SELECT * FROM storage_point WHERE uniqueid=?";
     }
 	
 	function checkInsert(StoragePoint $storagePoint){
-        return "SELECT * FROM storage_point WHERE LOWER(id)=LOWER('".$storagePoint->getId()."')";
+        return "SELECT * FROM storage_point WHERE LOWER(id)=LOWER(?)";
     }
 	
 	function checkEdit(StoragePoint $storagePoint){
-        return "SELECT * FROM storage_point WHERE LOWER(id)=LOWER('".$storagePoint->getId()."')";
+        return "SELECT * FROM storage_point WHERE LOWER(id)=LOWER(?)";
     }
 
     function update(StoragePoint $storagePoint){
-      return  "UPDATE storage_point SET district = '".$storagePoint->getDistrict()."',name = '".$storagePoint->getName()."',id = '".$storagePoint->getId()."',warehousetype = '".$storagePoint->getWarehousetype()."',type = '".$storagePoint->getType()."',latitude = '".$storagePoint->getLatitude()."',longitude = '".$storagePoint->getLongitude()."',capacity = '".$storagePoint->getCapacity()."',active = '".$storagePoint->getActive()."' WHERE uniqueid = '".$storagePoint->getUniqueid()."'";
+      return  "UPDATE storage_point SET district = ?,name = ?,id = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,capacity = ?,active = ? WHERE uniqueid = ?";
     }
 	
 	function updateEdit(StoragePoint $storagePoint){
-      return  "UPDATE storage_point SET district = '".$storagePoint->getDistrict()."',name = '".$storagePoint->getName()."',warehousetype = '".$storagePoint->getWarehousetype()."',type = '".$storagePoint->getType()."',latitude = '".$storagePoint->getLatitude()."',longitude = '".$storagePoint->getLongitude()."',capacity = '".$storagePoint->getCapacity()."',active = '".$storagePoint->getActive()."' WHERE id = '".$storagePoint->getId()."'";
+      return  "UPDATE storage_point SET district = ?,name = ?,warehousetype = ?,type = ?,latitude = ?,longitude = ?,capacity = ?,active = ? WHERE id = ?";
     }
 }
 

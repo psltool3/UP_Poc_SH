@@ -37,8 +37,24 @@ if (empty($id) || !preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
 }
 
 $tablename = "optimiseddata_" . $id;
+$validTable = null;
+$stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
+if ($stmt_tbl) {
+    $stmt_tbl->bind_param("s", $tablename);
+    $stmt_tbl->execute();
+    $res_tbl = $stmt_tbl->get_result();
+    if ($res_tbl && ($tblRow = $res_tbl->fetch_row())) {
+        $validTable = $tblRow[0];
+    }
+    $stmt_tbl->close();
+}
 
-$stmt = $con->prepare("SELECT DISTINCT from_id, from_name FROM `$tablename` WHERE to_district = ?");
+if (!$validTable) {
+    echo json_encode(array());
+    return;
+}
+
+$stmt = $con->prepare("SELECT DISTINCT from_id, from_name FROM `" . $validTable . "` WHERE to_district = ?");
 $stmt->bind_param("s", $district);
 $stmt->execute();
 $result = $stmt->get_result();

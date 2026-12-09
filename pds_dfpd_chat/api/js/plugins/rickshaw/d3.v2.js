@@ -2953,9 +2953,9 @@
   d3.html = function(url, callback) {
     d3.text(url, "text/html", function(text) {
       if (text != null) {
-        var range = document.createRange();
-        range.selectNode(document.body);
-        text = range.createContextualFragment(text);
+        var fragment = document.createDocumentFragment();
+        fragment.appendChild(document.createTextNode(text));
+        text = fragment;
       }
       callback(text);
     });

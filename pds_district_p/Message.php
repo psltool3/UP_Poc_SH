@@ -4,10 +4,13 @@ require('util/SessionCheck.php');
 require('Header.php');
 
 $username = $_SESSION['district_user'];
-$query = "SELECT uid FROM login WHERE username='$username'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$userid = $row['uid'];
+$stmt_user = mysqli_prepare($con, "SELECT uid FROM login WHERE username = ?");
+mysqli_stmt_bind_param($stmt_user, "s", $username);
+mysqli_stmt_execute($stmt_user);
+$result = mysqli_stmt_get_result($stmt_user);
+$row = $result ? mysqli_fetch_assoc($result) : null;
+mysqli_stmt_close($stmt_user);
+$userid = $row ? $row['uid'] : '';
 
 
 ?>
@@ -80,16 +83,20 @@ $userid = $row['uid'];
                                         <tbody id="table_body">
 										<?php
 										
-										$query = "SELECT * FROM user_message WHERE user_id='$userid'";
-										$result = mysqli_query($con,$query);
-										$numrows = mysqli_num_rows($result);
-										while($row = mysqli_fetch_array($result))
+										$stmt_msg = mysqli_prepare($con, "SELECT * FROM user_message WHERE user_id = ?");
+										mysqli_stmt_bind_param($stmt_msg, "s", $userid);
+										mysqli_stmt_execute($stmt_msg);
+										$result = mysqli_stmt_get_result($stmt_msg);
+										while($result && ($row = mysqli_fetch_array($result)))
 										{
-											$temp_id = (string)$row['id'];
-											echo "<tr><td>{$row['message']}</td>".
-											 "<td>{$row['date']}</td>".
-											 "<td>{$row['acknowledged']}</td>".
-											 "<td> <button class='btn btn-success btn-rounded' onclick=\"read_message('{$temp_id}')\">Mark as read</button></td></tr>";
+											$temp_id = htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8');
+											$esc = function ($val) {
+												return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8');
+											};
+											echo "<tr><td>" . $esc($row['message']) . "</td>".
+											 "<td>" . $esc($row['date']) . "</td>".
+											 "<td>" . $esc($row['acknowledged']) . "</td>".
+											 "<td> <button class='btn btn-success btn-rounded' data-id='{$temp_id}' onclick=\"read_message(this.getAttribute('data-id'))\">Mark as read</button></td></tr>";
              							}
 
 										?>

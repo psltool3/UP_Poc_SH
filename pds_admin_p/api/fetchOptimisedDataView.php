@@ -1,5 +1,7 @@
 <?php
 require('../util/Connection.php');
+require('../util/SessionFunction.php');
+if (!SessionCheck()) { http_response_code(403); exit('Unauthorized access.'); }
 
 
 $district = $_POST['district'];
@@ -7,10 +9,24 @@ $tablename = $_POST['tablename'];
 $data = null;
 
 
-$query = "SELECT * FROM ".$tablename." WHERE to_district='".$district."'";
-$result = mysqli_query($con,$query);
-$numrows = mysqli_num_rows($result);
-while($row = mysqli_fetch_array($result))
+$validTable = null;
+$tblRes = mysqli_query($con, "SHOW TABLES");
+if ($tblRes) {
+    while ($tblRow = mysqli_fetch_row($tblRes)) {
+        if ($tblRow[0] === $tablename) { $validTable = $tblRow[0]; break; }
+    }
+}
+$result = false;
+if ($validTable !== null) {
+    $stmt = mysqli_prepare($con, "SELECT * FROM `" . $validTable . "` WHERE to_district = ?");
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "s", $district);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+    }
+}
+$numrows = $result ? mysqli_num_rows($result) : 0;
+while($result && ($row = mysqli_fetch_array($result)))
 {
 	
 	if($row['new_id_admin']!=null or $row['new_id_admin']!=""){

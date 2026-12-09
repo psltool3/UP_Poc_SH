@@ -22,6 +22,7 @@ while($row = mysqli_fetch_array($result))
 	array_push($response,$temp);
 }
 
-echo json_encode($response);
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode($response, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP);
 
 ?>

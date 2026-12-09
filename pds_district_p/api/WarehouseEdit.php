@@ -55,10 +55,20 @@ if($_SESSION['district_user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$numrows = mysqli_num_rows($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+$numrows = 0;
+if ($stmtLogin) {
+    mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+    mysqli_stmt_execute($stmtLogin);
+    $result = mysqli_stmt_get_result($stmtLogin);
+    if ($result) {
+        $numrows = mysqli_num_rows($result);
+        $row = mysqli_fetch_assoc($result);
+    }
+    mysqli_stmt_close($stmtLogin);
+}
 
 
 if(!isValidCoordinate($_POST["latitude"],'latitude') or !isValidCoordinate($_POST["longitude"],'longitude')){
@@ -140,21 +150,44 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     
     $Warehouse->setActive($active);
 
-    $query_check = $Warehouse->checkEdit($Warehouse);
-    $query_result = mysqli_query($con, $query_check);
-    $numrows = mysqli_num_rows($query_result);
-    if($numrows!=0){
-        $row = mysqli_fetch_assoc($query_result);
-        $uniqueid_check = $row["uniqueid"];
-        if($uniqueid!=$uniqueid_check){
-            echo "Error : in updating data as Warehouse id already exist ID: ".$id;
-            echo "</br>";
-            exit();
+    $checkId = $Warehouse->getId();
+    $stmtCheck = mysqli_prepare($con, "SELECT uniqueid FROM warehouse WHERE LOWER(id)=LOWER(?)");
+    if ($stmtCheck) {
+        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+        mysqli_stmt_execute($stmtCheck);
+        $query_result = mysqli_stmt_get_result($stmtCheck);
+        if ($query_result && mysqli_num_rows($query_result) != 0) {
+            $rowCheck = mysqli_fetch_assoc($query_result);
+            $uniqueid_check = $rowCheck["uniqueid"];
+            if ($uniqueid != $uniqueid_check) {
+                mysqli_stmt_close($stmtCheck);
+                echo "Error : in updating data as Warehouse id already exist ID: " . htmlspecialchars($id, ENT_QUOTES, 'UTF-8');
+                echo "</br>";
+                exit();
+            }
         }
+        mysqli_stmt_close($stmtCheck);
     }
 
-    $query = $Warehouse->update($Warehouse);
-    mysqli_query($con, $query);
+    $wDistrict = $Warehouse->getDistrict();
+    $wName = $Warehouse->getName();
+    $wId = $Warehouse->getId();
+    $wWarehousetype = $Warehouse->getWarehousetype();
+    $wType = $Warehouse->getType();
+    $wLat = $Warehouse->getLatitude();
+    $wLon = $Warehouse->getLongitude();
+    $wRawRice = $Warehouse->getRawRice();
+    $wParboiledRice = $Warehouse->getParboiledRice();
+    $wStorageRice = $Warehouse->getStorageRice();
+    $wStorageParboiledRice = $Warehouse->getStorageParboiledRice();
+    $wActive = $Warehouse->getActive();
+    $wUniqueid = $Warehouse->getUniqueid();
+    $stmtUpdate = mysqli_prepare($con, "UPDATE warehouse SET district = ?, name = ?, id = ?, warehousetype = ?, type = ?, latitude = ?, longitude = ?, raw_rice = ?, parboiled_rice = ?, storage_rice = ?, storage_parboiled_rice = ?, active = ? WHERE uniqueid = ?");
+    if ($stmtUpdate) {
+        mysqli_stmt_bind_param($stmtUpdate, "sssssssssssss", $wDistrict, $wName, $wId, $wWarehousetype, $wType, $wLat, $wLon, $wRawRice, $wParboiledRice, $wStorageRice, $wStorageParboiledRice, $wActive, $wUniqueid);
+        mysqli_stmt_execute($stmtUpdate);
+        mysqli_stmt_close($stmtUpdate);
+    }
 
     mysqli_close($con);
 	

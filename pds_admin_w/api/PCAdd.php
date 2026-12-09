@@ -55,9 +55,18 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$usernameParam = $person->getUsername();
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+$row = null;
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $usernameParam);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
 if (!is_numeric($_POST["latitude"]) || $_POST["latitude"] <= 0 || $_POST["latitude"] >= 45) {
 	echo "Error : Latitude must be greater than 0 and less than 45";
@@ -113,15 +122,40 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
     
 	$PC->setActive("1");
 
-    $query_insert_check = $PC->checkInsert($PC);
-    $query_insert_result = mysqli_query($con, $query_insert_check);
-    $numrows_insert = mysqli_num_rows($query_insert_result);
+    $numrows_insert = 0;
+    $checkId = $PC->getId();
+    $stmtCheck = mysqli_prepare($con, "SELECT 1 FROM pc1 WHERE LOWER(PC_ID)=LOWER(?)");
+    if ($stmtCheck) {
+        mysqli_stmt_bind_param($stmtCheck, "s", $checkId);
+        mysqli_stmt_execute($stmtCheck);
+        $query_insert_result = mysqli_stmt_get_result($stmtCheck);
+        if ($query_insert_result) {
+            $numrows_insert = mysqli_num_rows($query_insert_result);
+        }
+        mysqli_stmt_close($stmtCheck);
+    }
     if($numrows_insert==0){
-        $query = $PC->insert($PC);
-        if (!mysqli_query($con, $query)) {
+        $pDistrict = $PC->getDistrict();
+        $pName = $PC->getName();
+        $pId = $PC->getId();
+        $pAgencyName = $PC->getAgencyName();
+        $pLat = $PC->getLatitude();
+        $pLon = $PC->getLongitude();
+        $pPaddy = $PC->getPaddy();
+        $pUniqueid = $PC->getUniqueid();
+        $pActive = $PC->getActive();
+        $stmtInsert = mysqli_prepare($con, "INSERT INTO pc1 (PC_District, PC_Name, PC_ID, Agency_Name, PC_Lat, PC_Long, PC_Paddy, uniqueid, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        if (!$stmtInsert) {
             echo "Error description: " . mysqli_error($con);
             exit();
         }
+        mysqli_stmt_bind_param($stmtInsert, "sssssssss", $pDistrict, $pName, $pId, $pAgencyName, $pLat, $pLon, $pPaddy, $pUniqueid, $pActive);
+        if (!mysqli_stmt_execute($stmtInsert)) {
+            echo "Error description: " . mysqli_stmt_error($stmtInsert);
+            mysqli_stmt_close($stmtInsert);
+            exit();
+        }
+        mysqli_stmt_close($stmtInsert);
         mysqli_close($con);
 		$filteredPost = $_POST;
 		unset($filteredPost['username'], $filteredPost['password']);

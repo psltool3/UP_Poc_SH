@@ -134,7 +134,7 @@ class Protection
      *
      * @var string
      */
-    private $password = '';
+    private $password;
 
     /**
      * Algorithm name.
@@ -580,7 +580,7 @@ class Protection
      */
     public function getPassword()
     {
-        return $this->password;
+        return $this->password ?? '';
     }
 
     /**

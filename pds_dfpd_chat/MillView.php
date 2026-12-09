@@ -3,7 +3,7 @@ require('util/Connection.php');
 require('util/SessionCheck.php');
 require('Header.php');
 
-$id = $_POST['id'];
+$id = preg_replace('/[^a-zA-Z0-9_]/', '', (string)($_POST['id'] ?? ''));
 $isLeg1 = false;
 if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
     $tablename = "pc1_leg1_".$id;
@@ -13,6 +13,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 }
 
 ?>
+<input type="hidden" id="view_tablename" value="<?php echo htmlspecialchars($tablename, ENT_QUOTES, 'UTF-8'); ?>" />
 <style>
      td {
             font-size: 16px; /* Increase font size for table headers and data cells */
@@ -173,7 +174,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		
 		document.getElementById('downloadCSV').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				const csvResponse = await fetch('api/DownloadOptimalDataMill.php?format=csv&tableName='+tableName);
 				const csvBlob = await csvResponse.blob();
 				downloadFile(csvBlob, 'Uttar_Pradesh_Mill_' + getDateString() + '.csv');
@@ -185,7 +186,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading XLSX
 		document.getElementById('downloadXLSX').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';
+				var tableName = document.getElementById('view_tablename').value;
 				const excelResponse = await fetch('api/DownloadOptimalDataMill.php?format=xlsx&tableName='+tableName);
 				const excelBlob = await excelResponse.blob();
 				downloadFile(excelBlob, 'Uttar_Pradesh_Mill_' + getDateString() + '.xlsx');
@@ -197,7 +198,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 		// Event listener for downloading PDF
 		document.getElementById('downloadPDF').addEventListener('click', async function() {
 			try {
-				var tableName = '<?php echo $tablename ?>';	
+				var tableName = document.getElementById('view_tablename').value;	
 				const pdfResponse = await fetch('api/DownloadOptimalDataMill.php?format=pdf&tableName='+tableName);
 				const pdfBlob = await pdfResponse.blob();
 

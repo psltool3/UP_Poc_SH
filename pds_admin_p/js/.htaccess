@@ -1,4 +1,19 @@
-﻿Options -Indexes
-<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|cgi|pl|py|sh|exe)$">
+Options -Indexes
+
+# Explicitly disable PHP execution
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps
+
+# Block access to potentially executable or sensitive file types
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|php8|phps|cgi|pl|py|sh|exe)$">
+    SetHandler default-handler
     Require all denied
 </FilesMatch>

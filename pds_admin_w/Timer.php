@@ -67,8 +67,10 @@ require('Header.php');
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{
-											echo "<tr><td>{$row['deadline_date']}</td>".
-											"<td>{$row['deadline_time']}</td>".
+											$deadline_date = htmlspecialchars((string)($row['deadline_date'] ?? ''), ENT_QUOTES, 'UTF-8');
+											$deadline_time = htmlspecialchars((string)($row['deadline_time'] ?? ''), ENT_QUOTES, 'UTF-8');
+											echo "<tr><td>{$deadline_date}</td>".
+											"<td>{$deadline_time}</td>".
 											 "<td> <button class='btn btn-warning btn-rounded' onclick=\"edit_entry()\">Edit</button></td></tr>";
 										}
 										

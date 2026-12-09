@@ -87,10 +87,11 @@ while($row = mysqli_fetch_assoc($result)){
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{
-											$temp_id = (string)$row['uid'];
-											echo "<tr><td>{$row['username']}</td>".
-											 "<td>{$row['role']}</td>".
-											 "<td> <button class='btn btn-success btn-rounded' onclick=\"send_email('{$temp_id}')\">Send Message</button></td></tr>";
+											$temp_id = htmlspecialchars((string)$row['uid'], ENT_QUOTES, 'UTF-8');
+											$esc = function ($val) { return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8'); };
+											echo "<tr><td>" . $esc($row['username']) . "</td>" .
+											 "<td>" . $esc($row['role']) . "</td>" .
+											 "<td> <button class='btn btn-success btn-rounded' data-id='{$temp_id}' onclick=\"send_email(this.getAttribute('data-id'))\">Send Message</button></td></tr>";
              							}
 
 										?>
@@ -118,13 +119,14 @@ while($row = mysqli_fetch_assoc($result)){
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{
-											$temp_id = (string)$row['id'];
-											$email = $uid_email[$row['user_id']];
-											echo "<tr><td>{$email}</td>".
-											 "<td>{$row['message']}</td>".
-											 "<td>{$row['date']}</td>".
-											 "<td>{$row['acknowledged']}</td>".
-											 "<td> <button class='btn btn-danger btn-rounded' onclick=\"delete_message('{$temp_id}')\">Delete Message</button></td></tr>";
+											$temp_id = htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8');
+											$email = $uid_email[$row['user_id']] ?? '';
+											$esc = function ($val) { return htmlspecialchars((string)($val ?? ''), ENT_QUOTES, 'UTF-8'); };
+											echo "<tr><td>" . $esc($email) . "</td>" .
+											 "<td>" . $esc($row['message']) . "</td>" .
+											 "<td>" . $esc($row['date']) . "</td>" .
+											 "<td>" . $esc($row['acknowledged']) . "</td>" .
+											 "<td> <button class='btn btn-danger btn-rounded' data-id='{$temp_id}' onclick=\"delete_message(this.getAttribute('data-id'))\">Delete Message</button></td></tr>";
              							}
 
 										?>
