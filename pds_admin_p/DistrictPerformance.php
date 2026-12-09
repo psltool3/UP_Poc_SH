@@ -250,7 +250,7 @@ function getYearMonth(){
 			timeout: 216000,
 			success: function(result){
 				try{
-					var data = JSON.parse(result);
+					var data = (typeof result === 'string' ? JSON.parse(result) : result);
 					var monthYearCombinations = data.map(item => `${item.month}_${item.year}`);
 					var dropdown = document.getElementById("month");
 					

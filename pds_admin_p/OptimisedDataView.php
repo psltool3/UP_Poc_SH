@@ -289,7 +289,7 @@ if (isset($_POST['step']) && $_POST['step'] == 'leg1') {
 				//console.log(result);
 				try {
 					$('#optimised_table').empty();
-					var resultarray = JSON.parse(result);
+					var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 					var obj = resultarray["data"];
 					for (var datafield in obj) {
 						var display_commodity = obj[datafield]["commodity"];

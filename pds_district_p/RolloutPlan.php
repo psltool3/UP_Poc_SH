@@ -380,7 +380,7 @@ if ($rolled_out == '1' && !empty($id)) {
 					uniqueid_bool_array = [];
 					console.log(result);
 					try {
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var countimplemented = resultarray["implemented"];
 						var countnotimplemented = resultarray["notimplemented"];
 						document.getElementById("countimplemented").innerHTML = countimplemented;
@@ -427,7 +427,7 @@ if ($rolled_out == '1' && !empty($id)) {
 		timeout: 59000,
 		success: function (result) {
 			try {
-				var data = JSON.parse(result);
+				var data = (typeof result === 'string' ? JSON.parse(result) : result);
 				var monthYearCombinations = data.map(item => `${item.year}_${item.month}_${item.day}`);
 				var dropdown = document.getElementById("month");
 

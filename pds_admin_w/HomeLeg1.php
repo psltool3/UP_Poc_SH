@@ -883,7 +883,7 @@ require('Header.php');
 
 				try {
 					/*if(firstStart==0){
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? (typeof result === 'string' ? JSON.parse(result) : result) : result);
 						var monthsString = resultarray[0]["applicable"];
 						var monthsArray = monthsString.split(',');
 						applicableLength = monthsArray.length;
@@ -1560,7 +1560,7 @@ require('Header.php');
 			timeout: 120000,
 			success: function(result){		
 			try{
-				var resultarray = JSON.parse(result);
+				var resultarray = (typeof result === 'string' ? (typeof result === 'string' ? JSON.parse(result) : result) : result);
 				var dataarray = resultarray["data"];
 				var messagearray = resultarray["message"];
 				if (messagearray.length != 0) {

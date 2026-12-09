@@ -675,7 +675,7 @@ while ($result && ($row = mysqli_fetch_array($result))) {
 					$('#table_body').empty();
 					uniqueid_array = [];
 					try {
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var warehousearray = resultarray["warehouse"];
 
 						var warehousepart = "";
@@ -885,7 +885,7 @@ while ($result && ($row = mysqli_fetch_array($result))) {
 					selectInput.appendChild(option);
 
 					if (result != "") {
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var fromidarray = resultarray.map(function (item) {
 							return item.from_id;
 						});
@@ -930,7 +930,7 @@ while ($result && ($row = mysqli_fetch_array($result))) {
 					selectInput.appendChild(option);
 
 					if (result != "") {
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var toid_tonamearray = resultarray.map(function (item) {
 							return item.to_id.toString() + "_" + item.to_name.toString();
 						});
@@ -991,7 +991,7 @@ while ($result && ($row = mysqli_fetch_array($result))) {
 			timeout: 59000,
 			success: function (result) {
 				try {
-					var resultarray = JSON.parse(result);
+					var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var totalids = resultarray['totalids'];
 						var totalidsreviewed = resultarray['totalidsreviewed'];
 						var totalidsrequested = resultarray['totalidsrequested'];
@@ -1021,7 +1021,7 @@ while ($result && ($row = mysqli_fetch_array($result))) {
 		timeout: 59000,
 		success: function (result) {
 			try {
-				var data = JSON.parse(result);
+				var data = (typeof result === 'string' ? JSON.parse(result) : result);
 				var monthYearCombinations = data.map(item => `${item.year}_${item.month}_${item.day}`);
 				var dropdown = document.getElementById("month");
 

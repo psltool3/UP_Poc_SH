@@ -451,7 +451,7 @@ function formatNumberWithCommas(value) {
 					console.log(result);
 					$('#table_body').empty();
 					try{
-						var resultarray = JSON.parse(result);
+						var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 						var obj = resultarray["data"];
 						
 						if (obj && Object.keys(obj).length > 0) {
@@ -560,7 +560,7 @@ function formatNumberWithCommas(value) {
 		timeout: 216000,
 		success: function(result){
 			try{
-				var data = JSON.parse(result);
+				var data = (typeof result === 'string' ? JSON.parse(result) : result);
 				var monthYearCombinations = data.map(item => `${item.year}_${item.month}_${item.day}`);
 				var dropdown = document.getElementById("month");
 				

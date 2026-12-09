@@ -499,7 +499,7 @@ require('Header.php');
 						
 						$('#table_body').empty();
 						try{
-							var resultarray = JSON.parse(result);
+							var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 							var warehousearray = resultarray["warehouse"];
 							
 							var warehousepart = "";
@@ -586,7 +586,7 @@ require('Header.php');
 					timeout: 59000,
 					success: function(result){
 						try{
-							var resultarray = JSON.parse(result);
+							var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 							var totalids = resultarray['totalids'];
 							var totalidsrequested = resultarray['totalidsrequested'];
 							document.getElementById('totalids').innerHTML  = totalids;
@@ -612,7 +612,7 @@ require('Header.php');
 			timeout: 59000,
 			success: function(result){
 				try{
-					var data = JSON.parse(result);
+					var data = (typeof result === 'string' ? JSON.parse(result) : result);
 					var monthYearCombinations = data.map(item => `${item.month}_${item.year}`);
 					var dropdown = document.getElementById("month");
 

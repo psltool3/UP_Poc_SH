@@ -565,7 +565,7 @@ if($currentTimestamp >= $targetTimestamp) {
 						selectInput.appendChild(option);
 						
 						if(result!=""){
-							var resultarray = JSON.parse(result);
+							var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 							var fromidarray = resultarray.map(function(item) {
 								return item.from_id;
 							});
@@ -606,7 +606,7 @@ if($currentTimestamp >= $targetTimestamp) {
 						selectInput.appendChild(option);
 						
 						if(result!=""){
-							var resultarray = JSON.parse(result);
+							var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 							var toidarray = resultarray.map(function(item) {
 								var displayTo = item.to;
 								if(displayTo.toLowerCase() == "depot") displayTo = "Warehouse";
@@ -657,7 +657,7 @@ if($currentTimestamp >= $targetTimestamp) {
 					success: function(result){
 						$('#table_body').empty();
 						try{
-							var resultarray = JSON.parse(result);
+							var resultarray = (typeof result === 'string' ? JSON.parse(result) : result);
 							var warehousearray = resultarray["warehouse"];
 							
 							var warehousepart = "";
