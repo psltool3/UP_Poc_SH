@@ -59,62 +59,80 @@ $result_tbl = mysqli_stmt_get_result($stmt_tbl);
 $data = null;
 if ($result_tbl && ($tblRow = mysqli_fetch_row($result_tbl))) {
 	$validTable = $tblRow[0];
-	$query = "SELECT * FROM " . $tablename . " WHERE to_district='$district'";
+	$query = "SELECT * FROM `$validTable` WHERE to_district='$district'";
 	if ($reviewed == "reviewed") {
-		$query = "SELECT * FROM " . $tablename . " WHERE approve_district='yes' AND to_district='$district'";
+		$query = "SELECT * FROM `$validTable` WHERE approve_district='yes' AND to_district='$district'";
 	} else if ($reviewed == "notreviewed") {
-		$query = "SELECT * FROM " . $tablename . " WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district'";
+		$query = "SELECT * FROM `$validTable` WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district'";
 	}
 
 	if ($approved == "approved") {
-		$query = "SELECT * FROM " . $tablename . " WHERE approve_admin='yes' AND to_district='$district'";
+		$query = "SELECT * FROM `$validTable` WHERE approve_admin='yes' AND to_district='$district'";
 	} else if ($approved == "notapproved") {
-		$query = "SELECT * FROM " . $tablename . " WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district'";
+		$query = "SELECT * FROM `$validTable` WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district'";
 	}
 	if ($from_id != "") {
-		$query = "SELECT * FROM " . $tablename . " WHERE to_district='$district' AND from_id='$from_id'";
+		$query = "SELECT * FROM `$validTable` WHERE to_district='$district' AND from_id='$from_id'";
 		if ($reviewed == "reviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_district='yes' AND to_district='$district' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_district='yes' AND to_district='$district' AND from_id='$from_id'";
 		} else if ($reviewed == "notreviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND from_id='$from_id'";
 		}
 
 		if ($approved == "approved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_admin='yes' AND to_district='$district' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_admin='yes' AND to_district='$district' AND from_id='$from_id'";
 		} else if ($approved == "notapproved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND from_id='$from_id'";
 		}
 	}
 	if ($to_id != "") {
-		$query = "SELECT * FROM " . $tablename . " WHERE to_district='$district' AND to_id='$to_id'";
+		$query = "SELECT * FROM `$validTable` WHERE to_district='$district' AND to_id='$to_id'";
 		if ($reviewed == "reviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_district='yes' AND to_district='$district' AND to_id='$to_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_district='yes' AND to_district='$district' AND to_id='$to_id'";
 		} else if ($reviewed == "notreviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND to_id='$to_id'";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND to_id='$to_id'";
 		}
 
 		if ($approved == "approved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_admin='yes' AND to_district='$district' AND to_id='$to_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_admin='yes' AND to_district='$district' AND to_id='$to_id'";
 		} else if ($approved == "notapproved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND to_id='$to_id'";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND to_id='$to_id'";
 		}
 	}
 	if ($to_id != "" and $from_id != "") {
-		$query = "SELECT * FROM " . $tablename . " WHERE to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
+		$query = "SELECT * FROM `$validTable` WHERE to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
 		if ($reviewed == "reviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_district='yes' AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_district='yes' AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
 		} else if ($reviewed == "notreviewed") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_district = '' OR approve_district IS NULL) AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
 		}
 
 		if ($approved == "approved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE approve_admin='yes' AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
+			$query = "SELECT * FROM `$validTable` WHERE approve_admin='yes' AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id'";
 		} else if ($approved == "notapproved") {
-			$query = "SELECT * FROM " . $tablename . " WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id' ";
+			$query = "SELECT * FROM `$validTable` WHERE (approve_admin='no' or approve_admin IS NULL) AND to_district='$district' AND to_id='$to_id' AND from_id='$from_id' ";
 		}
 	}
-	$result = mysqli_query($con, $query);
-	while ($row = mysqli_fetch_assoc($result)) {
+	$stmt_q = mysqli_prepare($con, $query);
+	if ($stmt_q) {
+		$qCount = substr_count($query, '?');
+		if ($qCount === 1) {
+			mysqli_stmt_bind_param($stmt_q, "s", $district);
+		} elseif ($qCount === 2) {
+			if ($to_id !== "" && $from_id === "") {
+				mysqli_stmt_bind_param($stmt_q, "ss", $district, $to_id);
+			} else {
+				mysqli_stmt_bind_param($stmt_q, "ss", $district, $from_id);
+			}
+		} elseif ($qCount === 3) {
+			mysqli_stmt_bind_param($stmt_q, "sss", $district, $to_id, $from_id);
+		}
+		mysqli_stmt_execute($stmt_q);
+		$result = mysqli_stmt_get_result($stmt_q);
+	} else {
+		$result = false;
+	}
+	while ($result && ($row = mysqli_fetch_assoc($result))) {
 		$from_id_val = $row['from_id'];
 		$from_type = strtolower($row['from']);
 		if ($from_type == 'pc') {
