@@ -12,23 +12,38 @@ require('Header.php');
 
 $id = $_POST["uid"];
 
-$query = "SELECT * FROM pc1 WHERE uniqueid='$id'";
-$result = mysqli_query($con,$query);
-$numrows = mysqli_num_rows($result);
+$row = null;
+$stmtSel = mysqli_prepare($con, "SELECT * FROM pc1 WHERE uniqueid=?");
+if ($stmtSel) {
+	mysqli_stmt_bind_param($stmtSel, "s", $id);
+	mysqli_stmt_execute($stmtSel);
+	$result = mysqli_stmt_get_result($stmtSel);
+	if ($result && mysqli_num_rows($result) > 0) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtSel);
+}
 
-if($numrows>0){
-	$row = mysqli_fetch_assoc($result);
+if ($row) {
 	$status = $row['active'];
 	$pcname = $row['PC_Name'];
 	if($status==0){
-		$query = "UPDATE pc1 SET active='1' WHERE uniqueid='$id'";
-		writeLog("User ->" ." PC Active -> ". $_SESSION['user'] . "| " . $pcname);
-		mysqli_query($con,$query);
+				writeLog("User ->" ." PC Active -> ". $_SESSION['user'] . "| " . $pcname);
+		$stmtUpd = mysqli_prepare($con, "UPDATE pc1 SET active='1' WHERE uniqueid=?");
+		if ($stmtUpd) {
+			mysqli_stmt_bind_param($stmtUpd, "s", $id);
+			mysqli_stmt_execute($stmtUpd);
+			mysqli_stmt_close($stmtUpd);
+		}
 	}
 	else{
-		$query = "UPDATE pc1 SET active='0' WHERE uniqueid='$id'";
-		writeLog("User ->" ." PC InActive -> ". $_SESSION['user'] . "| " . $pcname);
-		mysqli_query($con,$query);
+				writeLog("User ->" ." PC InActive -> ". $_SESSION['user'] . "| " . $pcname);
+		$stmtUpd = mysqli_prepare($con, "UPDATE pc1 SET active='0' WHERE uniqueid=?");
+		if ($stmtUpd) {
+			mysqli_stmt_bind_param($stmtUpd, "s", $id);
+			mysqli_stmt_execute($stmtUpd);
+			mysqli_stmt_close($stmtUpd);
+		}
 	}
 }
 

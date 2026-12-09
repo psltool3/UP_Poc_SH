@@ -12,22 +12,37 @@ require('Header.php');
 
 $id = $_POST["uid"];
 
-$query = "SELECT * FROM warehouse WHERE uniqueid='$id'";
-$result = mysqli_query($con, $query);
-$numrows = mysqli_num_rows($result);
+$row = null;
+$stmtSel = mysqli_prepare($con, "SELECT * FROM warehouse WHERE uniqueid=?");
+if ($stmtSel) {
+	mysqli_stmt_bind_param($stmtSel, "s", $id);
+	mysqli_stmt_execute($stmtSel);
+	$result = mysqli_stmt_get_result($stmtSel);
+	if ($result && mysqli_num_rows($result) > 0) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtSel);
+}
 
-if ($numrows > 0) {
-	$row = mysqli_fetch_assoc($result);
+if ($row) {
 	$status = $row['active'];
 	$warehousename = $row['name'];
 	if ($status == 0) {
-		$query = "UPDATE warehouse SET active='1' WHERE uniqueid='$id'";
-		writeLog("User ->" . " Warehouse Active -> " . $_SESSION['user'] . "| " . $warehousename);
-		mysqli_query($con, $query);
+				writeLog("User ->" . " Warehouse Active -> " . $_SESSION['user'] . "| " . $warehousename);
+		$stmtUpd = mysqli_prepare($con, "UPDATE warehouse SET active='1' WHERE uniqueid=?");
+		if ($stmtUpd) {
+			mysqli_stmt_bind_param($stmtUpd, "s", $id);
+			mysqli_stmt_execute($stmtUpd);
+			mysqli_stmt_close($stmtUpd);
+		}
 	} else {
-		$query = "UPDATE warehouse SET active='0' WHERE uniqueid='$id'";
-		writeLog("User ->" . " Warehouse InActive -> " . $_SESSION['user'] . "| " . $warehousename);
-		mysqli_query($con, $query);
+				writeLog("User ->" . " Warehouse InActive -> " . $_SESSION['user'] . "| " . $warehousename);
+		$stmtUpd = mysqli_prepare($con, "UPDATE warehouse SET active='0' WHERE uniqueid=?");
+		if ($stmtUpd) {
+			mysqli_stmt_bind_param($stmtUpd, "s", $id);
+			mysqli_stmt_execute($stmtUpd);
+			mysqli_stmt_close($stmtUpd);
+		}
 	}
 }
 

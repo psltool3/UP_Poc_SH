@@ -52,9 +52,18 @@ if (!preg_match('/^[a-zA-Z0-9_@]+$/', $newusername)) {
 }
 
 // Query the database to get the stored hash for the username
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con, $query);
-$row = mysqli_fetch_assoc($result);
+$loginUser = $person->getUsername();
+$row = null;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+    mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+    mysqli_stmt_execute($stmtLogin);
+    $result = mysqli_stmt_get_result($stmtLogin);
+    if ($result) {
+        $row = mysqli_fetch_assoc($result);
+    }
+    mysqli_stmt_close($stmtLogin);
+}
 
 // Check if the username exists and verify the password using password_verify
 
@@ -65,27 +74,46 @@ $row = mysqli_fetch_assoc($result);
         $person->setRole($_POST["district"]);
         $uid = uniqid();
 		
-		$log_query = "select username  from login WHERE uid='$uid'";
-		$log_result = mysqli_query($con,$log_query);
-		if ($log_result && $row = $log_result->fetch_assoc()) {
-			$log_name =  $row['username'];
+		$log_name = '';
+		$stmtLog = mysqli_prepare($con, "SELECT username FROM login WHERE uid=?");
+		if ($stmtLog) {
+			mysqli_stmt_bind_param($stmtLog, "s", $uid);
+			mysqli_stmt_execute($stmtLog);
+			$log_result = mysqli_stmt_get_result($stmtLog);
+			if ($log_result && ($rowLog = $log_result->fetch_assoc())) {
+				$log_name = $rowLog['username'];
+			}
+			mysqli_stmt_close($stmtLog);
 		}
 
         // Hash the new password before inserting it into the database
         $hashedPassword = password_hash($person->getPassword(), PASSWORD_DEFAULT);
 
         // Check if the new username already exists
-        $query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-        $result = mysqli_query($con, $query);
-        $numrows = mysqli_num_rows($result);
+        $newU = $person->getUsername();
+        $numrows = 0;
+        $stmtChk = mysqli_prepare($con, "SELECT 1 FROM login WHERE username=?");
+        if ($stmtChk) {
+            mysqli_stmt_bind_param($stmtChk, "s", $newU);
+            mysqli_stmt_execute($stmtChk);
+            $result = mysqli_stmt_get_result($stmtChk);
+            if ($result) {
+                $numrows = mysqli_num_rows($result);
+            }
+            mysqli_stmt_close($stmtChk);
+        }
 
         if($numrows == 1){
             echo "Error : Username already exists";
         } else {
             // Insert the new user with the hashed password
-            $query1 = "INSERT INTO login (username, password, uid, role, verified) 
-                       VALUES ('".$person->getUsername()."', '".$hashedPassword."', '$uid', '".strtolower($person->getRole())."', '1')";
-            mysqli_query($con, $query1);
+            $newRole = strtolower($person->getRole());
+            $stmtIns = mysqli_prepare($con, "INSERT INTO login (username, password, uid, role, verified) VALUES (?, ?, ?, ?, '1')");
+            if ($stmtIns) {
+                mysqli_stmt_bind_param($stmtIns, "ssss", $newU, $hashedPassword, $uid, $newRole);
+                mysqli_stmt_execute($stmtIns);
+                mysqli_stmt_close($stmtIns);
+            }
             mysqli_close($con);
 			$filteredPost = $_POST;
 			unset($filteredPost['username'], $filteredPost['password']);

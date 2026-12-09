@@ -28,7 +28,22 @@ $where = "1";
 if ($district != "" && $district != "all") {
     $where = "to_district='$district'";
 }
-$result = $con->query("SELECT DISTINCT to_id,to_name from $tablename WHERE $where");
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+$result = false;
+if ($tblRow = mysqli_fetch_row($res_tbl)) {
+    $validTable = $tblRow[0];
+    if ($where === "1") {
+        $result = $con->query("SELECT DISTINCT to_id,to_name FROM `$validTable` WHERE 1");
+    } else {
+        $stmt_q = mysqli_prepare($con, "SELECT DISTINCT to_id,to_name FROM `$validTable` WHERE to_district=?");
+        mysqli_stmt_bind_param($stmt_q, "s", $district);
+        mysqli_stmt_execute($stmt_q);
+        $result = mysqli_stmt_get_result($stmt_q);
+    }
+}
 
 if ($result && $result->num_rows > 0) {
     $rows = array();

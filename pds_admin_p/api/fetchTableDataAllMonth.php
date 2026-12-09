@@ -11,8 +11,13 @@ $message = "";
 $year = $_POST['year'];
 $month = $_POST['month'];
 $day = $_POST['day'];
-$query = "SELECT * FROM optimised_table WHERE year='$year' AND month='$month' AND day='$day'";
-$result = mysqli_query($con,$query);
+$stmtOpt = mysqli_prepare($con, "SELECT * FROM optimised_table WHERE year=? AND month=? AND day=?");
+$result = false;
+if ($stmtOpt) {
+	mysqli_stmt_bind_param($stmtOpt, "sss", $year, $month, $day);
+	mysqli_stmt_execute($stmtOpt);
+	$result = mysqli_stmt_get_result($stmtOpt);
+}
 $response = array();
 $response_data = array();
 while($row = mysqli_fetch_array($result))
@@ -24,9 +29,23 @@ while($row = mysqli_fetch_array($result))
 	$temp["id"] = $row["id"];
 	$temp["last_updated"] = $row["last_updated"];
 	array_push($response,$temp);
-	$query_count = "SELECT * FROM optimiseddata_".$row["id"]." WHERE status<>'implemented' OR status IS NULL";
-	$result_count = mysqli_query($con,$query_count);
-	$numrows_count = mysqli_num_rows($result_count);
+		$optTable = "optimiseddata_" . $row["id"];
+	$validTable = null;
+	if (!empty($row["id"]) && preg_match('/^[a-zA-Z0-9_]+$/', $row["id"])) {
+		$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+		if ($stmt_tbl) {
+			mysqli_stmt_bind_param($stmt_tbl, "s", $optTable);
+			mysqli_stmt_execute($stmt_tbl);
+			$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+			if ($res_tbl && ($tblRow = mysqli_fetch_row($res_tbl))) { $validTable = $tblRow[0]; }
+			mysqli_stmt_close($stmt_tbl);
+		}
+	}
+	$numrows_count = 0;
+	if ($validTable) {
+		$result_count = mysqli_query($con, "SELECT 1 FROM `" . $validTable . "` WHERE status<>'implemented' OR status IS NULL");
+		if ($result_count) { $numrows_count = mysqli_num_rows($result_count); }
+	}
 	if($numrows_count!=0){
 		$message = "Please implemenetd all tags of leg2 first";
 	}

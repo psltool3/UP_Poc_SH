@@ -27,6 +27,13 @@ if($id == ""){
 }
 
 $tablename = "optimiseddata_leg1_".$id;
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+$tblRow = $res_tbl ? mysqli_fetch_row($res_tbl) : null;
+if (!$tblRow) { die("Invalid table."); }
+$tablename = $tblRow[0];
 
 foreach ($_POST as $key => $value) {
 	if($key=="month"){

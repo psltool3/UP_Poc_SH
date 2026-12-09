@@ -22,11 +22,12 @@ $district = $_SESSION['district_district'];
 
 $status = $_POST['status'];
 $data = array();
-$query = "SHOW TABLES LIKE '$tablename'";
-$result = $con->query($query);
-
-
-if ($result && $result->num_rows > 0) {
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$result_tbl = mysqli_stmt_get_result($stmt_tbl);
+if ($result_tbl && ($tblRow = mysqli_fetch_row($result_tbl))) {
+	$validTable = $tblRow[0];
 	$base_filter = "to_district='$district' AND ((approve_admin='yes' AND approve_district='yes') OR (approve_admin='no' AND approve_district='no') OR (approve_admin='no'))";
 
 	$query_implemented = "SELECT * FROM ".$tablename." WHERE ".$base_filter." AND status='implemented'";

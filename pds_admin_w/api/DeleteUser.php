@@ -25,24 +25,42 @@ if($_SESSION['user']!=$person->getUsername()){
 }
 
 // Query the database to get the stored hash for the username
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con, $query);
-$row = mysqli_fetch_assoc($result);
+$loginUser = $person->getUsername();
+$row = null;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+    mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+    mysqli_stmt_execute($stmtLogin);
+    $result = mysqli_stmt_get_result($stmtLogin);
+    if ($result) {
+        $row = mysqli_fetch_assoc($result);
+    }
+    mysqli_stmt_close($stmtLogin);
+}
 
     // Use password_verify to check if the entered password matches the hashed password in the database
-    if (password_verify($person->getPassword(), $row['password'])) {
+    if ($row && password_verify($person->getPassword(), $row['password'])) {
         // Password is correct
         $uid = $_POST["uid"];
 		
-		$log_query = "select username  from login WHERE uid='$uid'";
-		$log_result = mysqli_query($con,$log_query);
-		if ($log_result && $row = $log_result->fetch_assoc()) {
-			$log_name =  $row['username'];
+		$log_name = '';
+		$stmtLog = mysqli_prepare($con, "SELECT username FROM login WHERE uid=?");
+		if ($stmtLog) {
+			mysqli_stmt_bind_param($stmtLog, "s", $uid);
+			mysqli_stmt_execute($stmtLog);
+			$log_result = mysqli_stmt_get_result($stmtLog);
+			if ($log_result && ($rowLog = $log_result->fetch_assoc())) {
+				$log_name = $rowLog['username'];
+			}
+			mysqli_stmt_close($stmtLog);
 		}
 
-
-        $query = "DELETE FROM login WHERE uid='$uid'";
-        mysqli_query($con, $query);
+        $stmtDel = mysqli_prepare($con, "DELETE FROM login WHERE uid=?");
+        if ($stmtDel) {
+            mysqli_stmt_bind_param($stmtDel, "s", $uid);
+            mysqli_stmt_execute($stmtDel);
+            mysqli_stmt_close($stmtDel);
+        }
         mysqli_close($con);
 		
 		$filteredPost = $_POST;

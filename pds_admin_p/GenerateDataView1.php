@@ -16,8 +16,10 @@ $month = "";
 $date = "";
 $cost = "";
 
-$query = "SELECT * FROM optimised_table_leg1 WHERE id='$id'";
-$result = mysqli_query($con, $query);
+$stmt_ui = mysqli_prepare($con, "SELECT * FROM optimised_table_leg1 WHERE id=?");
+	mysqli_stmt_bind_param($stmt_ui, "s", $id);
+	mysqli_stmt_execute($stmt_ui);
+	$result = mysqli_stmt_get_result($stmt_ui);
 $numrows = mysqli_num_rows($result);
 if ($numrows > 0) {
 	while ($row = mysqli_fetch_assoc($result)) {

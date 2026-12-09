@@ -69,8 +69,10 @@ td {
                                         <tbody>
 										<?php
 										
-										$query = "SELECT * FROM warehouse WHERE district='$district'";
-										$result = mysqli_query($con,$query);
+										$stmt_ui = mysqli_prepare($con, "SELECT * FROM warehouse WHERE district=?");
+	mysqli_stmt_bind_param($stmt_ui, "s", $district);
+	mysqli_stmt_execute($stmt_ui);
+	$result = mysqli_stmt_get_result($stmt_ui);
 										$numrows = mysqli_num_rows($result);
 										while($row = mysqli_fetch_array($result))
 										{

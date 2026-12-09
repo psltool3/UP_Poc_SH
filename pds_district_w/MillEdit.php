@@ -16,8 +16,10 @@ $active = "";
 
 if(isset($_POST["uid"])){
 	$uniqueid = $_POST["uid"];
-	$query = "SELECT * FROM mill WHERE uniqueid='$uniqueid'";
-	$result = mysqli_query($con,$query);
+	$stmt_ui = mysqli_prepare($con, "SELECT * FROM mill WHERE uniqueid=?");
+	mysqli_stmt_bind_param($stmt_ui, "s", $uniqueid);
+	mysqli_stmt_execute($stmt_ui);
+	$result = mysqli_stmt_get_result($stmt_ui);
 	$numrows = mysqli_num_rows($result);
 	if($numrows!=0){
 		$row = mysqli_fetch_assoc($result);

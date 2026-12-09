@@ -9,7 +9,7 @@ set_time_limit(300); // Set to 300 seconds (5 minutes), or 0 for no limit
 
 
 $query = "SELECT * FROM optimised_table_leg1 ORDER BY last_updated DESC LIMIT 1";
-$result = mysqli_query($con,$query);
+$result = if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 $response = array();
 $id = "";
 while($row = mysqli_fetch_array($result))
@@ -19,6 +19,13 @@ while($row = mysqli_fetch_array($result))
 
 
 $tablename = "optimiseddata_leg1_".$id;
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+$tblRow = $res_tbl ? mysqli_fetch_row($res_tbl) : null;
+if (!$tblRow) { die("Invalid table."); }
+$tablename = $tblRow[0];
 
 foreach ($_POST as $key => $value) {
 	if (substr($key, -11) === '_iddistance' or substr($key, -9) === '_idreason' or $value===""){
@@ -56,7 +63,7 @@ foreach ($_POST as $key => $value) {
 		writeLog("User ->" ." Save Data | district user change id ->". $_SESSION['district_user'] . "| " . $fromid . " - " . $toid .  " - " . $commodity . "| " . $value);
 		
 	}
-	mysqli_query($con,$query);
+	if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 }
 mysqli_close($con);
 

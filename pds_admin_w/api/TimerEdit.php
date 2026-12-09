@@ -12,8 +12,12 @@ require('Header.php');
 $date = $_POST['date'];
 $time = $_POST['time'];
 
-$query = "UPDATE timer SET deadline_date='$date', deadline_time='$time' WHERE 1";
-mysqli_query($con,$query);
+$stmt = mysqli_prepare($con, "UPDATE timer SET deadline_date=?, deadline_time=? WHERE 1");
+if ($stmt) {
+	mysqli_stmt_bind_param($stmt, "ss", $date, $time);
+	mysqli_stmt_execute($stmt);
+	mysqli_stmt_close($stmt);
+}
 mysqli_close($con);
 
 echo "<script>window.location.href = '../Timer.php';</script>";

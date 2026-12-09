@@ -17,9 +17,20 @@ if($numrow>0){
 }
 
 $tablename = "optimiseddata_leg1_".$id;
-$result = $con->query("SELECT DISTINCT from_id from $tablename WHERE 1");
+$validTable = null;
+if (!empty($id) && preg_match('/^[a-zA-Z0-9_]+$/', $id)) {
+    $stmt_tbl = $con->prepare("SHOW TABLES LIKE ?");
+    if ($stmt_tbl) {
+        $stmt_tbl->bind_param("s", $tablename);
+        $stmt_tbl->execute();
+        $res_tbl = $stmt_tbl->get_result();
+        if ($res_tbl && ($tblRow = $res_tbl->fetch_row())) { $validTable = $tblRow[0]; }
+        $stmt_tbl->close();
+    }
+}
+$result = $validTable ? $con->query("SELECT DISTINCT from_id from `" . $validTable . "` WHERE 1") : false;
 
-if ($result->num_rows > 0) {
+if ($result && $result->num_rows > 0) {
     $rows = array();
     while ($row = $result->fetch_assoc()) {
         $rows[] = $row;

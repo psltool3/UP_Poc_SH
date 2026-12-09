@@ -10,7 +10,7 @@ set_time_limit(300); // Set to 300 seconds (5 minutes), or 0 for no limit
 //echo json_encode($_POST);
 
 $query = "SELECT * FROM optimised_table ORDER BY last_updated DESC LIMIT 1";
-$result = mysqli_query($con,$query);
+$result = if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 $response = array();
 $id = "";
 while($row = mysqli_fetch_array($result))
@@ -19,6 +19,13 @@ while($row = mysqli_fetch_array($result))
 }
 
 $tablename = "optimiseddata_".$id;
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+$tblRow = $res_tbl ? mysqli_fetch_row($res_tbl) : null;
+if (!$tblRow) { die("Invalid table."); }
+$tablename = $tblRow[0];
 echo $tablename;
 echo "</br>";
 foreach ($_POST as $key => $value) {
@@ -39,7 +46,7 @@ foreach ($_POST as $key => $value) {
 			if($check_row && ($check_row['approve_district'] == 'yes' || $check_row['approve_district'] == 'no')){
 				$query = "UPDATE " . $tablename . " SET district_change_approve='yes' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
 				writeLog("User ->" ." Save Data | approve district change yes ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
-				mysqli_query($con,$query);
+				if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 				echo $query;
 			}
 		}
@@ -50,7 +57,7 @@ foreach ($_POST as $key => $value) {
 			if($check_row && ($check_row['approve_district'] == 'yes' || $check_row['approve_district'] == 'no')){
 				$query = "UPDATE " . $tablename . " SET district_change_approve='no' WHERE from_id='$fromid' AND to_id='$toid' AND commodity='$commodity'";
 				writeLog("User ->" ." Save Data | approve district change no ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . " - ". $commodity);
-				mysqli_query($con,$query);
+				if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 				echo $query;
 			}
 		}
@@ -96,7 +103,7 @@ foreach ($_POST as $key => $value) {
 			$query = "UPDATE " . $tablename . " SET new_id_admin='$value', new_name_admin='$name', approve_admin='yes', new_distance_admin='$distance', reason_admin='$reason' WHERE from_id='$fromid' AND to_id='$toid'";
 			writeLog("User ->" ." Save Data | approve district change id ->". $_SESSION['user'] . "| " . $fromid . " - " . $toid . "| " . $value);
 		}
-		mysqli_query($con,$query);
+		if (isset($stmt_up) && $stmt_up) { mysqli_stmt_execute($stmt_up); $stmt_up = null; }
 	}
 }
 mysqli_close($con);

@@ -24,24 +24,43 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
-$numrows = mysqli_num_rows($result);
-$dbHashedPassword = $row['password'];
+$loginUser = $person->getUsername();
+$row = null;
+$numrows = 0;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$numrows = mysqli_num_rows($result);
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
+$dbHashedPassword = $row ? $row['password'] : '';
 
 if(password_verify($person->getPassword(), $dbHashedPassword)){
 	$uid = $_POST["uid"];
 	
-	$log_query = "select username  from login WHERE uid='$uid'";
-	$log_result = mysqli_query($con,$log_query);
-	if ($log_result && $row = $log_result->fetch_assoc()) {
-		$log_name =  $row['username'];
+	$log_name = '';
+	$stmtLog = mysqli_prepare($con, "SELECT username FROM login WHERE uid=?");
+	if ($stmtLog) {
+		mysqli_stmt_bind_param($stmtLog, "s", $uid);
+		mysqli_stmt_execute($stmtLog);
+		$log_result = mysqli_stmt_get_result($stmtLog);
+		if ($log_result && ($rowLog = $log_result->fetch_assoc())) {
+			$log_name = $rowLog['username'];
+		}
+		mysqli_stmt_close($stmtLog);
 	}
 
-
-	$query = "UPDATE login set verified='1' WHERE uid='$uid'";
-	mysqli_query($con,$query);
+	$stmtUpd = mysqli_prepare($con, "UPDATE login set verified='1' WHERE uid=?");
+	if ($stmtUpd) {
+		mysqli_stmt_bind_param($stmtUpd, "s", $uid);
+		mysqli_stmt_execute($stmtUpd);
+		mysqli_stmt_close($stmtUpd);
+	}
 	mysqli_close($con);
 
 

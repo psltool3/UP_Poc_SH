@@ -18,9 +18,20 @@ if($numrow>0){
 }
 
 $tablename = "optimiseddata_leg1_".$id;
-$result = $con->query("SELECT DISTINCT from_id from $tablename WHERE to_district='$district'");
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$res_tbl = mysqli_stmt_get_result($stmt_tbl);
+$result = false;
+if ($tblRow = mysqli_fetch_row($res_tbl)) {
+    $validTable = $tblRow[0];
+    $stmt_q = mysqli_prepare($con, "SELECT DISTINCT from_id FROM `$validTable` WHERE to_district=?");
+    mysqli_stmt_bind_param($stmt_q, "s", $district);
+    mysqli_stmt_execute($stmt_q);
+    $result = mysqli_stmt_get_result($stmt_q);
+}
 
-if ($result->num_rows > 0) {
+if ($result && $result->num_rows > 0) {
     $rows = array();
     while ($row = $result->fetch_assoc()) {
         $rows[] = $row;

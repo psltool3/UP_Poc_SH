@@ -11,23 +11,39 @@ if(!SessionCheck()){
 require('Header.php');
 
 $uid = $_POST["uid"];
-$query = "UPDATE user_message SET acknowledged='yes' WHERE id='$uid'";
+$user_id = '';
+$user_message = '';
+$log_name = '';
 
-$log_query = "select user_id,message from user_message WHERE id='$uid'";
-$log_result = mysqli_query($con,$log_query);
-if ($log_result && $row = $log_result->fetch_assoc()) {
-	$user_id =  $row['user_id'];
-	$user_message =  $row['message'];
+$stmtMsg = mysqli_prepare($con, "SELECT user_id, message FROM user_message WHERE id=?");
+if ($stmtMsg) {
+	mysqli_stmt_bind_param($stmtMsg, "s", $uid);
+	mysqli_stmt_execute($stmtMsg);
+	$log_result = mysqli_stmt_get_result($stmtMsg);
+	if ($log_result && ($row = $log_result->fetch_assoc())) {
+		$user_id = $row['user_id'];
+		$user_message = $row['message'];
+	}
+	mysqli_stmt_close($stmtMsg);
 }
 
-$log_query = "select username  from login WHERE uid='$user_id'";
-$log_result = mysqli_query($con,$log_query);
-if ($log_result && $row = $log_result->fetch_assoc()) {
-	$log_name =  $row['username'];
+$stmtLog = mysqli_prepare($con, "SELECT username FROM login WHERE uid=?");
+if ($stmtLog) {
+	mysqli_stmt_bind_param($stmtLog, "s", $user_id);
+	mysqli_stmt_execute($stmtLog);
+	$log_result = mysqli_stmt_get_result($stmtLog);
+	if ($log_result && ($row = $log_result->fetch_assoc())) {
+		$log_name = $row['username'];
+	}
+	mysqli_stmt_close($stmtLog);
 }
 
-
-mysqli_query($con,$query);
+$stmtUpd = mysqli_prepare($con, "UPDATE user_message SET acknowledged='yes' WHERE id=?");
+if ($stmtUpd) {
+	mysqli_stmt_bind_param($stmtUpd, "s", $uid);
+	mysqli_stmt_execute($stmtUpd);
+	mysqli_stmt_close($stmtUpd);
+}
 mysqli_close($con);
 
 $filteredPost = $_POST;

@@ -25,9 +25,18 @@ if($_SESSION['user']!=$person->getUsername()){
 	return;
 }
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$loginUser = $person->getUsername();
+$row = null;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
 $dbHashedPassword = $row['password'];
 if(password_verify($person->getPassword(), $dbHashedPassword)){
@@ -35,14 +44,19 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
 	$status = $_POST["status"];
 
 	if($status=='active'){
-		$query = "UPDATE mill SET active='1' WHERE district='$district'";
+		$newActive = '1';
 		writeLog("User ->" ." Mill Active -> ". $_SESSION['user'] . "| " . $district);
 	}
 	else{
-		$query = "UPDATE mill SET active='0' WHERE district='$district'";
+		$newActive = '0';
 		writeLog("User ->" ." Mill InActive -> ". $_SESSION['user'] . "| " . $district);
 	}
-	mysqli_query($con, $query);
+	$stmtUpd = mysqli_prepare($con, "UPDATE mill SET active=? WHERE district=?");
+	if ($stmtUpd) {
+		mysqli_stmt_bind_param($stmtUpd, "ss", $newActive, $district);
+		mysqli_stmt_execute($stmtUpd);
+		mysqli_stmt_close($stmtUpd);
+	}
 	echo "<script>window.location.href = '../Mill.php';</script>";
 } 
 else{

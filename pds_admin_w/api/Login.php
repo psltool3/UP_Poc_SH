@@ -25,9 +25,18 @@ $person->setUsername($_POST["username"]);
 $Encryption = new Encryption();
 $person->setPassword($Encryption->decrypt($_POST["password"], $nonceValue));
 
-$query = "SELECT * FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con,$query);
-$row = mysqli_fetch_assoc($result);
+$loginUser = $person->getUsername();
+$row = null;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+    mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+    mysqli_stmt_execute($stmtLogin);
+    $result = mysqli_stmt_get_result($stmtLogin);
+    if ($result) {
+        $row = mysqli_fetch_assoc($result);
+    }
+    mysqli_stmt_close($stmtLogin);
+}
 
 if(empty($row)){
     recordLoginAttempt($con);
@@ -41,8 +50,13 @@ if(password_verify($person->getPassword(), $dbHashedPassword)){
 		$uniqueId = uniqid();
 		$authToken = md5($uniqueId);
 		$currentLoginTime = date("Y-m-d H:i:s");
-		$queryUpdate = "UPDATE login SET token='$authToken',lastlogin='$currentLoginTime',count='$count' WHERE username='".$person->getUsername()."'";
-		mysqli_query($con,$queryUpdate);
+		$loginUserUpd = $person->getUsername();
+$stmtUpd = mysqli_prepare($con, "UPDATE login SET token=?, lastlogin=?, count=? WHERE username=?");
+if ($stmtUpd) {
+    mysqli_stmt_bind_param($stmtUpd, "ssis", $authToken, $currentLoginTime, $count, $loginUserUpd);
+    mysqli_stmt_execute($stmtUpd);
+    mysqli_stmt_close($stmtUpd);
+}
 		
 		$_SESSION['user'] = $person->getUsername();
 		$_SESSION['token'] = $authToken;

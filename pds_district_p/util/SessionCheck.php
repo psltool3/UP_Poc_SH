@@ -20,9 +20,17 @@ session_start();
 if(isset($_SESSION['district_user'])){
 	$user = $_SESSION['district_user'];
 	$token = $_SESSION['district_token'];
-	$query = "SELECT * FROM login WHERE username='$user' AND token='$token'";
-	$result = mysqli_query($con,$query);
-	$numrows = mysqli_num_rows($result);
+	$numrows = 0;
+	$stmtSc = mysqli_prepare($con, "SELECT 1 FROM login WHERE username=? AND token=?");
+	if ($stmtSc) {
+		mysqli_stmt_bind_param($stmtSc, "ss", $user, $token);
+		mysqli_stmt_execute($stmtSc);
+		$result = mysqli_stmt_get_result($stmtSc);
+		if ($result) {
+			$numrows = mysqli_num_rows($result);
+		}
+		mysqli_stmt_close($stmtSc);
+	}
 	
 	if($numrows==0){
 		header("Location:Login.html");
@@ -30,8 +38,12 @@ if(isset($_SESSION['district_user'])){
 	}
 	
 	$currentLoginTime = date("Y-m-d H:i:s");
-	$queryUpdate = "UPDATE login SET lastlogin='$currentLoginTime' WHERE username='$user'";
-	mysqli_query($con,$queryUpdate);
+	$stmtScUpd = mysqli_prepare($con, "UPDATE login SET lastlogin=? WHERE username=?");
+	if ($stmtScUpd) {
+		mysqli_stmt_bind_param($stmtScUpd, "ss", $currentLoginTime, $user);
+		mysqli_stmt_execute($stmtScUpd);
+		mysqli_stmt_close($stmtScUpd);
+	}
 }
 else{
 	header("Location:Login.html");

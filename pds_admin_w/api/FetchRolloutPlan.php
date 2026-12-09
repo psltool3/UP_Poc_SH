@@ -43,14 +43,16 @@ if($numrow>0){
 
 $tablename = "optimiseddata_".$id;
 
-$query = "SHOW TABLES LIKE '$tablename'";
-$result = $con->query($query);
-
-if ($result && $result->num_rows > 0) {
+$stmt_tbl = mysqli_prepare($con, "SHOW TABLES LIKE ?");
+mysqli_stmt_bind_param($stmt_tbl, "s", $tablename);
+mysqli_stmt_execute($stmt_tbl);
+$result_tbl = mysqli_stmt_get_result($stmt_tbl);
+if ($result_tbl && ($tblRow = mysqli_fetch_row($result_tbl))) {
+	$validTable = $tblRow[0];
 	if ($district != "" && strtolower($district) != "all") {
 		$query = "SELECT * FROM ".$tablename." WHERE to_district='$district' AND status='implemented'";
 	} else {
-		$query = "SELECT * FROM ".$tablename." WHERE status='implemented'";
+		$stmt_q = mysqli_prepare($con, "SELECT * FROM `$validTable` WHERE status='implemented'");
 	}
 	$result = mysqli_query($con,$query);
 	$numrows = mysqli_num_rows($result);

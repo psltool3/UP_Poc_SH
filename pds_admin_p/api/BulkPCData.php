@@ -39,9 +39,18 @@ if ($_SESSION['user'] !== $person->getUsername()) {
     exit();
 }
 
-$query = "SELECT password FROM login WHERE username='".$person->getUsername()."'";
-$result = mysqli_query($con, $query);
-$row = mysqli_fetch_assoc($result);
+$loginUser = $person->getUsername();
+$row = null;
+$stmtLogin = mysqli_prepare($con, "SELECT * FROM login WHERE username=?");
+if ($stmtLogin) {
+	mysqli_stmt_bind_param($stmtLogin, "s", $loginUser);
+	mysqli_stmt_execute($stmtLogin);
+	$result = mysqli_stmt_get_result($stmtLogin);
+	if ($result) {
+		$row = mysqli_fetch_assoc($result);
+	}
+	mysqli_stmt_close($stmtLogin);
+}
 
 if (!password_verify($person->getPassword(), $row['password'])) {
     echo "Error : Password or Username is incorrect";

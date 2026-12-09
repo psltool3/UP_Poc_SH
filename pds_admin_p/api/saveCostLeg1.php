@@ -15,11 +15,17 @@ foreach ($_POST as $key => $value) {
         // Extract the ID from the parameter name
         $id = substr($key, 5);
 		$value_temp = $value;
-		$log_query = "select * from optimised_table WHERE id='$id'";
-		$log_result = mysqli_query($con,$log_query);
-		if ($log_result && $row = $log_result->fetch_assoc()) {
-			$user_id =  $row['year'];
-			$user_id1 =  $row['month'];
+		$user_id = ''; $user_id1 = '';
+		$stmtLog = mysqli_prepare($con, "SELECT year, month FROM optimised_table_leg1 WHERE id=?");
+		if ($stmtLog) {
+			mysqli_stmt_bind_param($stmtLog, "s", $id);
+			mysqli_stmt_execute($stmtLog);
+			$log_result = mysqli_stmt_get_result($stmtLog);
+			if ($log_result && ($row = $log_result->fetch_assoc())) {
+				$user_id = $row['year'];
+				$user_id1 = $row['month'];
+			}
+			mysqli_stmt_close($stmtLog);
 		}
 		$value = filter_var($value, FILTER_VALIDATE_FLOAT);
         if ($value === false) {
@@ -38,9 +44,15 @@ foreach ($_POST as $key => $value) {
 			unset($filteredPost['username'], $filteredPost['password']);
 			writeLog("User ->" ." Cost for leg2 Added ->". $_SESSION['user'] . "| Requested JSON -> " . json_encode($filteredPost). " | " . $user_id." | " . $user_id1);
 			
-			$sql = "UPDATE optimised_table SET cost = '$value' WHERE id = '$id'";
-
-			if ($con->query($sql) === TRUE) {
+			$stmtUpd = mysqli_prepare($con, "UPDATE optimised_table_leg1 SET cost = ? WHERE id = ?");
+			$ok = false;
+			if ($stmtUpd) {
+				$valStr = (string)$value;
+				mysqli_stmt_bind_param($stmtUpd, "ss", $valStr, $id);
+				$ok = mysqli_stmt_execute($stmtUpd);
+				mysqli_stmt_close($stmtUpd);
+			}
+			if ($ok) {
 				
 			} else {
 				echo "Error : updating record: " . $con->error;
